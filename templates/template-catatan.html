@@ -78,7 +78,7 @@
           <span class="legend-title">Kode Warna:</span>
           <span class="legend-pill is-teal"><span class="legend-dot"></span> Intuisi Feynman</span>
           <span class="legend-pill is-rose"><span class="legend-dot"></span> Rumus Dasar</span>
-          <span class="legend-pill is-violet"><span class="legend-dot"></span> Elaborasi → Turunan</span>
+          <span class="legend-pill is-violet"><span class="legend-dot"></span> Pohon &amp; Rantai Turunan</span>
           <span class="legend-pill is-amber"><span class="legend-dot"></span> Pemantik Cornell (Kanan)</span>
           <span class="legend-pill is-emerald"><span class="legend-dot"></span> Contoh Soal Ref</span>
           <span class="legend-pill is-sky"><span class="legend-dot"></span> Pojok Q&amp;A Saya</span>
@@ -191,39 +191,128 @@
               </figcaption>
             </figure>
 
-            <!-- BLOK VIOLET: ELABORASI LOGIKA -> RUMUS TURUNAN (JEMBATAN KALKULUS) -->
+            <!-- BLOK VIOLET: RANTAI BESARAN + POHON CABANG RUMUS + JEMBATAN KALKULUS -->
             <div class="card-derivation">
               <div class="card-eyebrow">
-                <span>🔗 Elaborasi: Dari Rumus Dasar → Rumus Turunan</span>
-                <span class="card-tag">Jembatan Kalkulus</span>
+                <span>🌳 Peta Turunan: Rantai Besaran &amp; Cabang Rumus</span>
+                <span class="card-tag">Induk → Bawahnya</span>
               </div>
 
+              <!-- 1. Rantai Turunan <-> Integral antar-besaran -->
+              <div class="deriv-chain" aria-label="Rantai hubungan turunan dan integral antara posisi, kecepatan, dan percepatan">
+                <div class="chain-node">
+                  <span class="chain-label">Posisi</span>
+                  <span class="chain-sym">\(x(t)\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ turunkan \(d/dt\)</span>
+                  <span class="chain-op is-int">← integralkan \(\int dt\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Kecepatan</span>
+                  <span class="chain-sym">\(v(t)\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ turunkan \(d/dt\)</span>
+                  <span class="chain-op is-int">← integralkan \(\int dt\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Percepatan</span>
+                  <span class="chain-sym">\(a(t)\)</span>
+                </div>
+              </div>
+
+              <!-- 2. Pohon Cabang Rumus (Induk -> Kasus di Bawahnya) -->
+              <div class="formula-tree" aria-label="Pohon cabang rumus kinematika dari rumus induk ke GLB, GLBB, dan Gerak Umum">
+                <div class="tree-root">
+                  <span class="tree-badge">🌱 Rumus Induk</span>
+                  <span class="tree-root-math">\( v = \frac{dx}{dt} \quad \text{dan} \quad a = \frac{dv}{dt} \)</span>
+                </div>
+
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">1. GLB (Gerak Lurus Beraturan)</span>
+                      <span class="branch-cond">Syarat: \(a = 0\)</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(v = v_0 \text{ (konstan)}\)</span>
+                        <span class="child-note">tidak ada perubahan kecepatan</span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">\(\Delta x = v \cdot t \;\; \text{atau} \;\; x(t) = x_0 + vt\)</span>
+                        <span class="child-note">hanya luas persegi panjang grafik \(v\text{--}t\)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head">
+                      <span class="branch-title">2. GLBB (Gerak Lurus Berubah Beraturan)</span>
+                      <span class="branch-cond">Syarat: \(a = \text{konstan}\)</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(v(t) = v_0 + at\)</span>
+                        <span class="child-note">kecepatan naik/turun rata tiap detik</span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">\(\Delta x = v_0 t + \frac{1}{2}at^2\)</span>
+                        <span class="child-note">persegi panjang \(v_0 t\) + segitiga \(\frac{1}{2}at^2\)</span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">\(v^2 = v_0^2 + 2a\Delta x\)</span>
+                        <span class="child-note">gabungan saat waktu \(t\) tidak diketahui</span>
+                      </div>
+                    </div>
+                    <div class="branch-sub">
+                      <span class="sub-label">↳ Turunan Khusus di Bawah GLBB:</span>
+                      <div class="sub-pills">
+                        <span class="sub-pill"><strong>Jatuh Bebas</strong> (\(v_0 = 0,\, a = g\)): \(h = \frac{1}{2}gt^2\)</span>
+                        <span class="sub-pill"><strong>Vertikal ke Atas</strong> (\(a = -g\)): \(v = v_0 - gt\)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head">
+                      <span class="branch-title">3. Gerak Umum (Percepatan Berubah)</span>
+                      <span class="branch-cond">Syarat: \(a(t)\) fungsi waktu</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(v(t) = v_0 + \int_0^t a(t)\,dt\)</span>
+                        <span class="child-note">langsung membalik \(a = dv/dt\)</span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">\(x(t) = x_0 + \int_0^t v(t)\,dt\)</span>
+                        <span class="child-note">rumus instan GLB/GLBB tidak boleh dipakai</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Ringkasan Logika Penurunan (Jembatan Kalkulus) -->
               <ol class="step-list">
                 <li class="step-item">
                   <span class="step-num">1</span>
                   <div class="step-body">
-                    <strong>Cari kecepatan saat waktu \(t\)</strong> dengan membalik definisi \(a = \frac{dv}{dt}\) (untuk \(a\) konstan):
-                    <div class="math-block">\[ \int_{v_0}^{v} dv = \int_{0}^{t} a\,dt \implies v(t) = v_0 + at \]</div>
+                    <strong>Kenapa cabang GLBB lahir seperti itu?</strong> Membalik \(a = \frac{dv}{dt}\) saat \(a\) konstan memberi \(v(t) = v_0 + at\), lalu mengintegralkan \(v(t)\) menghasilkan suku segitiga \(\frac{1}{2}at^2\):
+                    <div class="math-block">\[ \Delta x = \int_{0}^{t} (v_0 + at)\,dt = v_0 t + \frac{1}{2}at^2 \]</div>
                   </div>
                 </li>
                 <li class="step-item">
                   <span class="step-num">2</span>
                   <div class="step-body">
-                    <strong>Jumlahkan seluruh irisan jarak kecil \(dx = v(t)\,dt\)</strong> — secara visual sama persis dengan menghitung <em>luas persegi panjang + segitiga</em> pada grafik di atas:
-                    <div class="math-block">\[ \Delta x = \int_{0}^{t} (v_0 + at)\,dt = v_0 t + \frac{1}{2}at^2 \]</div>
-                  </div>
-                </li>
-                <li class="step-item">
-                  <span class="step-num">3</span>
-                  <div class="step-body">
-                    <strong>Hilangkan waktu \(t\) bila tidak diketahui di soal:</strong> substitusikan \(t = \frac{v - v_0}{a}\) ke persamaan \(\Delta x\) sehingga diperoleh:
-                    <div class="math-block">\[ v^2 = v_0^2 + 2a\Delta x \]</div>
+                    <strong>Hubungan ke cabang GLB di atasnya:</strong> Masukkan \(a = 0\) ke seluruh rumus GLBB, maka semua suku dengan \(a\) hilang dan kamu otomatis kembali ke \(\Delta x = v_0 t\).
                   </div>
                 </li>
               </ol>
 
               <div class="condition-box">
-                <strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Ketiga rumus turunan GLBB di atas <strong>hanya berlaku jika percepatan \(a\) konstan</strong>. Jika \(a(t)\) berubah terhadap waktu, tinggalkan rumus instan dan kembali ke integral dasar!
+                <strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Jangan langsung pakai rumus di bawah cabang GLBB bila percepatan \(a(t)\) berubah terhadap waktu — selalu naik ke cabang <strong>Gerak Umum (Rumus Induk)</strong>!
               </div>
             </div>
           </div>
@@ -271,6 +360,19 @@
               </button>
               <div class="cue-answer">
                 <p><strong>Bukan \(2\times\), melainkan \(4\times\)!</strong> Karena \(\Delta x \propto t^2\): di 2 detik terakhir, kecepatan rata-rata benda jauh lebih besar daripada di 2 detik pertama.</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA CABANG</span>
+                  <p class="cue-question">Dari pohon rumus GLBB, syarat apa yang menyederhanakannya menjadi rumus GLB di bawahnya?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Percepatan \(a = 0\)!</strong> Saat \(a = 0\), suku \(at\) dan \(\frac{1}{2}at^2\) hilang sehingga \(v = v_0\) dan \(\Delta x = v_0 t\).</p>
               </div>
             </article>
 

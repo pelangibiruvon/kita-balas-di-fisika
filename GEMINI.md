@@ -8,10 +8,13 @@ Saat user meminta pembuatan rangkuman baru, penjelasan konsep, atau bertanya jaw
 
 ## 6 Prinsip Wajib Workspace
 
-### 1. Teknik Feynman + Jembatan Kalkulus
+### 1. Teknik Feynman + Pohon Turunan & Jembatan Kalkulus
 - Jelaskan seolah-olah mengajar dari nol dengan bahasa jernih dan analogi sehari-hari (**kenapa** rumus bisa berbentuk seperti itu).
-- Selalu pisahkan dan sorot **Rumus Dasar (akar konsep)** terlebih dahulu, lalu uraikan **elaborasi logika penurunan** menuju rumus turunan.
-- Gunakan pendekatan **Intuitif / Geometri → Jembatan Kalkulus** (jelaskan makna fisis kemiringan = turunan dan luas kurva = integral, lalu turunkan secara matematis) beserta **syarat berlaku / batas pakai** rumus.
+- Selalu pisahkan dan sorot **Rumus Dasar (akar konsep)** terlebih dahulu.
+- Pada blok **Pohon & Rantai Turunan (`.card-derivation`)**, tampilkan secara visual **dua hubungan turunan**:
+  1. **Rantai Turunan ↔ Integral antar-besaran** (misal Posisi $x(t)$ $\xrightarrow{d/dt}$ Kecepatan $v(t)$ $\xrightarrow{d/dt}$ Percepatan $a(t)$ beserta arah balik integralnya).
+  2. **Pohon Cabang Rumus dari Induk ke Kasus di Bawahnya** (misal dari Rumus Induk bercabang ke bawah menjadi GLB beserta rumus di bawahnya, GLBB beserta sub-cabang Jatuh Bebas/Vertikal, dan Gerak Umum).
+- Sertakan ringkasan singkat **Intuitif / Geometri → Jembatan Kalkulus** beserta **syarat berlaku / batas pakai** rumus.
 
 ### 2. Visual Hybrid untuk Fisika (dan Pelajaran Eksak)
 - Setiap materi Fisika **wajib memiliki visual** agar konsep langsung terbayang:
@@ -29,7 +32,7 @@ Saat user meminta pembuatan rangkuman baru, penjelasan konsep, atau bertanya jaw
 Selalu gunakan kelas blok warna standar di `assets/css/note-theme.css` tanpa membuat skema warna acak:
 - **Teal (`.card-feynman`)**: Intuisi Feynman & Analogi.
 - **Coral / Rose (`.card-formula`)**: Rumus Dasar (Akar Konsep).
-- **Violet (`.card-derivation`)**: Elaborasi Logika → Rumus Turunan & Syarat Berlaku.
+- **Violet (`.card-derivation`)**: Peta Turunan — Rantai Besaran (`.deriv-chain`), Pohon Cabang Rumus Induk → Bawahnya (`.formula-tree`), Jembatan Kalkulus & Syarat Berlaku.
 - **Amber (`.cornell-cue`)**: Pertanyaan Pemantik Cornell (Kolom Kanan).
 - **Emerald (`.card-example`)**: Contoh Soal Referensi (1–3 soal efisien).
 - **Sky (`.card-qa`)**: Pojok Diskusi & Q&A Saya (*Living Q&A*).

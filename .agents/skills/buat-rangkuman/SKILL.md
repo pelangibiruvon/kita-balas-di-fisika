@@ -51,7 +51,36 @@ Gunakan `templates/template-catatan.html` sebagai acuan kerangka. Elemen wajibny
      - **Teal** `.card-feynman`: Intuisi Feynman / analogi sederhana.
      - **Coral** `.card-formula`: Rumus Dasar (`.formula-grid` berisi `.formula-item` dengan makna fisis tiap simbol).
      - **Putih** `.card-visual`: Diagram SVG presisi atau gambar lokal dengan `<figcaption>`.
-     - **Violet** `.card-derivation`: Elaborasi langkah demi langkah (`.step-list`) dari Rumus Dasar ke turunan + kotak syarat/batas pakai (`.condition-box`).
+     - **Violet** `.card-derivation`: Peta Turunan wajib berisi:
+       1. **`.deriv-chain`**: rantai hubungan turunan (`→ d/dt`) ↔ integral (`← ∫ dt`) antar-besaran (misal `x(t)` ↔ `v(t)` ↔ `a(t)`).
+       2. **`.formula-tree`**: pohon cabang dari `.tree-root` (Rumus Induk) menuju `.tree-branches` berisi `.tree-branch` (misal GLB, GLBB, Kasus Umum), daftar `.child-formula` di bawahnya, serta `.branch-sub` untuk sub-kasus khusus (misal Jatuh Bebas di bawah GLBB).
+       3. **`.step-list`** + **`.condition-box`**: ringkasan logika jembatan kalkulus dan batas pakai.
+       Contoh snippet `.deriv-chain` & `.formula-tree`:
+       ```html
+       <div class="deriv-chain">
+         <div class="chain-node"><span class="chain-label">Posisi</span><span class="chain-sym">\(x(t)\)</span></div>
+         <div class="chain-link">
+           <span class="chain-op is-diff">→ turunkan \(d/dt\)</span>
+           <span class="chain-op is-int">← integralkan \(\int dt\)</span>
+         </div>
+         <div class="chain-node"><span class="chain-label">Kecepatan</span><span class="chain-sym">\(v(t)\)</span></div>
+       </div>
+       <div class="formula-tree">
+         <div class="tree-root"><span class="tree-badge">🌱 Rumus Induk</span><span class="tree-root-math">\(v = \frac{dx}{dt}\)</span></div>
+         <div class="tree-branches">
+           <div class="tree-branch is-teal">
+             <div class="branch-head"><span class="branch-title">1. GLB</span><span class="branch-cond">Syarat: \(a = 0\)</span></div>
+             <div class="branch-children">
+               <div class="child-formula"><span class="child-math">\(\Delta x = vt\)</span><span class="child-note">luas persegi panjang</span></div>
+             </div>
+             <div class="branch-sub">
+               <span class="sub-label">↳ Turunan Khusus di Bawahnya:</span>
+               <div class="sub-pills"><span class="sub-pill">...</span></div>
+             </div>
+           </div>
+         </div>
+       </div>
+       ```
      - **Emerald** `.card-example`: 1–3 contoh soal efisien dari buku referensi (`.ref-badge` wajib diisi; gunakan alur logika + *sanity check*, bukan sekadar substitusi angka).
      - **Sky** `.card-qa`: **Pojok Diskusi & Q&A Saya** (`.qa-list` berisi `.qa-item` -> `.qa-question` & `.qa-answer`). Boleh diletakkan di subbab terakhir atau di subbab yang paling relevan.
    - **Kolom Kanan (`.col-cornell`)**:
@@ -142,9 +171,10 @@ Setiap membuat bab baru, tambahkan objek entri ke array `window.STUDY_CATALOG` d
 2. Semua file bab baru menyertakan `<meta name="robots" content="noindex, nofollow" />`.
 3. Semua rumus memakai `\(...\)` atau `\[...\]` tanpa tag kurung rusak.
 4. Diagram SVG memiliki ID `<marker>` unik dan teks tidak bertumpuk.
-5. Setiap `section.subbab-row` punya kolom kiri dan kolom kanan Cornell (`.col-cornell`).
-6. Untuk Fisika, contoh soal berjumlah 1–3 buah dan mencantumkan sumber dari `references/daftar-referensi-fisika.md`.
-7. Entri `data/catalog.js` sudah ditambahkan atau diperbarui `qaCount`-nya, serta dicek bebas syntax error.
+5. Setiap blok `.card-derivation` memiliki peta rantai besaran (`.deriv-chain`) dan/atau pohon cabang rumus dari induk ke bawahnya (`.formula-tree`) yang jelas.
+6. Setiap `section.subbab-row` punya kolom kiri dan kolom kanan Cornell (`.col-cornell`).
+7. Untuk Fisika, contoh soal berjumlah 1–3 buah dan mencantumkan sumber dari `references/daftar-referensi-fisika.md`.
+8. Entri `data/catalog.js` sudah ditambahkan atau diperbarui `qaCount`-nya, serta dicek bebas syntax error.
 
 ---
 
