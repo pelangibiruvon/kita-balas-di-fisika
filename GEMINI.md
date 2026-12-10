@@ -2,65 +2,183 @@
 
 Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran (**Fisika**, **Matematika**, dan **pelajaran lainnya**) yang dirancang agar konsep mudah dipahami dari akarnya, melatih logika, dan nyaman dihafal.
 
-Saat user meminta pembuatan rangkuman baru, penjelasan konsep, atau bertanya jawab di dalam folder ini, **wajib membaca dan mengikuti runbook teknis di `.agents/skills/buat-rangkuman/SKILL.md`**.
+## ⚡ Instruksi Eksekusi Cepat (WAJIB DIPATUHI)
+- Seluruh standar HTML, kelas CSS, 6 buku referensi, prosedur Q&A, skema `data/catalog.js`, dan perintah Git **sudah lengkap di file `GEMINI.md` ini** (otomatis aktif di setiap percakapan baru).
+- **JANGAN** membaca ulang `templates/template-catatan.html`, `assets/css/note-theme.css`, atau `references/daftar-referensi-fisika.md` saat membuat rangkuman baru. Cukup baca file materi user (jika ada) dan `data/catalog.js`, lalu langsung buat file catatan, perbarui `data/catalog.js`, dan upload.
+- **JANGAN** menjalankan server HTTP lokal atau membuka browser subagent saat membuat/memperbarui rangkuman rutin kecuali user memintanya secara khusus — agar proses langsung jalan cepat tanpa menunggu lama.
+
+---
+
+## Alur Kerja Harian (Materi → Langsung Upload → Belajar & Diskusi → Upload Diskusi Sesuai Persetujuan)
+
+1. **Tahap 1 — Terima Materi → Rangkum + Tambahan Referensi → Langsung Upload ke GitHub Pages**
+   - Saat user mengirimkan file materi atau topik baru, langsung buatkan halaman rangkuman HTML lengkap (`<mapel>/<nomor>-<slug>.html`) yang menggabungkan materi user dengan **tambahan penjelasan konseptual & 1–3 contoh soal dari buku referensi** (untuk **Fisika** mengacu pada 6 buku di bawah; untuk mata pelajaran lain pakai sumber user atau buku teks standar yang sesuai), lengkap dengan Pohon & Rantai Turunan, visual SVG/lokal, dan Pemantik Cornell kanan, lalu daftarkan ke `data/catalog.js`.
+   - **Langsung upload ke web (`git add`, `git commit`, `git push origin main`)** dan kirim link GitHub Pages-nya (`https://pelangibiruvon.github.io/kita-balas-di-fisika/<path>`) agar user bisa langsung membaca dan belajar dari web 24 jam.
+2. **Tahap 2 — Belajar di GitHub Pages → Sesi Diskusi di Chat**
+   - Setelah user belajar dari catatan di GitHub Pages, user berdiskusi atau menanyakan bagian yang belum dipahami di chat. Jawablah dengan Teknik Feynman yang jernih dan tetap mengacu pada buku sumber referensi.
+3. **Tahap 3 — Upload Hasil Diskusi ke GitHub Sesuai Persetujuan User (`GATE UPDATE DISKUSI`)**
+   - **DILARANG meng-upload (`git push`) hasil diskusi ke GitHub Pages secara otomatis tanpa persetujuan user.**
+   - Setelah diskusi selesai atau saat user memberi persetujuan eksplisit untuk memperbarui catatan, integrasikan poin diskusi ke blok `.card-qa` (**Pojok Diskusi & Q&A Saya**) + kartu `.cornell-cue` (`DARI Q&A`) bila relevan + perbarui `qaCount` & `updatedAt` di `data/catalog.js`, baru jalankan `git add`, `git commit`, dan `git push origin main`.
 
 ---
 
 ## 6 Prinsip Wajib Workspace
 
-### 1. Teknik Feynman + Pohon Turunan & Jembatan Kalkulus
-- Jelaskan seolah-olah mengajar dari nol dengan bahasa jernih dan analogi sehari-hari (**kenapa** rumus bisa berbentuk seperti itu).
-- Selalu pisahkan dan sorot **Rumus Dasar (akar konsep)** terlebih dahulu.
-- Pada blok **Pohon & Rantai Turunan (`.card-derivation`)**, tampilkan secara visual **dua hubungan turunan**:
-  1. **Rantai Turunan ↔ Integral antar-besaran** (misal Posisi $x(t)$ $\xrightarrow{d/dt}$ Kecepatan $v(t)$ $\xrightarrow{d/dt}$ Percepatan $a(t)$ beserta arah balik integralnya).
-  2. **Pohon Cabang Rumus dari Induk ke Kasus di Bawahnya** (misal dari Rumus Induk bercabang ke bawah menjadi GLB beserta rumus di bawahnya, GLBB beserta sub-cabang Jatuh Bebas/Vertikal, dan Gerak Umum).
-- Sertakan ringkasan singkat **Intuitif / Geometri → Jembatan Kalkulus** beserta **syarat berlaku / batas pakai** rumus.
-
-### 2. Visual Hybrid untuk Fisika (dan Pelajaran Eksak)
-- Setiap materi Fisika **wajib memiliki visual** agar konsep langsung terbayang:
-  - **Diagram Teknis** (grafik $x$-$t$/$v$-$t$, vektor, *Free Body Diagram*, bidang miring, lintasan, rangkaian) dibuat menggunakan **SVG inline presisi** dengan simbol, panah, dan warna yang konsisten dengan teks dan rumus.
-  - **Ilustrasi Analogi / Fenomena Nyata** (bila diperlukan) disimpan secara lokal di folder `<mapel>/images/` (misal `fisika/images/`) dan ditautkan dengan jalur relatif agar tidak pernah *broken link*.
-
-### 3. Layout 2-Kolom: Materi Kiri + Pemantik Cornell Kanan
-- Gunakan arsitektur **HTML Interaktif + Print-ready PDF** sesuai `templates/template-catatan.html` dan stylesheet `assets/css/note-theme.css`.
-- Setiap subbab atau sub-subbab **wajib** memakai baris 2-kolom (`section.subbab-row`):
-  - **Kolom Kiri (~67%)**: Intuisi Feynman, Rumus Dasar, Visual, Elaborasi Logika → Turunan, Contoh Soal, dan Pojok Q&A.
-  - **Kolom Kanan (~33%)**: **Pertanyaan Pemantik ala Cornell Note** dengan jawaban singkat tersembunyi (*click-to-reveal*) untuk melatih *active recall* dan mendeteksi jebakan ujian, plus kotak kata kunci ingatan.
-- Di akhir dokumen, wajib ada **Kesimpulan Cornell (Intisari 30 Detik)**.
-
-### 4. Kode 6 Warna Semantik (Konsisten untuk Memori)
-Selalu gunakan kelas blok warna standar di `assets/css/note-theme.css` tanpa membuat skema warna acak:
-- **Teal (`.card-feynman`)**: Intuisi Feynman & Analogi.
-- **Coral / Rose (`.card-formula`)**: Rumus Dasar (Akar Konsep).
-- **Violet (`.card-derivation`)**: Peta Turunan — Rantai Besaran (`.deriv-chain`), Pohon Cabang Rumus Induk → Bawahnya (`.formula-tree`), Jembatan Kalkulus & Syarat Berlaku.
-- **Amber (`.cornell-cue`)**: Pertanyaan Pemantik Cornell (Kolom Kanan).
-- **Emerald (`.card-example`)**: Contoh Soal Referensi (1–3 soal efisien).
-- **Sky (`.card-qa`)**: Pojok Diskusi & Q&A Saya (*Living Q&A*).
-
-### 5. Contoh Soal Efisien (1–3 Soal) dari 6 Buku Referensi
-- Rangkuman bertujuan memahami konsep secara efisien — **cukup 1–3 contoh soal strategis** per bab yang melatih logika (bukan tumpukan bank soal massal, kecuali user memintanya secara eksplisit).
-- Untuk mata pelajaran **Fisika**, soal dan alur konseptual **wajib merujuk** pada daftar 6 buku di `references/daftar-referensi-fisika.md` (Halliday-Resnick-Walker Ed. 10 & Ed. 7 Jilid 2, Mikrajuddin ITB, Giancoli, Serway & Jewett, Satriawan UGM) dan mencantumkan sumber bukunya pada `.ref-badge`.
-
-### 6. Protokol *Living Q&A* (Catat Pertanyaan User ke Rangkuman)
-Workspace ini tumbuh bersama sesi tanya-jawab user:
-1. Ketika user bertanya atau berdiskusi tentang suatu konsep selama belajar:
-   - Jawablah pertanyaan tersebut di chat dengan teknik Feynman yang jernih dan membumi.
-   - **Segera integrasikan** inti pertanyaan user beserta pencerahannya ke dalam blok `.card-qa` (**Pojok Diskusi & Q&A Saya**) di file HTML bab yang relevan.
-   - Jika pertanyaan tersebut mengungkap jebakan konsep penting, tambahkan pula **1 kartu `.cornell-cue`** bertag `DARI Q&A` di kolom kanan subbab terkait.
-   - Perbarui jumlah `qaCount` dan `updatedAt` pada entri bab tersebut di `data/catalog.js` agar terlihat di Rak Buku (`index.html`).
-2. Jika bab yang ditanyakan belum ada file HTML-nya, tawarkan dengan ramah untuk membuatkan file rangkuman bab tersebut atau mencatatnya ke bab yang user pilih.
+1. **Teknik Feynman + Pohon Turunan & Jembatan Kalkulus**
+   - Jelaskan seolah-olah mengajar dari nol dengan bahasa jernih dan analogi sehari-hari (**kenapa** rumus berbentuk seperti itu).
+   - Pisahkan dan sorot **Rumus Dasar (akar konsep)** terlebih dahulu.
+   - Pada blok **Pohon & Rantai Turunan (`.card-derivation`)**, tampilkan secara visual **dua hubungan turunan**:
+     1) **Rantai Turunan ↔ Integral antar-besaran** (`.deriv-chain`, misal Posisi `x(t)` → `d/dt` → Kecepatan `v(t)` → `d/dt` → Percepatan `a(t)` beserta arah balik `∫ dt`).
+     2) **Pohon Cabang Rumus dari Induk ke Kasus di Bawahnya** (`.formula-tree`, misal dari Rumus Induk bercabang ke bawah menjadi GLB beserta rumus di bawahnya, GLBB beserta sub-cabang Jatuh Bebas/Vertikal, dan Gerak Umum).
+   - Sertakan ringkasan **Intuitif / Geometri → Jembatan Kalkulus** (`.step-list`) beserta **syarat berlaku / batas pakai** (`.condition-box`).
+2. **Visual Hybrid untuk Fisika (dan Pelajaran Eksak)**
+   - Setiap materi Fisika **wajib memiliki visual** di dalam `.card-visual`:
+     - **Diagram Teknis** (grafik `x-t`/`v-t`, vektor, *Free Body Diagram*, bidang miring, lintasan, rangkaian) dibuat menggunakan **SVG inline presisi** dengan simbol, panah, dan warna yang konsisten.
+     - **Ilustrasi Analogi / Fenomena Nyata** (bila perlu) disimpan lokal di `<mapel>/images/` dan ditautkan dengan jalur relatif `images/nama-file.png`.
+3. **Layout 2-Kolom: Materi Kiri + Pemantik Cornell Kanan**
+   - Setiap subbab atau sub-subbab wajib memakai `<section class="subbab-row" id="subbab-X" data-subbab="X.Y Judul">`:
+     - **Kolom Kiri (`.col-content`, ~67%)**: Intuisi Feynman, Rumus Dasar, Visual, Pohon & Rantai Turunan, Contoh Soal, dan Pojok Q&A.
+     - **Kolom Kanan (`.col-cornell`, ~33%)**: 2–4 kartu **Pertanyaan Pemantik ala Cornell Note** (`.cornell-cue`) dengan jawaban singkat *click-to-reveal* (`is-logika`, `is-jebakan`, `is-intuisi`, `is-aplikasi`, `is-qa`) + `.cornell-keywords`.
+   - Di akhir dokumen wajib ada `footer.note-summary` (**Kesimpulan Cornell — Intisari 30 Detik**, 3 kartu `.summary-card`).
+4. **Kode 6 Warna Semantik (Gunakan Kelas Standar di `assets/css/note-theme.css`)**
+   - **Teal (`.card-feynman`)**: Intuisi Feynman & Analogi.
+   - **Coral / Rose (`.card-formula`)**: Rumus Dasar (Akar Konsep).
+   - **Violet (`.card-derivation`)**: Peta Turunan — `.deriv-chain`, `.formula-tree`, `.step-list`, `.condition-box`.
+   - **Amber (`.cornell-cue`)**: Pertanyaan Pemantik Cornell (Kolom Kanan).
+   - **Emerald (`.card-example`)**: Contoh Soal Referensi (1–3 soal efisien).
+   - **Sky (`.card-qa`)**: Pojok Diskusi & Q&A Saya (*Living Q&A*).
+5. **Contoh Soal Efisien (1–3 Soal)**
+   - Cukup **1–3 contoh soal strategis** per bab yang melatih logika dan *sanity check* (bukan tumpukan latihan soal massal, kecuali user meminta khusus). Untuk Fisika wajib merujuk daftar 6 buku di bawah dan mencantumkan sumber pada `.ref-badge`.
+6. **Protokol *Living Q&A* (Sesuai Persetujuan User)**
+   - Jawab pertanyaan diskusi user di chat dengan Teknik Feynman + buku referensi.
+   - Tunggu persetujuan user sebelum meng-upload ke GitHub Pages. Setelah disetujui: tambahkan `.qa-item` ke blok `.card-qa`, tambahkan kartu `.cornell-cue` bertag `DARI Q&A` di `.col-cornell` subbab terkait bila mengungkap jebakan penting, perbarui `qaCount` & `updatedAt` di `data/catalog.js`, lalu push ke `origin main`.
+   - Jika bab yang ditanyakan belum ada file HTML-nya, tawarkan membuatkan rangkuman bab baru atau menyimpannya ke bab pilihan user.
 
 ---
 
-## Struktur Workspace
-- `index.html` — Dashboard Rak Buku Rangkuman (dapat dibuka langsung via `file:///`).
-- `data/catalog.js` — Daftar metadata seluruh catatan dan daftar referensi pustaka.
-- `assets/` — CSS dan JS terpusat (`note-theme.css`, `note-interactive.js`, `dashboard.css`, `dashboard.js`).
-- `templates/template-catatan.html` — Master template & demo interaktif.
-- `references/daftar-referensi-fisika.md` — Peta 6 buku pustaka utama Fisika Dasar.
-- `fisika/`, `matematika/`, `lainnya/` — Folder rangkuman per mata pelajaran beserta subfolder `images/`.
+## 📚 6 Buku Referensi Utama Fisika Dasar
+
+1. **Halliday, D., Resnick, R., & Walker, J. (2013).** *Fundamentals of Physics* (10th ed.). Wiley. — *Checkpoint intuisi, penurunan kalkulus jernih, soal bertingkat.*
+2. **Mikrajuddin, A. (2016).** *Fisika Dasar 1*. Bandung: ITB. — *Runtut berbahasa Indonesia, jembatan kalkulus & notasi TPB/S1 Indonesia.*
+3. **Giancoli, D. C. (2005).** *Physics: Principles with Applications* (Vol. 1). Pearson. — *Analogi sehari-hari (Feynman) & pertanyaan konseptual.*
+4. **Jewett, J. W., & Serway, R. (2008).** *Physics for Scientists and Engineers with Modern Physics*. — *Diagram vektor/FBD tajam & analisis terstruktur.*
+5. **Satriawan, M. (2012).** *Fisika Dasar*. Departemen Fisika, UGM. — *Definisi padat & soal standar kuliah Indonesia.*
+6. **Halliday, Resnick, & Walker (2010).** *Fisika Dasar Edisi 7 Jilid 2*. Jakarta: Erlangga. — *Rujukan Fisika Dasar 2 berbahasa Indonesia.*
+
+Format tag `.ref-badge`: `📚 Ref: Halliday, Resnick & Walker (Ed. 10, Bab X)` atau `📚 Ref: Mikrajuddin Abdullah (ITB, 2016, Bab X)`.
 
 ---
 
-## Sinkronisasi Online 24 Jam (GitHub Pages)
-Workspace ini terhubung ke repository GitHub (`origin` branch `main`) dan ditayangkan melalui GitHub Pages (`.nojekyll` aktif + `noindex, nofollow` pada setiap halaman HTML). Setiap selesai menambah rangkuman bab baru atau mencatat *Living Q&A*, tawarkan atau langsung lakukan `git add .`, `git commit`, dan `git push origin main` saat user ingin memperbarui versi online 24 jam-nya.
+## 🧩 Blueprint HTML, KaTeX & SVG Siap Pakai
+
+### Penamaan File & `<head>` Wajib (dari subfolder `<mapel>/<nomor>-<slug>.html`)
+- Lokasi file: `fisika/01-nama-bab.html`, `matematika/01-nama-bab.html`, atau `lainnya/01-nama-bab.html`.
+- Template `<head>`:
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Judul Bab — Kita Balas di Fisika</title>
+  <link rel="stylesheet" href="../assets/css/note-theme.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/note-interactive.js"></script>
+</head>
+```
+
+### Struktur Elemen & Kelas Standar (`<body>`)
+- **Toolbar & Banner Offline**:
+  `nav.note-toolbar` > `.toolbar-inner` > `.toolbar-group` (`a.toolbar-btn[href="../index.html"]` "← Rak Buku", `select#toc-jump.toolbar-select`) + `.toolbar-group` (`button#btn-toggle-all-cues.toolbar-btn`, `button#btn-toggle-grid.toolbar-btn`, `button#btn-print-pdf.toolbar-btn.is-primary`), diikuti `div#offline-math-banner.offline-math-banner`.
+- **Kertas & Header**:
+  `main.note-shell` > `article.note-sheet.has-dot-grid` > `header.note-header` (`.header-top-row` berisi `.badge-group` [`span.subject-badge.is-fisika|is-matematika|is-lainnya`, `span.chapter-badge`] & `span.header-refs`; `h1.note-title`; `p.note-subtitle`; `div.color-legend` dengan 6 `span.legend-pill.is-teal|is-rose|is-violet|is-amber|is-emerald|is-sky`).
+- **Daftar Subbab (`div.subbab-list`)**: tiap subbab memakai `<section class="subbab-row" id="subbab-1" data-subbab="1.1 Judul">`:
+  - **Kolom Kiri (`.col-content`)**:
+    - `.subbab-heading` > `span.subbab-num` (atau `.is-emerald`) + `h2`
+    - `.card-feynman`: `.card-eyebrow` + paragraf analogi.
+    - `.card-formula`: `.card-eyebrow` + `.formula-grid` (atau `.formula-grid.is-single`) berisi `.formula-item` (`.formula-math` + `p.formula-caption`).
+    - `figure.card-visual`: `.visual-header` + `svg.svg-diagram` (atau `img.local-figure-img`) + `figcaption`.
+    - `.card-derivation`:
+      ```html
+      <div class="card-derivation">
+        <div class="card-eyebrow"><span>🌳 Peta Turunan: Rantai Besaran &amp; Cabang Rumus</span><span class="card-tag">Induk → Bawahnya</span></div>
+        <div class="deriv-chain">
+          <div class="chain-node"><span class="chain-label">Besaran 1</span><span class="chain-sym">\(x(t)\)</span></div>
+          <div class="chain-link">
+            <span class="chain-op is-diff">→ turunkan \(d/dt\)</span>
+            <span class="chain-op is-int">← integralkan \(\int dt\)</span>
+          </div>
+          <div class="chain-node"><span class="chain-label">Besaran 2</span><span class="chain-sym">\(v(t)\)</span></div>
+        </div>
+        <div class="formula-tree">
+          <div class="tree-root"><span class="tree-badge">🌱 Rumus Induk</span><span class="tree-root-math">\( ... \)</span></div>
+          <div class="tree-branches">
+            <div class="tree-branch is-teal"><!-- atau is-violet / is-rose -->
+              <div class="branch-head"><span class="branch-title">1. Nama Kasus</span><span class="branch-cond">Syarat: \(...\)</span></div>
+              <div class="branch-children">
+                <div class="child-formula"><span class="child-math">\(...\)</span><span class="child-note">penjelasan singkat</span></div>
+              </div>
+              <div class="branch-sub">
+                <span class="sub-label">↳ Turunan Khusus di Bawahnya:</span>
+                <div class="sub-pills"><span class="sub-pill"><strong>Sub-kasus</strong>: \(...\)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ol class="step-list"><li class="step-item"><span class="step-num">1</span><div class="step-body">...<div class="math-block">\[ ... \]</div></div></li></ol>
+        <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> ...</div>
+      </div>
+      ```
+    - `.card-example`: `.card-eyebrow` (judul + `span.ref-badge`) + `.example-problem` + `.solution-steps` (akhiri dengan `span.sanity-check`).
+    - `.card-qa`: `.card-eyebrow` + `.qa-list` berisi `.qa-item` (`p.qa-question` "🙋 Pertanyaanku: ..." + `div.qa-answer` "💡 Pencerahan Feynman: ...").
+  - **Kolom Kanan (`aside.col-cornell`)**:
+    - `.cornell-header` + 2–4 `article.cornell-cue`:
+      ```html
+      <article class="cornell-cue">
+        <button type="button" class="cue-trigger" aria-expanded="false">
+          <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Pertanyaan?</p></div>
+          <span class="cue-chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="cue-answer"><p><strong>Inti Jawaban:</strong> ...</p></div>
+      </article>
+      ```
+      Varian `.cue-badge`: `is-logika`, `is-jebakan`, `is-intuisi`, `is-aplikasi`, `is-qa`.
+    - Penutup kolom kanan: `div.cornell-keywords`.
+- **Footer Kesimpulan**: `footer.note-summary` > `.summary-title-row` (`span.summary-pill`) + `.summary-grid` (3 `div.summary-card.is-teal|is-violet|is-rose`).
+
+### Aturan KaTeX & SVG
+- **Selalu** pakai `\(...\)` (inline) dan `\[...\]` (display) — jangan pakai `$` mentah; tulis `<` / `>` di rumus sebagai `\lt` / `\gt`.
+- **SVG**: gunakan `viewBox="0 0 580 230"` + `class="svg-diagram"` tanpa atribut pixel tetap; ID `<marker id="...">` wajib unik per SVG (mis. `arrow-bab2-1`); beri jarak label aman agar tidak bertumpuk.
+
+---
+
+## 📦 Katalog `data/catalog.js` & Push ke GitHub Pages
+
+1. Tambahkan/perbarui objek di array `window.STUDY_CATALOG` di `data/catalog.js` (tetap file `.js`, jangan diubah menjadi `fetch()` JSON agar `file:///` tetap jalan):
+```js
+{
+  id: "fisika-01-kinematika-1d",
+  subject: "fisika", // "fisika" | "matematika" | "lainnya" | "template"
+  subjectLabel: "Fisika Dasar 1",
+  chapter: "Bab 01",
+  title: "Judul Bab",
+  subtitle: "Ringkasan 1 kalimat fokus logika bab.",
+  path: "fisika/01-nama-bab.html",
+  references: ["Halliday Ed.10 Bab 2", "Mikrajuddin ITB Bab 2"],
+  tags: ["Feynman", "Kalkulus", "Contoh Soal"],
+  qaCount: 0,
+  updatedAt: "2026-12-10",
+  isTemplate: false
+}
+```
+2. **Perintah Upload ke GitHub Pages (Windows PowerShell)** — selalu refresh PATH terlebih dahulu:
+   - Untuk **materi baru** → langsung jalankan; untuk **hasil diskusi / Living Q&A** → tunggu persetujuan user dulu:
+   ```powershell
+   $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User"); git add .; git commit -m "Tambah rangkuman: <judul>"; git push origin main
+   ```
+3. **Link Web Live 24 Jam** untuk dibagikan ke user:
+   - Rak Buku: `https://pelangibiruvon.github.io/kita-balas-di-fisika/`
+   - Halaman Bab: `https://pelangibiruvon.github.io/kita-balas-di-fisika/<path>`
