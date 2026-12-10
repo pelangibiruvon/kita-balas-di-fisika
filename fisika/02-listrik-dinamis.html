@@ -28,7 +28,7 @@
     </div>
   </nav>
 
-  <div id="offline-math-banner" class="offline-math-banner" hidden>
+  <div id="offline-math-banner" class="offline-math-banner" role="status">
     Mode offline terdeteksi atau KaTeX CDN belum termuat: rumus tampil dalam sintaks LaTeX mentah sampai koneksi tersedia.
   </div>
 
@@ -88,6 +88,18 @@
                   <div class="formula-math">\[ I = n\,e\,v_d\,A, \qquad J = \frac{I}{A} = n\,e\,v_d \]</div>
                   <p class="formula-caption">Model mikroskopis &amp; rapat arus \(J\) (\(\text{A/m}^2\)); \(n\) kerapatan pembawa muatan (\(\text{m}^{-3}\)), \(v_d\) kecepatan hanyut.</p>
                 </div>
+              </div>
+              <!-- Keterangan lambang pertama kali muncul di Bab 02 (tidak diulang di subbab/soal berikutnya) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Subbab 2.1">
+                <span class="symbol-legend-title">📌 Keterangan Lambang:</span>
+                <span class="symbol-chip">\(I\) = kuat arus (\(\text{A} = \text{C/s}\))</span>
+                <span class="symbol-chip">\(q, Q\) = muatan listrik (\(\text{C}\))</span>
+                <span class="symbol-chip">\(t\) = waktu (\(\text{s}\))</span>
+                <span class="symbol-chip">\(J\) = rapat arus (\(\text{A/m}^2\))</span>
+                <span class="symbol-chip">\(n\) = kerapatan elektron bebas (\(\text{m}^{-3}\))</span>
+                <span class="symbol-chip">\(e\) = muatan elektron (\(1{,}6\times 10^{-19}\text{ C}\))</span>
+                <span class="symbol-chip">\(v_d\) = kecepatan hanyut (\(\text{m/s}\))</span>
+                <span class="symbol-chip">\(A\) = luas penampang kawat (\(\text{m}^2\))</span>
               </div>
             </div>
 
@@ -244,7 +256,41 @@
             <div class="card-example">
               <div class="card-eyebrow"><span>📝 Contoh Soal 2.1 — Kecepatan Hanyut &amp; Rapat Arus</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 21–22 &amp; Halliday Ed. 10 Bab 26</span></div>
               <div class="example-problem">
-                Di dalam sebuah penghantar kawat berpenampang \(A = 1\text{ mm}^2\) terdapat \(n = 3\times 10^{21}\) elektron bebas per \(\text{m}^3\). Jika kawat dialiri arus listrik \(I = 12\text{ A}\), hitung: (a) kecepatan hanyut elektron \(v_d\), dan (b) rapat arusnya \(J\)!
+                <p>
+                  Di dalam sebuah penghantar kawat berpenampang \(A = 1\text{ mm}^2\) terdapat \(n = 3\times 10^{21}\) elektron bebas per \(\text{m}^3\). Jika kawat dialiri arus listrik \(I = 12\text{ A}\), hitung: (a) kecepatan hanyut elektron \(v_d\), dan (b) rapat arusnya \(J\)!
+                </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 118" class="svg-diagram" role="img" aria-label="Kawat silinder berpenampang A = 1 milimeter persegi dialiri arus I = 12 Ampere ke kanan sementara elektron bebas hanyut dengan v_d ke kiri">
+                    <defs>
+                      <marker id="ex-2-1-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                      </marker>
+                      <marker id="ex-2-1-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                      </marker>
+                    </defs>
+                    <!-- Tabung kawat -->
+                    <line x1="88" y1="36" x2="432" y2="36" stroke="#334155" stroke-width="2" />
+                    <line x1="88" y1="88" x2="432" y2="88" stroke="#334155" stroke-width="2" />
+                    <ellipse cx="88" cy="62" rx="14" ry="26" fill="#f1f5f9" stroke="#334155" stroke-width="2" />
+                    <ellipse cx="432" cy="62" rx="14" ry="26" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+                    <text x="466" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">A = 1 mm²</text>
+                    <text x="466" y="73" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">(10⁻⁶ m²)</text>
+
+                    <!-- Arus I ke kanan -->
+                    <line x1="126" y1="22" x2="236" y2="22" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ex-2-1-teal)" />
+                    <text x="181" y="14" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Arus I = 12 A (kanan)</text>
+
+                    <!-- Elektron & hanyut v_d ke kiri -->
+                    <circle cx="308" cy="62" r="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.8" />
+                    <text x="308" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">e⁻</text>
+                    <line x1="292" y1="62" x2="210" y2="62" stroke="#be123c" stroke-width="2.4" marker-end="url(#ex-2-1-rose)" />
+                    <text x="251" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">v_d = ?</text>
+
+                    <text x="260" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Kerapatan n = 3 × 10²¹ elektron/m³ &nbsp;|&nbsp; Rapat arus J = I / A = ... ?</text>
+                  </svg>
+                  <figcaption>Sketsa penampang penghantar: elektron negatif mengalir berlawanan arah arus konvensional \(I\), keduanya menembus luas penampang \(A\).</figcaption>
+                </figure>
               </div>
               <div class="solution-steps">
                 <p><strong>1. Ubah satuan ke SI:</strong> \(A = 1\text{ mm}^2 = 10^{-6}\text{ m}^2\), muatan elektron \(e = 1{,}6\times 10^{-19}\text{ C}\).</p>
@@ -323,6 +369,16 @@
                   <div class="formula-math">\[ R = \rho\frac{L}{A}, \qquad \rho(T) = \rho_0(1 + \alpha\,\Delta T) \]</div>
                   <p class="formula-caption">Resistansi geometri kawat (\(\rho\) dalam \(\Omega\cdot\text{m}\)) dan perubahan terhadap suhu (\(\Delta T = T - T_0\)).</p>
                 </div>
+              </div>
+              <!-- Hanya lambang BARU (I, A tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 2.2">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(V\) = beda potensial/tegangan (\(\text{V}\))</span>
+                <span class="symbol-chip">\(R\) = hambatan listrik (\(\Omega\))</span>
+                <span class="symbol-chip">\(\rho\) = hambat jenis (\(\Omega\cdot\text{m}\))</span>
+                <span class="symbol-chip">\(L\) = panjang kawat (\(\text{m}\))</span>
+                <span class="symbol-chip">\(\alpha\) = koefisien suhu resistivitas (\({}^\circ\text{C}^{-1}\))</span>
+                <span class="symbol-chip">\(T, \Delta T\) = suhu / perubahan suhu (\({}^\circ\text{C}\) atau \(\text{K}\))</span>
               </div>
             </div>
 
@@ -452,6 +508,52 @@
               <div class="example-problem">
                 <p><strong>(a) Metode Amper-Voltmeter (Hal. 24–25):</strong> Sebuah resistor diukur dengan amperemeter seri yang terbaca \(I = 0{,}3\text{ A}\) dan voltmeter paralel yang terbaca \(V = 1{,}5\text{ V}\). Hitung besar hambatan \(R\).</p>
                 <p><strong>(b) Perbandingan Kawat Aluminium vs Besi (Hal. 27–28):</strong> Sebatang aluminium panjangnya \(L_{\text{Al}} = 2{,}5\text{ m}\), penampang \(A_{\text{Al}} = 5\text{ cm}^2\), dengan hambat jenis \(\rho_{\text{Al}} = 2{,}63\times 10^{-8}\ \Omega\cdot\text{m}\). Jika hambatan aluminium sama dengan hambatan sepotong kawat besi berdiameter \(d = 15\text{ mm}\) (\(\rho_{\text{Fe}} = 10\times 10^{-8}\ \Omega\cdot\text{m}\)), berapakah panjang kawat besi \(L_{\text{Fe}}\)?</p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 138" class="svg-diagram" role="img" aria-label="Kiri rangkaian amperemeter seri 0,3 A dan voltmeter paralel 1,5 V mengukur R; kanan perbandingan batang Aluminium 2,5 m dengan kawat Besi berdiameter 15 mm">
+                    <defs>
+                      <marker id="ex-2-2-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                      </marker>
+                    </defs>
+                    <!-- Panel kiri (a) -->
+                    <rect x="10" y="8" width="246" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="133" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">(a) Amper-Voltmeter (R = ?)</text>
+                    <line x1="26" y1="78" x2="238" y2="78" stroke="#334155" stroke-width="1.8" />
+                    <line x1="28" y1="68" x2="54" y2="68" stroke="#0f766e" stroke-width="2" marker-end="url(#ex-2-2-teal)" />
+                    <text x="41" y="61" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">I = 0,3 A</text>
+                    <!-- Amperemeter A (seri) -->
+                    <circle cx="80" cy="78" r="14" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8" />
+                    <text x="80" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">A</text>
+                    <!-- Resistor R -->
+                    <rect x="136" y="68" width="56" height="20" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6" />
+                    <text x="164" y="82" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">R = ?</text>
+                    <!-- Voltmeter V (paralel di atas R) -->
+                    <polyline points="122,78 122,44 148,44" fill="none" stroke="#334155" stroke-width="1.5" />
+                    <polyline points="180,44 206,44 206,78" fill="none" stroke="#334155" stroke-width="1.5" />
+                    <circle cx="164" cy="44" r="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+                    <text x="164" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">V</text>
+                    <text x="164" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Terbaca V = 1,5 V</text>
+
+                    <!-- Panel kanan (b) -->
+                    <rect x="268" y="8" width="262" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="399" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">(b) Aluminium vs Besi (R_Al = R_Fe)</text>
+                    <!-- Batang Al -->
+                    <rect x="286" y="40" width="166" height="22" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.6" />
+                    <text x="369" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Al: L = 2,5 m | A = 5 cm²</text>
+                    <!-- Kawat Fe -->
+                    <rect x="286" y="78" width="96" height="22" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6" />
+                    <text x="334" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">Fe: L_Fe = ?</text>
+                    <text x="454" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">d = 15 mm</text>
+                    <text x="399" y="118" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">ρ_Al = 2,63×10⁻⁸ | ρ_Fe = 10×10⁻⁸ Ω·m</text>
+                  </svg>
+                  <figcaption>Sketsa dua soal Subbab 2.2: pemasangan seri amperemeter &amp; paralel voltmeter pada (a), serta perbandingan dimensi dua penghantar berhambatan sama pada (b).</figcaption>
+                </figure>
+              </div>
+              <!-- Hanya lambang BARU untuk Soal 2.2b (L, A, R, ρ tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Soal 2.2b">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(d\) = diameter kawat (\(\text{m}\))</span>
+                <span class="symbol-chip">\(r\) = jari-jari penampang (\(\text{m}\))</span>
               </div>
               <div class="solution-steps">
                 <p><strong>Penyelesaian (a):</strong></p>
@@ -552,6 +654,12 @@
                   </tr>
                 </tbody>
               </table>
+              <!-- Hanya lambang BARU (R, I, V tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 2.3">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(R_s, R_p, R_{\text{eq}}\) = hambatan seri, paralel, ekivalen (\(\Omega\))</span>
+                <span class="symbol-chip">\(P\) = daya listrik (\(\text{W} = \text{J/s}\))</span>
+              </div>
             </div>
 
             <figure class="card-visual">
@@ -773,6 +881,12 @@
                   <p class="formula-caption"><strong>Transformasi \(\Delta \to Y\) (\(\sum R = R_1+R_2+R_3\)):</strong> Kaki bintang = hasil kali 2 sisi pengapit sudut dibagi jumlah ketiga sisi.</p>
                 </div>
               </div>
+              <!-- Hanya lambang BARU (R, I tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 2.4">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(I_G\) = arus galvanometer jembatan (\(\text{A}\))</span>
+                <span class="symbol-chip">\(R_x\) = hambatan tak diketahui (\(\Omega\))</span>
+              </div>
             </div>
 
             <figure class="card-visual">
@@ -875,6 +989,45 @@
               <div class="example-problem">
                 <p><strong>(a) Dua Rangkaian Jembatan (Hal. 34–35):</strong> Hitung hambatan pengganti dari: (i) Jembatan atas \(12\ \Omega\) &amp; \(6\ \Omega\), bawah \(4\ \Omega\) &amp; \(2\ \Omega\), tengah \(10\ \Omega\); dan (ii) Jembatan kiri berbentuk segitiga \(6\ \Omega, 6\ \Omega, 6\ \Omega\) disambung kanan atas \(10\ \Omega\) serta kanan bawah \(2\ \Omega\).</p>
                 <p><strong>(b) Alat Ukur Wheatstone (Hal. 41–42):</strong> Hambatan tak diketahui \(R_x\) dipasang pada Jembatan Wheatstone bersama \(R_1 = 3\ \Omega,\ R_2 = 2\ \Omega,\ R_3 = 10\ \Omega\). Jika jarum galvanometer menunjukkan angka nol, hitung \(R_x\).</p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 158" class="svg-diagram" role="img" aria-label="Dua rangkaian jembatan soal 2.4a: kiri jembatan setimbang 12, 6, 4, 2 dan tengah 10 ohm; kanan jembatan tak setimbang segitiga kiri 6, 6, 6 ohm disambung kanan 10 dan 2 ohm">
+                    <defs>
+                      <marker id="ex-2-4-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+                        <circle cx="5" cy="5" r="4" fill="#0f172a" />
+                      </marker>
+                    </defs>
+                    <!-- Panel kiri (a.i): Jembatan 12, 6, 4, 2, tengah 10 -->
+                    <rect x="10" y="8" width="250" height="142" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="135" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">(a.i) Jembatan: Cek 12×2 vs 4×6</text>
+                    <polygon points="48,84 135,44 222,84 135,124" fill="none" stroke="#334155" stroke-width="1.8" />
+                    <line x1="135" y1="44" x2="135" y2="124" stroke="#be123c" stroke-width="1.8" />
+                    <line x1="24" y1="84" x2="48" y2="84" stroke="#334155" stroke-width="1.8" />
+                    <line x1="222" y1="84" x2="246" y2="84" stroke="#334155" stroke-width="1.8" />
+                    <circle cx="48" cy="84" r="3" fill="#0f172a" /><circle cx="222" cy="84" r="3" fill="#0f172a" />
+                    <rect x="70" y="51" width="32" height="16" rx="3" fill="#ccfbf1" stroke="#0f766e" /><text x="86" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">12Ω</text>
+                    <rect x="168" y="51" width="28" height="16" rx="3" fill="#e0f2fe" stroke="#0284c7" /><text x="182" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">6Ω</text>
+                    <rect x="72" y="101" width="28" height="16" rx="3" fill="#e0f2fe" stroke="#0284c7" /><text x="86" y="113" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">4Ω</text>
+                    <rect x="168" y="101" width="28" height="16" rx="3" fill="#ccfbf1" stroke="#0f766e" /><text x="182" y="113" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">2Ω</text>
+                    <rect x="119" y="76" width="32" height="16" rx="3" fill="#ffe4e6" stroke="#e11d48" /><text x="135" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">10Ω</text>
+                    <text x="135" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">Setimbang → 10Ω dicabut!</text>
+
+                    <!-- Panel kanan (a.ii): Segitiga kiri 6,6,6 + kanan 10 & 2 -->
+                    <rect x="274" y="8" width="256" height="142" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="402" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">(a.ii) Tak Setimbang (Δ → Y)</text>
+                    <polygon points="318,84 398,44 398,124" fill="none" stroke="#6d28d9" stroke-width="2" />
+                    <polyline points="398,44 486,84 398,124" fill="none" stroke="#334155" stroke-width="1.8" />
+                    <line x1="292" y1="84" x2="318" y2="84" stroke="#334155" stroke-width="1.8" />
+                    <line x1="486" y1="84" x2="512" y2="84" stroke="#334155" stroke-width="1.8" />
+                    <circle cx="318" cy="84" r="3" fill="#0f172a" /><circle cx="486" cy="84" r="3" fill="#0f172a" />
+                    <rect x="338" y="51" width="28" height="16" rx="3" fill="#ede9fe" stroke="#7c3aed" /><text x="352" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5b21b6">6Ω</text>
+                    <rect x="338" y="101" width="28" height="16" rx="3" fill="#ede9fe" stroke="#7c3aed" /><text x="352" y="113" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5b21b6">6Ω</text>
+                    <rect x="384" y="76" width="28" height="16" rx="3" fill="#ede9fe" stroke="#7c3aed" /><text x="398" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5b21b6">6Ω</text>
+                    <rect x="434" y="51" width="32" height="16" rx="3" fill="#e0f2fe" stroke="#0284c7" /><text x="450" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">10Ω</text>
+                    <rect x="436" y="101" width="28" height="16" rx="3" fill="#e0f2fe" stroke="#0284c7" /><text x="450" y="113" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">2Ω</text>
+                    <text x="402" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6d28d9">6×2 ≠ 6×10 → ubah Δ(6,6,6) ke Y</text>
+                  </svg>
+                  <figcaption>Sketsa dua soal jembatan: kiri memenuhi syarat silang setimbang sehingga resistor tengah dibuang; kanan tidak setimbang sehingga segitiga kiri diubah ke bintang \(Y\).</figcaption>
+                </figure>
               </div>
               <div class="solution-steps">
                 <p><strong>Penyelesaian (a.i):</strong> Cek silang: \(12 \times 2 = 24\) dan \(4 \times 6 = 24\) (<strong>sama → setimbang!</strong>). Resistor \(10\ \Omega\) di tengah dilepas:</p>
@@ -950,6 +1103,14 @@
                   <div class="formula-math">\[ \sum I_{\text{masuk}} = \sum I_{\text{keluar}}, \qquad \sum \Delta V_{\text{loop}} = 0 \ \Big(\text{atau } \sum \varepsilon + \sum IR = 0\Big) \]</div>
                   <p class="formula-caption">Hukum I Kirchhoff (Kekekalan Muatan) dan Hukum II Kirchhoff (Kekekalan Energi pada loop tertutup).</p>
                 </div>
+              </div>
+              <!-- Hanya lambang BARU (q, I, R, V tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 2.5">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(\varepsilon\) = gaya gerak listrik / GGL baterai (\(\text{V}\))</span>
+                <span class="symbol-chip">\(r\) = hambatan dalam baterai (\(\Omega\))</span>
+                <span class="symbol-chip">\(W\) = energi/usaha listrik (\(\text{J}\))</span>
+                <span class="symbol-chip">\(V_{\text{jepit}}\) = tegangan terminal baterai (\(\text{V}\))</span>
               </div>
             </div>
 
@@ -1146,6 +1307,11 @@
                   <p class="formula-caption">Daya listrik (\(\text{Watt} = \text{J/s}\)); skala kuadratik berlaku pada alat berhambatan \(R\) tetap.</p>
                 </div>
               </div>
+              <!-- Hanya lambang BARU (W, P, V, I, R, t tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 2.6">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(W_{\text{kal}}\) = energi kalor listrik (\(\text{kal}\), \(1\text{ kal} = 4{,}2\text{ J}\))</span>
+              </div>
             </div>
 
             <figure class="card-visual">
@@ -1241,7 +1407,15 @@
             <div class="card-example">
               <div class="card-eyebrow"><span>📝 Contoh Soal 2.6 — Tungku Listrik Saat Tegangan Rumah Turun</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 51–52</span></div>
               <div class="example-problem">
-                Sebuah tungku listrik bertuliskan spesifikasi \(144\text{ W},\ 120\text{ V}\) digunakan untuk memasak \(m = 500\text{ g}\) air dari suhu \(30^\circ\text{C}\) hingga mendidih (\(100^\circ\text{C}\)). Pada saat itu tegangan listrik rumah turun menjadi \(100\text{ V}\) (<em>catatan perbaikan typo slide hal. 51 yang tertulis "100 watt" → maksudnya tegangan \(100\text{ volt}\)</em>). Berapa detik waktu yang dibutuhkan?
+                <p>
+                  Sebuah tungku listrik bertuliskan spesifikasi \(144\text{ W},\ 120\text{ V}\) digunakan untuk memasak \(m = 500\text{ g}\) air dari suhu \(30^\circ\text{C}\) hingga mendidih (\(100^\circ\text{C}\)). Pada saat itu tegangan listrik rumah turun menjadi \(100\text{ V}\) (<em>catatan perbaikan typo slide hal. 51 yang tertulis "100 watt" → maksudnya tegangan \(100\text{ volt}\)</em>). Berapa detik waktu yang dibutuhkan?
+                </p>
+              </div>
+              <!-- Hanya lambang BARU (P, V, t, ΔT tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Soal 2.6">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(m\) = massa air (\(\text{g}\))</span>
+                <span class="symbol-chip">\(c\) = kalor jenis air (\(4{,}2\text{ J/g}^\circ\text{C}\))</span>
               </div>
               <div class="solution-steps">
                 <p><strong>1. Hitung daya aktual tungku pada tegangan \(100\text{ V}\):</strong> Karena hambatan elemen tungku \(R\) tetap:</p>
@@ -1311,6 +1485,13 @@
                   <div class="formula-math">\[ R_m = (n - 1)\,R_d \qquad \left(n = \frac{V_{\text{ukur}}}{V_{\text{maks}}}\right) \]</div>
                   <p class="formula-caption"><strong>Voltmeter + Multiplier (Seri):</strong> Memperbesar hambatan total; menahan \((n-1)\) bagian tegangan.</p>
                 </div>
+              </div>
+              <!-- Hanya lambang BARU (I, V tidak diulang; perjelas makna baru n) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 2.7">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(R_d\) = hambatan dalam galvanometer (\(\Omega\))</span>
+                <span class="symbol-chip">\(R_s, R_m\) = hambatan shunt (paralel) &amp; multiplier (seri) (\(\Omega\))</span>
+                <span class="symbol-chip">\(n\) = faktor kelipatan batas ukur (tak bersatuan)</span>
               </div>
             </div>
 
@@ -1397,6 +1578,37 @@
               <div class="example-problem">
                 <p><strong>(a) Amperemeter / Shunt (Hal. 44–45):</strong> Sebuah galvanometer berhambatan dalam \(R_d = 5\ \Omega\) mencapai skala maksimum pada tegangan \(100\text{ mV}\). Agar alat ini dapat mengukur kuat arus hingga \(50\text{ A}\), berapa besar hambatan shunt \(R_s\) yang harus dipasang paralel?</p>
                 <p><strong>(b) Voltmeter / Multiplier (Hal. 47–48):</strong> Sebuah voltmeter berhambatan \(R_d = 1000\ \Omega\) dengan batas ukur maksimum \(6\text{ V}\) hendak dipakai mengukur tegangan hingga \(120\text{ V}\). Berapa besar hambatan multiplier (tahanan depan) \(R_m\) yang harus dipasang seri?</p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 142" class="svg-diagram" role="img" aria-label="Sketsa dua soal alat ukur: kiri Ammeter 50 A dengan shunt paralel R_s dan galvanometer R_d 5 ohm 100 mV; kanan Voltmeter 120 V dengan multiplier seri R_m dan R_d 1000 ohm 6 V">
+                    <defs>
+                      <marker id="ex-2-7-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                      </marker>
+                    </defs>
+                    <!-- Panel kiri (a) Shunt -->
+                    <rect x="10" y="8" width="252" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="136" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">(a) Perluasan Ammeter → 50 A</text>
+                    <line x1="20" y1="80" x2="70" y2="80" stroke="#334155" stroke-width="1.8" marker-end="url(#ex-2-7-teal)" />
+                    <text x="45" y="71" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">I = 50 A</text>
+                    <polyline points="70,80 70,52 210,52 210,80" fill="none" stroke="#334155" stroke-width="1.6" />
+                    <polyline points="70,80 70,104 210,104 210,80" fill="none" stroke="#334155" stroke-width="1.6" />
+                    <line x1="210" y1="80" x2="250" y2="80" stroke="#334155" stroke-width="1.8" />
+                    <rect x="114" y="42" width="52" height="18" rx="3" fill="#ffe4e6" stroke="#e11d48" /><text x="140" y="55" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">R_s = ?</text>
+                    <circle cx="140" cy="104" r="13" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6" /><text x="140" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">A</text>
+                    <text x="136" y="127" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">R_d = 5 Ω, V_maks = 100 mV</text>
+
+                    <!-- Panel kanan (b) Multiplier -->
+                    <rect x="274" y="8" width="256" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="402" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">(b) Perluasan Voltmeter → 120 V</text>
+                    <line x1="292" y1="78" x2="512" y2="78" stroke="#334155" stroke-width="1.8" />
+                    <rect x="322" y="67" width="62" height="22" rx="3" fill="#e0f2fe" stroke="#0284c7" /><text x="353" y="82" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">R_m = ?</text>
+                    <circle cx="452" cy="78" r="15" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8" /><text x="452" y="82" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">V</text>
+                    <text x="452" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="#854d0e">6 V | 1000 Ω</text>
+                    <line x1="312" y1="108" x2="492" y2="108" stroke="#0f766e" stroke-width="1.5" />
+                    <text x="402" y="124" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f766e">V_ukur total = 120 V (seri)</text>
+                  </svg>
+                  <figcaption>Sketsa angka soal: pada (a) shunt \(R_s\) dipasang paralel membuang sisa arus \(50\text{ A}\); pada (b) multiplier \(R_m\) dipasang seri menahan sisa tegangan dari \(120\text{ V}\).</figcaption>
+                </figure>
               </div>
               <div class="solution-steps">
                 <p><strong>Penyelesaian (a):</strong></p>
@@ -1483,6 +1695,14 @@
                   <tr><td style="padding:5px 10px;">\(\gt 10\text{ A}\)</td><td style="padding:5px 10px;">Luka bakar parah pada jaringan tubuh ("gosong")</td></tr>
                 </tbody>
               </table>
+              <!-- Hanya lambang BARU (R_eq, R, P, t tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 2.8">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(V_0, I_0\) = tegangan &amp; arus puncak AC (\(\text{V}, \text{A}\))</span>
+                <span class="symbol-chip">\(V_{\text{rms}}, I_{\text{rms}}\) = nilai efektif/RMS (\(\text{V}, \text{A}\))</span>
+                <span class="symbol-chip">\(\omega\) = frekuensi sudut (\(\text{rad/s}\))</span>
+                <span class="symbol-chip">\(f\) = frekuensi AC (\(\text{Hz}\))</span>
+              </div>
             </div>
 
             <figure class="card-visual">
@@ -1593,9 +1813,48 @@
             <div class="card-example">
               <div class="card-eyebrow"><span>📝 Contoh Soal 2.8 — Daya AC PLN &amp; Arus Sengatan Kulit Kering vs Basah</span><span class="ref-badge">📚 Ref: Adaptasi Slide Hal. 15–16 &amp; Giancoli Bab 18</span></div>
               <div class="example-problem">
-                Stopkontak PLN di rumah menyuplai tegangan efektif \(V_{\text{rms}} = 220\text{ V}\).
-                <br>(a) Sebuah pemanas air berhambatan \(R = 44\ \Omega\) dicolokkan ke stopkontak tersebut. Hitung tegangan puncak \(V_0\), arus efektif \(I_{\text{rms}}\), dan daya rata-ratanya \(P\).
-                <br>(b) Bandingkan arus listrik yang menembus tubuh jika seseorang tanpa alas kaki menyentuh kawat fasa \(220\text{ V}\) saat kulitnya <strong>kering</strong> (\(R_{\text{kering}} = 100\text{ k}\Omega\)) vs saat kulitnya <strong>basah</strong> (\(R_{\text{basah}} = 1\text{ k}\Omega\)), lalu tentukan tingkat bahayanya!
+                <p>
+                  Stopkontak PLN di rumah menyuplai tegangan efektif \(V_{\text{rms}} = 220\text{ V}\).
+                  <br>(a) Sebuah pemanas air berhambatan \(R = 44\ \Omega\) dicolokkan ke stopkontak tersebut. Hitung tegangan puncak \(V_0\), arus efektif \(I_{\text{rms}}\), dan daya rata-ratanya \(P\).
+                  <br>(b) Bandingkan arus listrik yang menembus tubuh jika seseorang tanpa alas kaki menyentuh kawat fasa \(220\text{ V}\) saat kulitnya <strong>kering</strong> (\(R_{\text{kering}} = 100\text{ k}\Omega\)) vs saat kulitnya <strong>basah</strong> (\(R_{\text{basah}} = 1\text{ k}\Omega\)), lalu tentukan tingkat bahayanya!
+                </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 125" class="svg-diagram" role="img" aria-label="Kiri pemanas 44 ohm dihubungkan ke sumber PLN V_rms 220 V; kanan perbandingan arus sengatan 220 V melalui kulit kering 100 kiloohm versus kulit basah 1 kiloohm ke tanah">
+                    <defs>
+                      <marker id="ex-2-8-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                      </marker>
+                    </defs>
+                    <!-- Panel kiri (a): Pemanas PLN -->
+                    <rect x="10" y="8" width="234" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="127" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">(a) Pemanas di Stopkontak PLN</text>
+                    <circle cx="56" cy="68" r="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8" />
+                    <text x="56" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">~</text>
+                    <text x="56" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">220 V (RMS)</text>
+                    <polyline points="56,52 56,42 184,42 184,56" fill="none" stroke="#334155" stroke-width="1.6" />
+                    <polyline points="56,84 56,88 184,88 184,80" fill="none" stroke="#334155" stroke-width="1.6" />
+                    <rect x="156" y="56" width="56" height="24" rx="4" fill="#ffe4e6" stroke="#e11d48" />
+                    <text x="184" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">44 Ω</text>
+                    <text x="184" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">V₀, I_rms, P = ?</text>
+
+                    <!-- Panel kanan (b): Kulit Kering vs Basah -->
+                    <rect x="258" y="8" width="272" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="394" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">(b) Sentuh 220 V → Tanah (I = V / R)</text>
+                    <!-- Kering -->
+                    <rect x="274" y="38" width="112" height="44" rx="6" fill="#f0fdf4" stroke="#10b981" />
+                    <text x="330" y="55" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">Kulit Kering</text>
+                    <text x="330" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">R = 100 kΩ</text>
+                    <!-- Basah -->
+                    <rect x="402" y="38" width="112" height="44" rx="6" fill="#fff1f2" stroke="#e11d48" />
+                    <text x="458" y="55" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">Kulit Basah</text>
+                    <text x="458" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">R = 1 kΩ (!)</text>
+                    <line x1="330" y1="84" x2="330" y2="100" stroke="#047857" stroke-width="1.5" />
+                    <line x1="458" y1="84" x2="458" y2="100" stroke="#be123c" stroke-width="2" marker-end="url(#ex-2-8-rose)" />
+                    <text x="330" y="109" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">I = ? (aman/ringan)</text>
+                    <text x="458" y="111" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">I = ? (fatal!)</text>
+                  </svg>
+                  <figcaption>Sketsa perbandingan: beban rumah tangga normal pada (a) dan penurunan drastis tahanan kulit \(100\times\) saat basah pada (b) yang melipatgandakan arus sengatan.</figcaption>
+                </figure>
               </div>
               <div class="solution-steps">
                 <p><strong>Penyelesaian (a):</strong></p>

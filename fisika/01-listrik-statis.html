@@ -122,6 +122,13 @@
                   <p class="formula-caption"><strong>Kekekalan Muatan (Franklin):</strong> muatan total sistem terisolasi tak bisa diciptakan/dimusnahkan, hanya berpindah</p>
                 </div>
               </div>
+              <!-- Keterangan lambang pertama kali muncul di Bab 01 (tidak diulang di subbab/soal berikutnya) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Subbab 1.1">
+                <span class="symbol-legend-title">📌 Keterangan Lambang:</span>
+                <span class="symbol-chip">\(Q, q\) = muatan listrik (\(\text{C}\))</span>
+                <span class="symbol-chip">\(N\) = jumlah elektron/proton (tak bersatuan)</span>
+                <span class="symbol-chip">\(e\) = muatan elementer (\(1{,}602\times 10^{-19}\text{ C}\))</span>
+              </div>
             </div>
 
             <figure class="card-visual">
@@ -324,6 +331,46 @@
                 <p>
                   <strong>(a)</strong> Sebatang karet digosok kain bulu hingga bermuatan \(Q = -3{,}2\ \mu\text{C}\). Berapa banyak elektron yang berpindah dan ke mana arah perpindahannya? <strong>(b)</strong> Dua bola konduktor identik bermuatan \(Q_1 = +8{,}0\ \mu\text{C}\) dan \(Q_2 = -2{,}0\ \mu\text{C}\) disentuhkan sebentar lalu dipisahkan lagi. Berapa muatan akhir masing-masing bola?
                 </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 120" class="svg-diagram" role="img" aria-label="Skema dua bola konduktor identik bermuatan +8,0 mikroCoulomb dan -2,0 mikroCoulomb yang disentuhkan lalu dipisah">
+                    <defs>
+                      <marker id="ex-1-1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                      </marker>
+                    </defs>
+                    <!-- Panel 1: Sebelum -->
+                    <rect x="12" y="8" width="150" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="87" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">1. Sebelum Disentuh</text>
+                    <circle cx="56" cy="56" r="18" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+                    <text x="56" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">+8,0</text>
+                    <circle cx="118" cy="56" r="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+                    <text x="118" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#075985">−2,0</text>
+                    <text x="56" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">Q₁ (μC)</text>
+                    <text x="118" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#075985">Q₂ (μC)</text>
+
+                    <line x1="168" y1="58" x2="192" y2="58" stroke="#475569" stroke-width="2" marker-end="url(#ex-1-1-arrow)" />
+
+                    <!-- Panel 2: Disentuhkan -->
+                    <rect x="198" y="8" width="142" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="269" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">2. Disentuhkan</text>
+                    <circle cx="251" cy="56" r="18" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+                    <circle cx="287" cy="56" r="18" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+                    <text x="269" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">Berbagi</text>
+                    <text x="269" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Q_tot = +6,0 μC</text>
+
+                    <line x1="346" y1="58" x2="370" y2="58" stroke="#475569" stroke-width="2" marker-end="url(#ex-1-1-arrow)" />
+
+                    <!-- Panel 3: Dipisah -->
+                    <rect x="376" y="8" width="152" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="452" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">3. Dipisah Lagi</text>
+                    <circle cx="420" cy="56" r="18" fill="#f0fdf4" stroke="#059669" stroke-width="2" />
+                    <text x="420" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">Q'₁</text>
+                    <circle cx="484" cy="56" r="18" fill="#f0fdf4" stroke="#059669" stroke-width="2" />
+                    <text x="484" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">Q'₂</text>
+                    <text x="452" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">Q'₁ = Q'₂ = ... ?</text>
+                  </svg>
+                  <figcaption>Sketsa proses konduksi bagian (b): karena kedua bola identik, muatan total \(+6{,}0\ \mu\text{C}\) terbagi rata menjadi setengahnya ketika dipisahkan.</figcaption>
+                </figure>
               </div>
               <div class="solution-steps">
                 <p><strong>1. Bagian (a) — Kuantisasi \(Q = \pm Ne\):</strong> Muatan negatif berarti karet ketambahan elektron dari bulu. Jumlah elektronnya adalah \(N = \frac{|Q|}{e} = \frac{3{,}2 \times 10^{-6}\text{ C}}{1{,}6 \times 10^{-19}\text{ C}} = \mathbf{2{,}0 \times 10^{13}\text{ elektron}}\) (berpindah <em>dari bulu ke karet</em>).</p>
@@ -434,6 +481,15 @@
                   <div class="formula-math">\[ \vec{F}_{12} = \frac{1}{4\pi\varepsilon_0}\frac{Q_1 Q_2}{|\vec{r}_{12}|^2}\hat{r}_{12}, \qquad \vec{F}_1 = \sum_{j \neq 1}^{N} \vec{F}_{1j} \]</div>
                   <p class="formula-caption"><strong>Bentuk Vektor &amp; Superposisi:</strong> \(\vec{r}_{12} = \vec{r}_1 - \vec{r}_2\) menunjuk dari sumber 2 menuju target 1</p>
                 </div>
+              </div>
+              <!-- Hanya lambang BARU (Q, q tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 1.2">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(F, \vec{F}\) = gaya Coulomb (\(\text{N}\))</span>
+                <span class="symbol-chip">\(r\) = jarak antar-muatan (\(\text{m}\))</span>
+                <span class="symbol-chip">\(\hat{r}\) = vektor satuan arah</span>
+                <span class="symbol-chip">\(k\) = konstanta Coulomb (\(8{,}99\times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2\))</span>
+                <span class="symbol-chip">\(\varepsilon_0\) = permitivitas vakum (\(8{,}854\times 10^{-12}\text{ F/m}\))</span>
               </div>
             </div>
 
@@ -662,6 +718,54 @@
                 <p>
                   Tiga muatan titik segaris di sumbu-\(x\): \(q_1 = +2{,}0\ \mu\text{C}\) di \(x = 0\), \(q_2 = -3{,}0\ \mu\text{C}\) di \(x = 0{,}30\text{ m}\), dan \(q_3 = +4{,}0\ \mu\text{C}\) di \(x = 0{,}60\text{ m}\). Tentukan besar dan arah gaya Coulomb total pada muatan tengah \(q_2\)! (\(k = 9{,}0 \times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2\))
                 </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 140" class="svg-diagram" role="img" aria-label="Tiga muatan segaris di sumbu x: q1 positif 2 mikroCoulomb di 0, q2 negatif 3 mikroCoulomb di 0,30 meter, dan q3 positif 4 mikroCoulomb di 0,60 meter">
+                    <defs>
+                      <marker id="ex-1-2b-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                      </marker>
+                      <marker id="ex-1-2b-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                      </marker>
+                      <marker id="ex-1-2b-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                      </marker>
+                    </defs>
+                    <!-- Sumbu-x putus-putus -->
+                    <line x1="34" y1="76" x2="506" y2="76" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 4" />
+                    <!-- Gaya pada q2 -->
+                    <line x1="252" y1="50" x2="194" y2="50" stroke="#0f766e" stroke-width="2.4" marker-end="url(#ex-1-2b-teal)" />
+                    <text x="223" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">F₂₁</text>
+                    <line x1="288" y1="50" x2="366" y2="50" stroke="#be123c" stroke-width="2.6" marker-end="url(#ex-1-2b-rose)" />
+                    <text x="327" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">F₂₃ (lebih besar)</text>
+
+                    <!-- Muatan q1, q2, q3 -->
+                    <text x="100" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">q₁ = +2,0 μC</text>
+                    <circle cx="100" cy="76" r="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+                    <text x="100" y="81" text-anchor="middle" font-size="15" font-weight="800" fill="#be123c">+</text>
+                    <text x="100" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">x = 0</text>
+
+                    <text x="270" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">q₂ = −3,0 μC</text>
+                    <circle cx="270" cy="76" r="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+                    <text x="270" y="81" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">−</text>
+                    <text x="270" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">x = 0,30 m</text>
+
+                    <text x="440" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">q₃ = +4,0 μC</text>
+                    <circle cx="440" cy="76" r="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+                    <text x="440" y="81" text-anchor="middle" font-size="15" font-weight="800" fill="#be123c">+</text>
+                    <text x="440" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">x = 0,60 m</text>
+
+                    <!-- Dimensi jarak -->
+                    <line x1="106" y1="122" x2="264" y2="122" stroke="#475569" stroke-width="1.4" marker-start="url(#ex-1-2b-dim)" marker-end="url(#ex-1-2b-dim)" />
+                    <rect x="163" y="113" width="44" height="18" rx="3" fill="#f8fafc" />
+                    <text x="185" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">0,30 m</text>
+
+                    <line x1="276" y1="122" x2="434" y2="122" stroke="#475569" stroke-width="1.4" marker-start="url(#ex-1-2b-dim)" marker-end="url(#ex-1-2b-dim)" />
+                    <rect x="333" y="113" width="44" height="18" rx="3" fill="#f8fafc" />
+                    <text x="355" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">0,30 m</text>
+                  </svg>
+                  <figcaption>Sketsa gaya pada muatan tengah \(q_2\) (\(-\)): ditarik \(q_1\) ke kiri oleh \(\vec{F}_{21}\) dan ditarik lebih kuat oleh \(q_3\) ke kanan oleh \(\vec{F}_{23}\).</figcaption>
+                </figure>
               </div>
               <div class="solution-steps">
                 <p><strong>1. Gambar Arah Tarik/Tolak Dulu (Jangan Masukkan Minus ke Rumus!):</strong> \(q_2\) (\(-\)) ditarik \(q_1\) (\(+\)) ke <strong>kiri</strong> (\(-x\)) oleh \(\vec{F}_{21}\), dan ditarik \(q_3\) (\(+\)) ke <strong>kanan</strong> (\(+x\)) oleh \(\vec{F}_{23}\).</p>
@@ -761,6 +865,14 @@
                   <div class="formula-math">\[ \vec{F} = q\vec{E} \implies \vec{a} = \frac{q\vec{E}}{m} \]</div>
                   <p class="formula-caption"><strong>Gerak dalam Medan:</strong> jika \(q \gt 0\) gaya searah \(\vec{E}\); jika \(q \lt 0\) (elektron) gaya &amp; percepatan <strong>berlawanan</strong> \(\vec{E}\)</p>
                 </div>
+              </div>
+              <!-- Hanya lambang BARU (F, Q, q, r, k tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 1.3">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(\vec{E}, E\) = kuat medan listrik (\(\text{N/C}\) atau \(\text{V/m}\))</span>
+                <span class="symbol-chip">\(q_0\) = muatan uji positif kecil (\(\text{C}\))</span>
+                <span class="symbol-chip">\(m\) = massa partikel (\(\text{kg}\))</span>
+                <span class="symbol-chip">\(\vec{a}, a\) = percepatan (\(\text{m/s}^2\))</span>
               </div>
             </div>
 
@@ -967,6 +1079,54 @@
                 <p>
                   Muatan titik \(q_1 = +4{,}0\ \mu\text{C}\) diletakkan di \(x = 0\text{ cm}\) dan muatan \(q_2 = -1{,}0\ \mu\text{C}\) di \(x = 10\text{ cm}\). Di posisi \(x\) manakah pada sumbu-\(x\) kuat medan listrik totalnya sama dengan nol (\(\vec{E}_{\text{tot}} = 0\))?
                 </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 145" class="svg-diagram" role="img" aria-label="Dua muatan q1 +4 mikroCoulomb di x=0 dan q2 -1 mikroCoulomb di x=10 cm dengan titik uji P di sebelah kanan q2 tempat E1 dan E2 berlawanan arah">
+                    <defs>
+                      <marker id="ex-1-3a-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                      </marker>
+                      <marker id="ex-1-3a-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1" />
+                      </marker>
+                      <marker id="ex-1-3a-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                      </marker>
+                    </defs>
+                    <line x1="26" y1="78" x2="514" y2="78" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 4" />
+
+                    <!-- q1 & q2 -->
+                    <text x="90" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">q₁ = +4,0 μC</text>
+                    <circle cx="90" cy="78" r="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+                    <text x="90" y="83" text-anchor="middle" font-size="15" font-weight="800" fill="#be123c">+</text>
+                    <text x="90" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">x = 0</text>
+
+                    <text x="230" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">q₂ = −1,0 μC</text>
+                    <circle cx="230" cy="78" r="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+                    <text x="230" y="83" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">−</text>
+                    <text x="230" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">x = 10 cm</text>
+
+                    <!-- Titik uji P -->
+                    <text x="412" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">Titik P (E_tot = 0)</text>
+                    <circle cx="412" cy="78" r="5.5" fill="#6d28d9" />
+                    <text x="412" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9">x = ?</text>
+
+                    <!-- Vektor E2 (kiri) & E1 (kanan) di P -->
+                    <line x1="404" y1="54" x2="342" y2="54" stroke="#0369a1" stroke-width="2.4" marker-end="url(#ex-1-3a-sky)" />
+                    <text x="373" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">E₂</text>
+                    <line x1="420" y1="54" x2="482" y2="54" stroke="#be123c" stroke-width="2.4" marker-end="url(#ex-1-3a-rose)" />
+                    <text x="451" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">E₁</text>
+
+                    <!-- Dimensi jarak -->
+                    <line x1="96" y1="126" x2="224" y2="126" stroke="#475569" stroke-width="1.4" marker-start="url(#ex-1-3a-dim)" marker-end="url(#ex-1-3a-dim)" />
+                    <rect x="139" y="117" width="42" height="18" rx="3" fill="#f8fafc" />
+                    <text x="160" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">10 cm</text>
+
+                    <line x1="236" y1="126" x2="406" y2="126" stroke="#6d28d9" stroke-width="1.4" marker-start="url(#ex-1-3a-dim)" marker-end="url(#ex-1-3a-dim)" />
+                    <rect x="301" y="117" width="40" height="18" rx="3" fill="#f8fafc" />
+                    <text x="321" y="130" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6d28d9">d = ?</text>
+                  </svg>
+                  <figcaption>Sketsa soal titik medan nol: titik \(P\) wajib berada di kanan \(q_2\) karena \(\vec{E}_1\) dan \(\vec{E}_2\) berlawanan arah sekaligus lebih dekat ke muatan yang lebih kecil (\(q_2\)).</figcaption>
+                </figure>
               </div>
               <div class="solution-steps">
                 <p><strong>1. Eliminasi Wilayah dengan Logika Arah (Sebelum Berhitung!):</strong> Bayangkan menaruh muatan uji \(+\) di tiga wilayah sumbu-\(x\): (a) <em>Di antara \(0\) dan \(10\text{ cm}\)</em>: medan dari \(q_1\) (\(+\)) mendorong ke kanan dan medan dari \(q_2\) (\(-\)) menarik ke kanan — searah, tidak mungkin nol! (b) <em>Di kiri \(q_1\) (\(x \lt 0\))</em>: arah memang berlawanan, tetapi jarak ke \(q_1\) selalu lebih dekat <em>padahal</em> \(|q_1| = 4|q_2|\) — maka \(E_1\) selalu menang telak! (c) <em>Di kanan \(q_2\) (\(x \gt 10\text{ cm}\))</em>: arah berlawanan dan lebih dekat ke muatan kecil — satu-satunya zona yang mungkin!</p>
@@ -985,6 +1145,56 @@
                 <p>
                   Sebuah elektron (\(e = 1{,}6 \times 10^{-19}\text{ C}\), \(m = 9{,}1 \times 10^{-31}\text{ kg}\)) dilepas dari keadaan diam di dekat keping negatif dan dipercepat oleh medan listrik konstan \(E = 2{,}0 \times 10^4\text{ N/C}\) menuju lubang keping positif sejauh \(d = 1{,}5\text{ cm} = 0{,}015\text{ m}\). Berapakah percepatan dan kelajuan akhir elektron tepat saat keluar dari lubang?
                 </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 140" class="svg-diagram" role="img" aria-label="Elektron dilepas dari keping negatif dipercepat ke kanan menuju lubang keping positif sejauh d = 1,5 cm dalam medan listrik ke kiri">
+                    <defs>
+                      <marker id="ex-1-3b-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                      </marker>
+                      <marker id="ex-1-3b-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857" />
+                      </marker>
+                      <marker id="ex-1-3b-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                      </marker>
+                    </defs>
+                    <!-- Pelat negatif (kiri) -->
+                    <rect x="86" y="24" width="12" height="84" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+                    <text x="64" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">Pelat −</text>
+                    <text x="64" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">(v₀ = 0)</text>
+
+                    <!-- Pelat positif berlubang (kanan) -->
+                    <rect x="412" y="24" width="12" height="32" rx="2" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" />
+                    <rect x="412" y="76" width="12" height="32" rx="2" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" />
+                    <text x="454" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">Pelat +</text>
+                    <text x="454" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">(berlubang)</text>
+
+                    <!-- Garis medan listrik E (kanan -> kiri) -->
+                    <line x1="398" y1="38" x2="112" y2="38" stroke="#be123c" stroke-width="2" marker-end="url(#ex-1-3b-rose)" />
+                    <text x="255" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">E = 2,0 × 10⁴ N/C (ke kiri)</text>
+                    <line x1="398" y1="96" x2="112" y2="96" stroke="#be123c" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ex-1-3b-rose)" />
+
+                    <!-- Elektron & lintasan lurus keluar lubang -->
+                    <line x1="150" y1="66" x2="450" y2="66" stroke="#047857" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ex-1-3b-teal)" />
+                    <circle cx="130" cy="66" r="10" fill="#0284c7" stroke="#075985" stroke-width="1.6" />
+                    <text x="130" y="70" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">e⁻</text>
+                    <line x1="144" y1="66" x2="232" y2="66" stroke="#047857" stroke-width="2.5" marker-end="url(#ex-1-3b-teal)" />
+                    <text x="192" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">F = eE</text>
+                    <text x="478" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">v = ?</text>
+
+                    <!-- Jarak d -->
+                    <line x1="94" y1="124" x2="416" y2="124" stroke="#475569" stroke-width="1.5" marker-start="url(#ex-1-3b-dim)" marker-end="url(#ex-1-3b-dim)" />
+                    <rect x="195" y="114" width="120" height="20" rx="3" fill="#f8fafc" />
+                    <text x="255" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">d = 1,5 cm (0,015 m)</text>
+                  </svg>
+                  <figcaption>Sketsa akselerator keping sejajar (Slide 37): karena bermuatan negatif, elektron didorong \(\vec{F} = e\vec{E}\) ke kanan melawan arah \(\vec{E}\).</figcaption>
+                </figure>
+              </div>
+              <!-- Hanya lambang BARU (e, m, E, a tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Soal 1.3b">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(d\) = jarak antarkeping (\(\text{m}\))</span>
+                <span class="symbol-chip">\(v\) = kelajuan partikel (\(\text{m/s}\))</span>
               </div>
               <div class="solution-steps">
                 <p><strong>1. Cek Arah &amp; Gaya Listrik:</strong> Karena elektron bermuatan negatif (\(q = -e\)), ia mengalami gaya dorong \(F = |q|E = eE\) berlawanan arah medan \(\vec{E}\) (menuju keping positif).</p>
@@ -1098,6 +1308,13 @@
                   <div class="formula-math">\[ |\Delta V| = E \cdot d \iff E = \frac{|\Delta V|}{d} \]</div>
                   <p class="formula-caption"><strong>Keping Medan Seragam:</strong> \(\Delta V = V_b - V_a\) disebut tegangan (<em>voltage</em>); satuan \(1\text{ V/m} = 1\text{ N/C}\)</p>
                 </div>
+              </div>
+              <!-- Hanya lambang BARU (q, E, d tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 1.4">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(V, \Delta V\) = potensial / beda potensial (\(\text{V} = \text{J/C}\))</span>
+                <span class="symbol-chip">\(U\) = energi potensial listrik (\(\text{J}\))</span>
+                <span class="symbol-chip">\(W\) = usaha/kerja listrik (\(\text{J}\))</span>
               </div>
             </div>
 
@@ -1295,6 +1512,41 @@
                 <p>
                   <strong>(a)</strong> Pada kasus elektron Slide 37 (\(E = 2{,}0 \times 10^4\text{ N/C}\), jarak antarkeping \(d = 1{,}5\text{ cm} = 0{,}015\text{ m}\)), hitung langsung energi kinetik elektron dalam satuan \(\text{eV}\) serta kelajuannya menggunakan rumus potensial \(\Delta V = Ed\)! <strong>(b)</strong> Hitung potensial listrik total \(V\) tepat di titik tengah antara \(q_1 = +3{,}0\ \mu\text{C}\) dan \(q_2 = -1{,}0\ \mu\text{C}\) yang terpisah \(40\text{ cm}\)!
                 </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 118" class="svg-diagram" role="img" aria-label="Bagian b: dua muatan q1 +3 mikroCoulomb dan q2 -1 mikroCoulomb terpisah 40 cm dengan titik tengah P berjarak 20 cm dari masing-masing muatan">
+                    <defs>
+                      <marker id="ex-1-4-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                      </marker>
+                    </defs>
+                    <line x1="56" y1="58" x2="484" y2="58" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 4" />
+
+                    <text x="110" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">q₁ = +3,0 μC</text>
+                    <circle cx="110" cy="58" r="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+                    <text x="110" y="63" text-anchor="middle" font-size="15" font-weight="800" fill="#be123c">+</text>
+
+                    <text x="270" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">Titik Tengah P (V_tot = ?)</text>
+                    <circle cx="270" cy="58" r="5.5" fill="#6d28d9" />
+
+                    <text x="430" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">q₂ = −1,0 μC</text>
+                    <circle cx="430" cy="58" r="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+                    <text x="430" y="63" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">−</text>
+
+                    <line x1="116" y1="92" x2="264" y2="92" stroke="#475569" stroke-width="1.4" marker-start="url(#ex-1-4-dim)" marker-end="url(#ex-1-4-dim)" />
+                    <rect x="160" y="83" width="60" height="18" rx="3" fill="#f8fafc" />
+                    <text x="190" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">r₁ = 20 cm</text>
+
+                    <line x1="276" y1="92" x2="424" y2="92" stroke="#475569" stroke-width="1.4" marker-start="url(#ex-1-4-dim)" marker-end="url(#ex-1-4-dim)" />
+                    <rect x="320" y="83" width="60" height="18" rx="3" fill="#f8fafc" />
+                    <text x="350" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">r₂ = 20 cm</text>
+                  </svg>
+                  <figcaption>Sketsa soal bagian (b): jarak total \(40\text{ cm}\) dibagi dua sama besar ke titik tengah \(P\), sehingga cukup menjumlah aljabar \(V = kq_1/r_1 + kq_2/r_2\).</figcaption>
+                </figure>
+              </div>
+              <!-- Hanya lambang BARU (E, d, V, q, e, m, v tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Soal 1.4">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(K\) = energi kinetik (\(\text{J}\) atau \(\text{eV}\), \(1\text{ eV} = 1{,}6\times 10^{-19}\text{ J}\))</span>
               </div>
               <div class="solution-steps">
                 <p><strong>1. Bagian (a) — Jalan Pintas Tanpa Menghitung Percepatan \(a\):</strong> Beda potensial antarkeping adalah \(\Delta V = E d = (2{,}0 \times 10^4)(0{,}015) = \mathbf{300\text{ V}}\). Karena \(K = |q \Delta V|\), energi kinetiknya langsung terbaca <strong>\(K = 300\text{ eV}\)</strong> \(= 300(1{,}6 \times 10^{-19}) = 4{,}8 \times 10^{-17}\text{ J}\), sehingga kelajuannya \(v = \sqrt{\frac{2K}{m}} = \sqrt{\frac{9{,}6 \times 10^{-17}}{9{,}1 \times 10^{-31}}} \approx \mathbf{1{,}03 \times 10^7\text{ m/s}}\).</p>
@@ -1407,6 +1659,13 @@
                   <div class="formula-math">\[ U = \frac{Q^2}{2C} = \frac{1}{2}QV = \frac{1}{2}CV^2 \]</div>
                   <p class="formula-caption"><strong>Energi Tersimpan dalam Medan Kapasitor:</strong> faktor \(\frac{1}{2}\) muncul karena tegangan tumbuh dari \(0 \to V\) saat diisi</p>
                 </div>
+              </div>
+              <!-- Hanya lambang BARU (Q, V, U, \varepsilon_0, d tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 1.5">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(C\) = kapasitansi (\(\text{F} = \text{C/V}\))</span>
+                <span class="symbol-chip">\(A\) = luas pelat kapasitor (\(\text{m}^2\))</span>
+                <span class="symbol-chip">\(K\) = konstanta dielektrik (tak bersatuan, \(K \ge 1\))</span>
               </div>
             </div>
 
@@ -1655,6 +1914,54 @@
                 <p>
                   Kapasitor keping sejajar \(C_0 = 4{,}0\ \mu\text{F}\) diisi hingga penuh oleh baterai \(V_0 = 12\text{ V}\). Tentukan muatan awal \(Q_0\) dan energi awal \(U_0\), lalu hitung kapasitansi, muatan, tegangan, dan energi akhir jika disisipkan dielektrik dengan konstanta \(K = 3{,}0\) pada dua kondisi: <strong>(a)</strong> baterai tetap terhubung, dan <strong>(b)</strong> baterai diputus lebih dulu sebelum dielektrik disisipkan!
                 </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 132" class="svg-diagram" role="img" aria-label="Perbandingan penyisipan dielektrik K=3 ke kapasitor 4 mikroFarad: kiri baterai 12 V tetap terhubung sehingga V konstan; kanan baterai diputus sehingga muatan 48 mikroCoulomb terjebak konstan">
+                    <defs>
+                      <marker id="ex-1-5a-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                      </marker>
+                    </defs>
+                    <!-- Panel kiri: (a) Baterai terhubung -->
+                    <rect x="10" y="8" width="250" height="116" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="135" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">(a) Baterai Terhubung (V = 12 V tetap)</text>
+                    <polyline points="52,60 52,44 134,44 134,54" fill="none" stroke="#334155" stroke-width="1.6" />
+                    <polyline points="52,74 52,92 134,92 134,82" fill="none" stroke="#334155" stroke-width="1.6" />
+                    <!-- Simbol baterai -->
+                    <line x1="42" y1="60" x2="62" y2="60" stroke="#0f172a" stroke-width="2.6" />
+                    <line x1="47" y1="74" x2="57" y2="74" stroke="#0f172a" stroke-width="1.6" />
+                    <text x="26" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">12 V</text>
+                    <!-- Kapasitor + dielektrik -->
+                    <line x1="116" y1="54" x2="152" y2="54" stroke="#0f172a" stroke-width="2.8" />
+                    <line x1="116" y1="82" x2="152" y2="82" stroke="#0f172a" stroke-width="2.8" />
+                    <rect x="118" y="57" width="32" height="22" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" />
+                    <text x="134" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#5b21b6">K=3</text>
+                    <line x1="76" y1="44" x2="108" y2="44" stroke="#0f766e" stroke-width="2" marker-end="url(#ex-1-5a-teal)" />
+                    <text x="206" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">+Q baru</text>
+                    <text x="206" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">masuk!</text>
+                    <text x="135" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Qₐ = ?, Uₐ = ? (C = K·C₀)</text>
+
+                    <!-- Panel kanan: (b) Baterai diputus -->
+                    <rect x="280" y="8" width="250" height="116" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="405" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">(b) Baterai Diputus (Q₀ = 48 μC tetap)</text>
+                    <!-- Sakelar terbuka -->
+                    <polyline points="322,60 322,44 342,44" fill="none" stroke="#334155" stroke-width="1.6" />
+                    <line x1="342" y1="44" x2="362" y2="34" stroke="#be123c" stroke-width="2" />
+                    <polyline points="366,44 404,44 404,54" fill="none" stroke="#334155" stroke-width="1.6" />
+                    <polyline points="322,74 322,92 404,92 404,82" fill="none" stroke="#334155" stroke-width="1.6" />
+                    <line x1="312" y1="60" x2="332" y2="60" stroke="#94a3b8" stroke-width="2.6" />
+                    <line x1="317" y1="74" x2="327" y2="74" stroke="#94a3b8" stroke-width="1.6" />
+                    <text x="354" y="57" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">putus</text>
+                    <!-- Kapasitor + dielektrik -->
+                    <line x1="386" y1="54" x2="422" y2="54" stroke="#0f172a" stroke-width="2.8" />
+                    <line x1="386" y1="82" x2="422" y2="82" stroke="#0f172a" stroke-width="2.8" />
+                    <rect x="388" y="57" width="32" height="22" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" />
+                    <text x="404" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#5b21b6">K=3</text>
+                    <text x="476" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">Muatan</text>
+                    <text x="476" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">terjebak!</text>
+                    <text x="405" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">V_b = ?, U_b = ? (C = K·C₀)</text>
+                  </svg>
+                  <figcaption>Perbedaan kunci dua kondisi soal: baterai tersambung mengunci \(V\) tetap, sedangkan sakelar terputus mengunci muatan \(Q_0\) agar tak bisa keluar.</figcaption>
+                </figure>
               </div>
               <div class="solution-steps">
                 <p><strong>1. Kondisi Awal (Udara/Vakum):</strong> \(Q_0 = C_0 V_0 = (4{,}0\ \mu\text{F})(12\text{ V}) = \mathbf{48\ \mu\text{C}}\), dan energi awal \(U_0 = \frac{1}{2}C_0 V_0^2 = \frac{1}{2}(4{,}0)(12^2) = \mathbf{288\ \mu\text{J}}\). Setelah dielektrik masuk, sifat geometri kapasitor selalu naik menjadi \(C = K C_0 = 3{,}0 \times 4{,}0 = \mathbf{12\ \mu\text{F}}\) di kedua kondisi.</p>
@@ -1672,6 +1979,56 @@
                 <p>
                   Kapasitor \(C_1 = 4{,}0\ \mu\text{F}\) dan \(C_2 = 2{,}0\ \mu\text{F}\) dipasang <strong>paralel</strong>, lalu kombinasi keduanya dihubungkan <strong>seri</strong> dengan \(C_3 = 3{,}0\ \mu\text{F}\) ke sumber baterai \(V = 12\text{ V}\). Hitung kapasitansi ekivalen \(C_{\text{eq}}\), muatan total \(Q_{\text{tot}}\), dan tegangan pada kapasitor \(C_3\)!
                 </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 155" class="svg-diagram" role="img" aria-label="Rangkaian campuran: C1 4,0 mikroFarad paralel C2 2,0 mikroFarad lalu diseri dengan C3 3,0 mikroFarad pada sumber baterai 12 Volt">
+                    <defs>
+                      <marker id="ex-1-5b-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                      </marker>
+                    </defs>
+                    <!-- Baterai kiri & loop utama -->
+                    <polyline points="72,66 72,46 130,46" fill="none" stroke="#334155" stroke-width="1.8" />
+                    <polyline points="72,82 72,130 468,130 468,46 420,46" fill="none" stroke="#334155" stroke-width="1.8" />
+                    <!-- Simbol baterai 12 V -->
+                    <line x1="58" y1="66" x2="86" y2="66" stroke="#0f172a" stroke-width="3" />
+                    <line x1="65" y1="82" x2="79" y2="82" stroke="#0f172a" stroke-width="1.8" />
+                    <text x="38" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">12 V</text>
+                    <text x="58" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">+</text>
+
+                    <!-- Cabang paralel C1 (atas) & C2 (bawah) -->
+                    <rect x="122" y="14" width="164" height="96" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-dasharray="4 3" />
+                    <text x="204" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">Paralel (C₁₂)</text>
+                    <circle cx="130" cy="46" r="3.5" fill="#0f172a" />
+                    <circle cx="278" cy="46" r="3.5" fill="#0f172a" />
+
+                    <!-- Jalur C1 (atas y=32) -->
+                    <polyline points="130,46 130,32 198,32" fill="none" stroke="#334155" stroke-width="1.8" />
+                    <polyline points="208,32 278,32 278,46" fill="none" stroke="#334155" stroke-width="1.8" />
+                    <line x1="198" y1="21" x2="198" y2="43" stroke="#0f766e" stroke-width="2.8" />
+                    <line x1="208" y1="21" x2="208" y2="43" stroke="#0f766e" stroke-width="2.8" />
+                    <text x="203" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">C₁ = 4,0 μF</text>
+
+                    <!-- Jalur C2 (bawah y=74) -->
+                    <polyline points="130,46 130,74 198,74" fill="none" stroke="#334155" stroke-width="1.8" />
+                    <polyline points="208,74 278,74 278,46" fill="none" stroke="#334155" stroke-width="1.8" />
+                    <line x1="198" y1="63" x2="198" y2="85" stroke="#0f766e" stroke-width="2.8" />
+                    <line x1="208" y1="63" x2="208" y2="85" stroke="#0f766e" stroke-width="2.8" />
+                    <text x="203" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">C₂ = 2,0 μF</text>
+
+                    <!-- Penghubung seri ke C3 -->
+                    <line x1="278" y1="46" x2="365" y2="46" stroke="#334155" stroke-width="1.8" />
+                    <line x1="375" y1="46" x2="420" y2="46" stroke="#334155" stroke-width="1.8" />
+                    <line x1="365" y1="31" x2="365" y2="61" stroke="#be123c" stroke-width="3" />
+                    <line x1="375" y1="31" x2="375" y2="61" stroke="#be123c" stroke-width="3" />
+                    <text x="370" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">C₃ = 3,0 μF</text>
+                    <text x="370" y="95" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">(V₃ = ?)</text>
+
+                    <!-- Panah Q_tot -->
+                    <line x1="88" y1="38" x2="116" y2="38" stroke="#0f766e" stroke-width="2" marker-end="url(#ex-1-5b-teal)" />
+                    <text x="102" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Q_tot</text>
+                  </svg>
+                  <figcaption>Skema rangkaian campuran: sederhanakan dahulu kotak paralel \(C_1 \parallel C_2\) menjadi \(C_{12}\), lalu serikan hasilnya dengan \(C_3\).</figcaption>
+                </figure>
               </div>
               <div class="solution-steps">
                 <p><strong>1. Gabungkan Cabang Paralel Dulu:</strong> Karena paralel berbagi tegangan sama, langsung dijumlahkan: \(C_{12} = C_1 + C_2 = 4{,}0 + 2{,}0 = 6{,}0\ \mu\text{F}\).</p>
