@@ -31,7 +31,7 @@ Daftar buku di bawah ini disadur langsung dari referensi utama yang ditetapkan u
 ## Aturan Sitasi di Catatan HTML
 
 - Di header bab (`.header-refs`), cantumkan minimal 2–3 buku yang paling banyak dirujuk untuk bab tersebut.
-- **Prioritas Soal Bergambar (Fisika):** Utamakan memilih contoh soal bertipe ujian yang memiliki gambar skematis (muatan & titik uji, balok/bidang miring, rangkaian, grafik, vektor) dan tampilkan lewat `<figure class="example-visual">` pada `.example-problem`, kecuali untuk konsep yang sangat dasar dan memang tidak memerlukan gambar.
+- **Prioritas Soal Bergambar (Fisika):** Utamakan memilih contoh soal bertipe ujian yang memiliki gambar skematis (muatan & titik uji, balok/bidang miring, rangkaian, grafik, vektor) di `<figure class="example-visual">` pada `.example-problem` — boleh memakai screenshot/ekstrak gambar langsung dari materi user atau sumber lain yang sesuai kurikulum ke `<mapel>/images/` (wajib disertai penjelasan agar hemat token), dan baru membuat SVG ringkas bila gambar tidak tersedia. Kecuali untuk konsep yang sangat dasar dan memang tidak memerlukan gambar.
 - **Keterangan Lambang & Satuan:** Jelaskan setiap lambang + satuannya lewat `.symbol-legend` saat pertama kali muncul di suatu bab; jika lambang yang sama muncul lagi di rumus/soal berikutnya dalam bab yang sama, tidak perlu diulang.
 - Di setiap kartu `.card-example` (langsung diletakkan di akhir setiap subbab berumus sebelum subbab berikutnya), sertakan `.ref-badge` dengan format jelas, misalnya:
   - `📚 Ref: PPT Materi Kuliah`

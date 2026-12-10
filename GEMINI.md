@@ -31,10 +31,12 @@ Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran 
      1) **Rantai Turunan ↔ Integral antar-besaran** (`.deriv-chain`, misal Posisi `x(t)` → `d/dt` → Kecepatan `v(t)` → `d/dt` → Percepatan `a(t)` beserta arah balik `∫ dt`).
      2) **Pohon Cabang Rumus dari Induk ke Kasus di Bawahnya** (`.formula-tree`, misal dari Rumus Induk bercabang ke bawah menjadi GLB beserta rumus di bawahnya, GLBB beserta sub-cabang Jatuh Bebas/Vertikal, dan Gerak Umum).
    - Sertakan ringkasan **Intuitif / Geometri → Jembatan Kalkulus** (`.step-list`) beserta **syarat berlaku / batas pakai** (`.condition-box`).
-2. **Visual Hybrid untuk Fisika (dan Pelajaran Eksak)**
-   - Setiap materi Fisika **wajib memiliki visual** di dalam `.card-visual`:
-     - **Diagram Teknis** (grafik `x-t`/`v-t`, vektor, *Free Body Diagram*, bidang miring, lintasan, rangkaian) dibuat menggunakan **SVG inline presisi** dengan simbol, panah, dan warna yang konsisten.
-     - **Ilustrasi Analogi / Fenomena Nyata** (bila perlu) disimpan lokal di `<mapel>/images/` dan ditautkan dengan jalur relatif `images/nama-file.png`.
+2. **Visual untuk Fisika & Pelajaran Eksak (Prioritas Hemat Token & Sesuai Kurikulum)**
+   - Setiap materi Fisika **wajib memiliki visual** di dalam `.card-visual` / `.example-visual` dengan urutan prioritas berikut:
+     1) **Utamakan gambar / screenshot langsung dari materi user** (ekstrak gambar dari PPT/PDF atau salin gambar yang dikirim user ke `<mapel>/images/` dan tampilkan memakai `<img class="local-figure-img" src="images/nama-file.png" alt="..." />`).
+     2) **Ambil dari sumber lain yang sesuai kurikulum** (buku referensi/sumber terbuka lain), simpan lokal ke `<mapel>/images/` agar tidak pernah *broken link*.
+     3) **Buat SVG inline ringkas (`svg.svg-diagram`)** hanya jika gambar yang cocok belum tersedia di sumber user maupun sumber lain — jaga tetap sederhana agar hemat token.
+   - **Wajib Penjelasan**: Setiap gambar/screenshot yang ditempel **wajib selalu dilengkapi penjelasan** (di `<figcaption>` maupun uraian makna fisis/vektor di teks) agar konsepnya langsung dipahami.
 3. **Layout 2-Kolom: Materi Kiri + Pemantik Cornell Kanan**
    - Setiap subbab atau sub-subbab wajib memakai `<section class="subbab-row" id="subbab-X" data-subbab="X.Y Judul">`:
      - **Kolom Kiri (`.col-content`, ~67%)**: Intuisi Feynman, Rumus Dasar, Visual, Pohon & Rantai Turunan, **Contoh Soal (langsung di subbab berumus sebelum subbab berikutnya)**, dan Pojok Q&A.
@@ -49,7 +51,7 @@ Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran 
    - **Sky (`.card-qa`)**: Pojok Diskusi & Q&A Saya (*Living Q&A*).
 5. **Contoh Soal Bergambar per Subbab Berumus (1–2 Soal Efisien)**
    - **Setiap subbab yang memperkenalkan rumus baru wajib langsung diikuti minimal 1 contoh soal (`.card-example`) di dalam subbab itu juga sebelum lanjut ke subbab berikutnya** (tetap efisien: 1–2 soal strategis per subbab berumus untuk melatih logika dan *sanity check*, bukan tumpukan latihan soal massal, kecuali user meminta khusus).
-   - **Prioritas Soal Fisika Bergambar (Tipe Ujian)**: untuk Fisika, **utamakan soal yang memiliki gambar skematis khas soal ujian** (misal muatan & titik uji dengan jarak, balok/katrol/bidang miring, rangkaian, vektor, lintasan) dan tampilkan gambarnya dengan SVG inline presisi di dalam `<figure class="example-visual">` pada `.example-problem` (atau gambar lokal dari PPT). Pengecualian: boleh tanpa gambar jika soalnya sangat dasar/fundamental dan memang tidak memerlukan gambar.
+   - **Prioritas Soal Fisika Bergambar (Tipe Ujian)**: untuk Fisika, **utamakan soal yang memiliki gambar skematis khas soal ujian** (misal muatan & titik uji dengan jarak, balok/katrol/bidang miring, rangkaian, vektor, lintasan) di dalam `<figure class="example-visual">` pada `.example-problem`. **Utamakan screenshot/gambar langsung dari PPT/materi user atau sumber lain yang sesuai kurikulum** (disimpan ke `<mapel>/images/` + wajib disertai penjelasan) untuk menghemat token; buat SVG inline ringkas hanya jika gambar soal belum tersedia. Pengecualian: boleh tanpa gambar jika soalnya sangat dasar/fundamental dan memang tidak memerlukan gambar.
    - Sumber soal boleh diambil dari **PPT / file materi yang dikirim user** ATAU dari **6 buku referensi Fisika** di bawah (maupun buku teks standar untuk mapel lain), dengan sumber wajib dicantumkan pada `.ref-badge`.
 6. **Protokol *Living Q&A* (Sesuai Persetujuan User)**
    - Jawab pertanyaan diskusi user di chat dengan Teknik Feynman + buku referensi.
@@ -108,7 +110,7 @@ Format tag `.ref-badge`: `📚 Ref: PPT Materi Kuliah`, `📚 Ref: Halliday, Res
       ```html
       <div class="symbol-legend"><span class="symbol-legend-title">📌 Keterangan Lambang:</span><span class="symbol-chip">\(q\) = muatan (\(\text{C}\))</span></div>
       ```
-    - `figure.card-visual`: `.visual-header` + `svg.svg-diagram` (atau `img.local-figure-img`) + `figcaption`.
+    - `figure.card-visual`: `.visual-header` + `<img class="local-figure-img" src="images/..." alt="..." />` (opsi utama dari materi/sumber lain) atau `svg.svg-diagram` + `<figcaption>` (wajib penjelasan).
     - `.card-derivation`:
       ```html
       <div class="card-derivation">
@@ -140,7 +142,7 @@ Format tag `.ref-badge`: `📚 Ref: PPT Materi Kuliah`, `📚 Ref: Halliday, Res
         <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> ...</div>
       </div>
       ```
-    - `.card-example`: `.card-eyebrow` (judul + `span.ref-badge`) + `.example-problem` (`<p>` soal + `<figure class="example-visual">` berisi SVG soal ujian bila bergambar) + `.solution-steps` (akhiri dengan `span.sanity-check`) — **wajib langsung diletakkan di akhir setiap subbab berumus sebelum masuk subbab berikutnya**; lambang yang sudah dijelaskan sebelumnya di bab yang sama **tidak diulang**.
+    - `.card-example`: `.card-eyebrow` (judul + `span.ref-badge`) + `.example-problem` (`<p>` soal + `<figure class="example-visual">` berisi `<img class="local-figure-img" ...>` dari screenshot/sumber lain atau SVG ringkas bila gambar tidak tersedia, wajib ada `<figcaption>` penjelasan) + `.solution-steps` (akhiri dengan `span.sanity-check`) — **wajib langsung diletakkan di akhir setiap subbab berumus sebelum masuk subbab berikutnya**; lambang yang sudah dijelaskan sebelumnya di bab yang sama **tidak diulang**.
     - `.card-qa`: `.card-eyebrow` + `.qa-list` berisi `.qa-item` (`p.qa-question` "🙋 Pertanyaanku: ..." + `div.qa-answer` "💡 Pencerahan Feynman: ...").
   - **Kolom Kanan (`aside.col-cornell`)**:
     - `.cornell-header` + 2–4 `article.cornell-cue`:
@@ -157,9 +159,10 @@ Format tag `.ref-badge`: `📚 Ref: PPT Materi Kuliah`, `📚 Ref: Halliday, Res
     - Penutup kolom kanan: `div.cornell-keywords`.
 - **Footer Kesimpulan**: `footer.note-summary` > `.summary-title-row` (`span.summary-pill`) + `.summary-grid` (3 `div.summary-card.is-teal|is-violet|is-rose`).
 
-### Aturan KaTeX & SVG
+### Aturan KaTeX & Visual (Gambar Lokal / SVG)
 - **Selalu** pakai `\(...\)` (inline) dan `\[...\]` (display) — jangan pakai `$` mentah; tulis `<` / `>` di rumus sebagai `\lt` / `\gt`.
-- **SVG**: gunakan `viewBox="0 0 580 230"` + `class="svg-diagram"` tanpa atribut pixel tetap; ID `<marker id="...">` wajib unik per SVG (mis. `arrow-bab2-1`); beri jarak label aman agar tidak bertumpuk.
+- **Gambar / Screenshot (Prioritas Utama)**: ekstrak/simpan gambar dari materi user atau sumber lain ke `<mapel>/images/` dan selalu sertai `<figcaption>` / uraian penjelasan agar hemat token serta sesuai kurikulum.
+- **SVG (Jika Gambar Tidak Tersedia)**: gunakan `viewBox="0 0 580 230"` + `class="svg-diagram"` tanpa atribut pixel tetap; ID `<marker id="...">` wajib unik per SVG (mis. `arrow-bab2-1`); buat ringkas dan beri jarak label aman agar tidak bertumpuk.
 
 ---
 
