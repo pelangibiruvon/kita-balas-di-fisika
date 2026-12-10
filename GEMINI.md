@@ -22,7 +22,7 @@ Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran 
 
 ---
 
-## 6 Prinsip Wajib Workspace
+## 7 Prinsip Wajib Workspace
 
 1. **Teknik Feynman + Pohon Turunan & Jembatan Kalkulus**
    - Jelaskan seolah-olah mengajar dari nol dengan bahasa jernih dan analogi sehari-hari (**kenapa** rumus berbentuk seperti itu).
@@ -47,13 +47,17 @@ Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran 
    - **Amber (`.cornell-cue`)**: Pertanyaan Pemantik Cornell (Kolom Kanan).
    - **Emerald (`.card-example`)**: Contoh Soal langsung di akhir subbab berumus (dari PPT materi atau referensi).
    - **Sky (`.card-qa`)**: Pojok Diskusi & Q&A Saya (*Living Q&A*).
-5. **Contoh Soal Langsung per Subbab Berumus (1–2 Soal Efisien)**
+5. **Contoh Soal Bergambar per Subbab Berumus (1–2 Soal Efisien)**
    - **Setiap subbab yang memperkenalkan rumus baru wajib langsung diikuti minimal 1 contoh soal (`.card-example`) di dalam subbab itu juga sebelum lanjut ke subbab berikutnya** (tetap efisien: 1–2 soal strategis per subbab berumus untuk melatih logika dan *sanity check*, bukan tumpukan latihan soal massal, kecuali user meminta khusus).
-   - Contoh soal boleh diambil dari **PPT / file materi yang dikirim user** ATAU dari **6 buku referensi Fisika** di bawah (maupun buku teks standar untuk mapel lain), dengan sumber wajib dicantumkan pada `.ref-badge`.
+   - **Prioritas Soal Fisika Bergambar (Tipe Ujian)**: untuk Fisika, **utamakan soal yang memiliki gambar skematis khas soal ujian** (misal muatan & titik uji dengan jarak, balok/katrol/bidang miring, rangkaian, vektor, lintasan) dan tampilkan gambarnya dengan SVG inline presisi di dalam `<figure class="example-visual">` pada `.example-problem` (atau gambar lokal dari PPT). Pengecualian: boleh tanpa gambar jika soalnya sangat dasar/fundamental dan memang tidak memerlukan gambar.
+   - Sumber soal boleh diambil dari **PPT / file materi yang dikirim user** ATAU dari **6 buku referensi Fisika** di bawah (maupun buku teks standar untuk mapel lain), dengan sumber wajib dicantumkan pada `.ref-badge`.
 6. **Protokol *Living Q&A* (Sesuai Persetujuan User)**
    - Jawab pertanyaan diskusi user di chat dengan Teknik Feynman + buku referensi.
    - Tunggu persetujuan user sebelum meng-upload ke GitHub Pages. Setelah disetujui: tambahkan `.qa-item` ke blok `.card-qa`, tambahkan kartu `.cornell-cue` bertag `DARI Q&A` di `.col-cornell` subbab terkait bila mengungkap jebakan penting, perbarui `qaCount` & `updatedAt` di `data/catalog.js`, lalu push ke `origin main`.
    - Jika bab yang ditanyakan belum ada file HTML-nya, tawarkan membuatkan rangkuman bab baru atau menyimpannya ke bab pilihan user.
+7. **Keterangan Lambang & Satuan (Sekali Saja per Bab, Tanpa Pengulangan)**
+   - Setiap bab wajib mencantumkan keterangan lambang beserta satuannya di dalam `.symbol-legend` (contoh: `\(q\) = muatan (\(\text{C}\))`, `\(E\) = medan listrik (\(\text{N/C}\))`) saat lambang tersebut **pertama kali muncul** pada bab itu.
+   - **Jangan diulang**: jika lambang yang sama sudah diberi keterangan di rumus atau soal sebelumnya **dalam 1 bab yang sama**, tidak perlu ditulis ulang di rumus atau soal berikutnya pada bab tersebut — cukup jelaskan lambang yang benar-benar baru saja.
 
 ---
 
@@ -100,7 +104,10 @@ Format tag `.ref-badge`: `📚 Ref: PPT Materi Kuliah`, `📚 Ref: Halliday, Res
   - **Kolom Kiri (`.col-content`)**:
     - `.subbab-heading` > `span.subbab-num` (atau `.is-emerald`) + `h2`
     - `.card-feynman`: `.card-eyebrow` + paragraf analogi.
-    - `.card-formula`: `.card-eyebrow` + `.formula-grid` (atau `.formula-grid.is-single`) berisi `.formula-item` (`.formula-math` + `p.formula-caption`).
+    - `.card-formula`: `.card-eyebrow` + `.formula-grid` (atau `.formula-grid.is-single`) berisi `.formula-item` (`.formula-math` + `p.formula-caption`) + `.symbol-legend` (berisi `.symbol-legend-title` & `.symbol-chip` untuk lambang baru + satuan pada kemunculan pertama di bab ini):
+      ```html
+      <div class="symbol-legend"><span class="symbol-legend-title">📌 Keterangan Lambang:</span><span class="symbol-chip">\(q\) = muatan (\(\text{C}\))</span></div>
+      ```
     - `figure.card-visual`: `.visual-header` + `svg.svg-diagram` (atau `img.local-figure-img`) + `figcaption`.
     - `.card-derivation`:
       ```html
@@ -133,7 +140,7 @@ Format tag `.ref-badge`: `📚 Ref: PPT Materi Kuliah`, `📚 Ref: Halliday, Res
         <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> ...</div>
       </div>
       ```
-    - `.card-example`: `.card-eyebrow` (judul + `span.ref-badge`) + `.example-problem` + `.solution-steps` (akhiri dengan `span.sanity-check`) — **wajib langsung diletakkan di akhir setiap subbab berumus sebelum masuk subbab berikutnya**.
+    - `.card-example`: `.card-eyebrow` (judul + `span.ref-badge`) + `.example-problem` (`<p>` soal + `<figure class="example-visual">` berisi SVG soal ujian bila bergambar) + `.solution-steps` (akhiri dengan `span.sanity-check`) — **wajib langsung diletakkan di akhir setiap subbab berumus sebelum masuk subbab berikutnya**; lambang yang sudah dijelaskan sebelumnya di bab yang sama **tidak diulang**.
     - `.card-qa`: `.card-eyebrow` + `.qa-list` berisi `.qa-item` (`p.qa-question` "🙋 Pertanyaanku: ..." + `div.qa-answer` "💡 Pencerahan Feynman: ...").
   - **Kolom Kanan (`aside.col-cornell`)**:
     - `.cornell-header` + 2–4 `article.cornell-cue`:

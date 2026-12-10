@@ -555,6 +555,67 @@ body {
   color: var(--text-muted);
 }
 
+/* Keterangan Lambang & Satuan (Sekali per Bab, Tanpa Pengulangan) */
+.symbol-legend {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px dashed #fda4af;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-main);
+}
+
+.symbol-legend-title {
+  font-weight: 800;
+  color: var(--rose-dark);
+  margin-right: 2px;
+}
+
+.symbol-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fff1f2;
+  border: 1px solid var(--rose-border);
+  font-size: 12px;
+}
+
+.card-derivation .symbol-legend {
+  margin-top: 0;
+  margin-bottom: 12px;
+  border-color: #c4b5fd;
+}
+
+.card-derivation .symbol-legend-title {
+  color: var(--violet-dark);
+}
+
+.card-derivation .symbol-chip {
+  background: #f5f3ff;
+  border-color: var(--violet-border);
+}
+
+.card-example .symbol-legend {
+  margin-top: 0;
+  border-color: #6ee7b7;
+}
+
+.card-example .symbol-legend-title {
+  color: var(--emerald-dark);
+}
+
+.card-example .symbol-chip {
+  background: #ecfdf5;
+  border-color: var(--emerald-border);
+}
+
 /* WHITE: Diagram Visual (SVG / Gambar Lokal) */
 .card-visual {
   margin: 0;
@@ -972,6 +1033,21 @@ body {
   margin: 0;
 }
 
+.example-visual {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+}
+
+.example-visual figcaption {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+  text-align: center;
+}
+
 .solution-steps {
   display: flex;
   flex-direction: column;
@@ -1322,12 +1398,14 @@ body {
 
   .card-feynman,
   .card-formula,
+  .symbol-legend,
   .card-visual,
   .card-derivation,
   .deriv-chain,
   .tree-root,
   .tree-branch,
   .card-example,
+  .example-visual,
   .card-qa,
   .qa-item,
   .cornell-cue,

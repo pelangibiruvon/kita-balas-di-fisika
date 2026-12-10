@@ -128,6 +128,14 @@
                   <p class="formula-caption">Percepatan = laju perubahan kecepatan tiap detik</p>
                 </div>
               </div>
+              <!-- Keterangan lambang dasar pada kemunculan pertama di bab ini (tidak diulang di rumus/soal berikutnya) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Dasar">
+                <span class="symbol-legend-title">📌 Keterangan Lambang:</span>
+                <span class="symbol-chip">\(x\) = posisi (\(\text{m}\))</span>
+                <span class="symbol-chip">\(v\) = kecepatan (\(\text{m/s}\))</span>
+                <span class="symbol-chip">\(a\) = percepatan (\(\text{m/s}^2\))</span>
+                <span class="symbol-chip">\(t\) = waktu (\(\text{s}\))</span>
+              </div>
             </div>
 
             <!-- BLOK PUTIH: VISUAL DIAGRAM SVG PRESISI -->
@@ -294,6 +302,15 @@
                 </div>
               </div>
 
+              <!-- Hanya menjelaskan lambang BARU yang belum ada di .symbol-legend sebelumnya (x, v, a, t tidak diulang) -->
+              <div class="symbol-legend" aria-label="Keterangan Lambang Baru">
+                <span class="symbol-legend-title">📌 Lambang Baru:</span>
+                <span class="symbol-chip">\(v_0\) = kecepatan awal (\(\text{m/s}\))</span>
+                <span class="symbol-chip">\(\Delta x\) = perpindahan (\(\text{m}\))</span>
+                <span class="symbol-chip">\(g\) = percepatan gravitasi (\(\text{m/s}^2\))</span>
+                <span class="symbol-chip">\(h\) = ketinggian (\(\text{m}\))</span>
+              </div>
+
               <!-- 3. Ringkasan Logika Penurunan (Jembatan Kalkulus) -->
               <ol class="step-list">
                 <li class="step-item">
@@ -316,17 +333,64 @@
               </div>
             </div>
 
-            <!-- BLOK EMERALD: LANGSUNG CONTOH SOAL DI AKHIR SUBBAB BERUMUS (SEBELUM SUBBAB BERIKUTNYA) -->
+            <!-- BLOK EMERALD: LANGSUNG CONTOH SOAL BERGAMBAR TIPE UJIAN DI AKHIR SUBBAB BERUMUS -->
             <div class="card-example">
               <div class="card-eyebrow">
-                <span>✅ Contoh Soal 1 — Menguji Logika Pengereman (Langsung Setelah Rumus)</span>
+                <span>✅ Contoh Soal 1 — Soal Bergambar Tipe Ujian (Langsung Setelah Rumus)</span>
                 <span class="ref-badge">📚 Ref: Halliday, Resnick &amp; Walker (Ed. 10, Bab 2) / PPT Kuliah</span>
               </div>
               <div class="example-problem">
                 <p>
-                  Sebuah kereta melaju dengan kecepatan awal \(v_0 = 20\text{ m/s}\), lalu direm dengan perlambatan konstan \(4\text{ m/s}^2\) hingga berhenti total. Berapa jarak pengereman kereta tersebut?
+                  Perhatikan sketsa pengereman kereta pada gambar berikut. Kereta bergerak ke kanan dengan \(v_0 = 20\text{ m/s}\), lalu direm dengan perlambatan konstan \(4\text{ m/s}^2\) hingga berhenti total (\(v_{\text{akhir}} = 0\)). Berapa jarak pengereman \(\Delta x\)?
                 </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 155" class="svg-diagram" role="img" aria-label="Sketsa soal ujian: kereta melaju ke kanan dengan kecepatan awal 20 meter per sekon lalu direm dengan perlambatan 4 meter per sekon kuadrat ke kiri hingga berhenti">
+                    <defs>
+                      <marker id="arrow-ex1-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857" />
+                      </marker>
+                      <marker id="arrow-ex1-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                      </marker>
+                      <marker id="arrow-ex1-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                      </marker>
+                    </defs>
+
+                    <!-- Deceleration vector pointing left -->
+                    <line x1="322" y1="38" x2="232" y2="38" stroke="#be123c" stroke-width="2.5" marker-end="url(#arrow-ex1-a)" />
+                    <text x="277" y="25" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">rem: a = −4 m/s² (arah ke kiri)</text>
+
+                    <!-- Dashed motion path -->
+                    <line x1="130" y1="84" x2="408" y2="84" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" />
+
+                    <!-- Initial train box -->
+                    <rect x="46" y="66" width="82" height="34" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+                    <text x="87" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Kereta</text>
+
+                    <!-- Initial velocity arrow -->
+                    <line x1="134" y1="74" x2="216" y2="74" stroke="#047857" stroke-width="2.5" marker-end="url(#arrow-ex1-v)" />
+                    <text x="175" y="63" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">v₀ = 20 m/s</text>
+
+                    <!-- Stopped train box -->
+                    <rect x="412" y="66" width="82" height="34" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="2" stroke-dasharray="5 3" />
+                    <text x="453" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Berhenti</text>
+                    <text x="453" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">v_akhir = 0</text>
+
+                    <!-- Ground rail line -->
+                    <line x1="28" y1="102" x2="512" y2="102" stroke="#334155" stroke-width="2" />
+
+                    <!-- Dimension drop lines & distance span -->
+                    <line x1="87" y1="104" x2="87" y2="138" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <line x1="453" y1="104" x2="453" y2="138" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <line x1="92" y1="128" x2="448" y2="128" stroke="#0f766e" stroke-width="1.8" marker-start="url(#arrow-ex1-d)" marker-end="url(#arrow-ex1-d)" />
+                    <rect x="218" y="116" width="104" height="22" rx="4" fill="#f8fafc" />
+                    <text x="270" y="131" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">Δx = ... ?</text>
+                  </svg>
+                  <figcaption>Gambar sketsa khas soal ujian: tanda minus pada \(a\) terlihat jelas karena arah panah rem berlawanan dengan \(v_0\).</figcaption>
+                </figure>
               </div>
+              <!-- Catatan: Karena lambang v0, a, t, dan Δx sudah dijelaskan di atas dalam bab yang sama, tidak perlu diberi .symbol-legend ulang di soal ini. -->
               <div class="solution-steps">
                 <p><strong>1. Cek Arah &amp; Syarat:</strong> Perlambatan konstan berarti \(a = -4\text{ m/s}^2\) (berlawanan arah gerak), dan berhenti artinya \(v_{\text{akhir}} = 0\).</p>
                 <p><strong>2. Logika Waktu Berhenti:</strong> Tiap detik kecepatan berkurang \(4\text{ m/s}\), sehingga dari \(20\text{ m/s}\) menuju \(0\) butuh waktu \(t = \frac{20}{4} = 5\text{ s}\).</p>
