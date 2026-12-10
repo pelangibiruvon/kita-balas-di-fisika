@@ -1,6 +1,6 @@
 # Daftar Referensi Pustaka Fisika Dasar
 
-Daftar buku di bawah ini disadur langsung dari referensi utama yang ditetapkan untuk workspace **Kita Balas di Fisika**. Setiap contoh soal dan penurunan konsep Fisika pada rangkuman wajib mengacu pada buku-buku ini (cukup **1–3 contoh soal strategis** per bab yang melatih logika, bukan soal hafalan berulang).
+Daftar buku di bawah ini disadur langsung dari referensi utama yang ditetapkan untuk workspace **Kita Balas di Fisika**. Setiap subbab yang memperkenalkan rumus baru **langsung diikuti 1–2 contoh soal strategis** sebelum masuk ke subbab berikutnya — soalnya dapat diambil dari **PPT / file materi kuliah user** atau **6 buku referensi** di bawah ini (melatih logika, bukan soal hafalan berulang).
 
 ---
 
@@ -31,8 +31,9 @@ Daftar buku di bawah ini disadur langsung dari referensi utama yang ditetapkan u
 ## Aturan Sitasi di Catatan HTML
 
 - Di header bab (`.header-refs`), cantumkan minimal 2–3 buku yang paling banyak dirujuk untuk bab tersebut.
-- Di setiap kartu `.card-example`, sertakan `.ref-badge` dengan format jelas, misalnya:
+- Di setiap kartu `.card-example` (langsung diletakkan di akhir setiap subbab berumus sebelum subbab berikutnya), sertakan `.ref-badge` dengan format jelas, misalnya:
+  - `📚 Ref: PPT Materi Kuliah`
   - `📚 Ref: Halliday, Resnick & Walker (Ed. 10, Bab 2)`
   - `📚 Ref: Mikrajuddin Abdullah (ITB, 2016, Bab 3)`
   - `📚 Adaptasi Konsep: Giancoli (2005) & Serway (2008)`
-- Untuk **Matematika** atau **Pelajaran Lainnya**, gunakan format `.ref-badge` yang sama dengan mencantumkan buku teks / sumber belajar resmi mata pelajaran tersebut.
+- Untuk **Matematika** atau **Pelajaran Lainnya**, gunakan format `.ref-badge` yang sama dengan mencantumkan PPT materi kuliah atau buku teks resmi mata pelajaran tersebut.

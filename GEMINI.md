@@ -12,7 +12,7 @@ Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran 
 ## Alur Kerja Harian (Materi → Langsung Upload → Belajar & Diskusi → Upload Diskusi Sesuai Persetujuan)
 
 1. **Tahap 1 — Terima Materi → Rangkum + Tambahan Referensi → Langsung Upload ke GitHub Pages**
-   - Saat user mengirimkan file materi atau topik baru, langsung buatkan halaman rangkuman HTML lengkap (`<mapel>/<nomor>-<slug>.html`) yang menggabungkan materi user dengan **tambahan penjelasan konseptual & 1–3 contoh soal dari buku referensi** (untuk **Fisika** mengacu pada 6 buku di bawah; untuk mata pelajaran lain pakai sumber user atau buku teks standar yang sesuai), lengkap dengan Pohon & Rantai Turunan, visual SVG/lokal, dan Pemantik Cornell kanan, lalu daftarkan ke `data/catalog.js`.
+   - Saat user mengirimkan file materi atau topik baru, langsung buatkan halaman rangkuman HTML lengkap (`<mapel>/<nomor>-<slug>.html`) yang menggabungkan materi user dengan **tambahan penjelasan konseptual & contoh soal** (untuk **Fisika** mengacu pada 6 buku di bawah; untuk mata pelajaran lain pakai sumber user atau buku teks standar yang sesuai). **Setiap subbab yang memuat rumus baru wajib langsung diikuti contoh soal (diambil dari PPT/file materi user atau buku referensi) sebelum masuk ke subbab berikutnya**, lengkap dengan Pohon & Rantai Turunan, visual SVG/lokal, dan Pemantik Cornell kanan, lalu daftarkan ke `data/catalog.js`.
    - **Langsung upload ke web (`git add`, `git commit`, `git push origin main`)** dan kirim link GitHub Pages-nya (`https://pelangibiruvon.github.io/kita-balas-di-fisika/<path>`) agar user bisa langsung membaca dan belajar dari web 24 jam.
 2. **Tahap 2 — Belajar di GitHub Pages → Sesi Diskusi di Chat**
    - Setelah user belajar dari catatan di GitHub Pages, user berdiskusi atau menanyakan bagian yang belum dipahami di chat. Jawablah dengan Teknik Feynman yang jernih dan tetap mengacu pada buku sumber referensi.
@@ -37,7 +37,7 @@ Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran 
      - **Ilustrasi Analogi / Fenomena Nyata** (bila perlu) disimpan lokal di `<mapel>/images/` dan ditautkan dengan jalur relatif `images/nama-file.png`.
 3. **Layout 2-Kolom: Materi Kiri + Pemantik Cornell Kanan**
    - Setiap subbab atau sub-subbab wajib memakai `<section class="subbab-row" id="subbab-X" data-subbab="X.Y Judul">`:
-     - **Kolom Kiri (`.col-content`, ~67%)**: Intuisi Feynman, Rumus Dasar, Visual, Pohon & Rantai Turunan, Contoh Soal, dan Pojok Q&A.
+     - **Kolom Kiri (`.col-content`, ~67%)**: Intuisi Feynman, Rumus Dasar, Visual, Pohon & Rantai Turunan, **Contoh Soal (langsung di subbab berumus sebelum subbab berikutnya)**, dan Pojok Q&A.
      - **Kolom Kanan (`.col-cornell`, ~33%)**: 2–4 kartu **Pertanyaan Pemantik ala Cornell Note** (`.cornell-cue`) dengan jawaban singkat *click-to-reveal* (`is-logika`, `is-jebakan`, `is-intuisi`, `is-aplikasi`, `is-qa`) + `.cornell-keywords`.
    - Di akhir dokumen wajib ada `footer.note-summary` (**Kesimpulan Cornell — Intisari 30 Detik**, 3 kartu `.summary-card`).
 4. **Kode 6 Warna Semantik (Gunakan Kelas Standar di `assets/css/note-theme.css`)**
@@ -45,10 +45,11 @@ Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran 
    - **Coral / Rose (`.card-formula`)**: Rumus Dasar (Akar Konsep).
    - **Violet (`.card-derivation`)**: Peta Turunan — `.deriv-chain`, `.formula-tree`, `.step-list`, `.condition-box`.
    - **Amber (`.cornell-cue`)**: Pertanyaan Pemantik Cornell (Kolom Kanan).
-   - **Emerald (`.card-example`)**: Contoh Soal Referensi (1–3 soal efisien).
+   - **Emerald (`.card-example`)**: Contoh Soal langsung di akhir subbab berumus (dari PPT materi atau referensi).
    - **Sky (`.card-qa`)**: Pojok Diskusi & Q&A Saya (*Living Q&A*).
-5. **Contoh Soal Efisien (1–3 Soal)**
-   - Cukup **1–3 contoh soal strategis** per bab yang melatih logika dan *sanity check* (bukan tumpukan latihan soal massal, kecuali user meminta khusus). Untuk Fisika wajib merujuk daftar 6 buku di bawah dan mencantumkan sumber pada `.ref-badge`.
+5. **Contoh Soal Langsung per Subbab Berumus (1–2 Soal Efisien)**
+   - **Setiap subbab yang memperkenalkan rumus baru wajib langsung diikuti minimal 1 contoh soal (`.card-example`) di dalam subbab itu juga sebelum lanjut ke subbab berikutnya** (tetap efisien: 1–2 soal strategis per subbab berumus untuk melatih logika dan *sanity check*, bukan tumpukan latihan soal massal, kecuali user meminta khusus).
+   - Contoh soal boleh diambil dari **PPT / file materi yang dikirim user** ATAU dari **6 buku referensi Fisika** di bawah (maupun buku teks standar untuk mapel lain), dengan sumber wajib dicantumkan pada `.ref-badge`.
 6. **Protokol *Living Q&A* (Sesuai Persetujuan User)**
    - Jawab pertanyaan diskusi user di chat dengan Teknik Feynman + buku referensi.
    - Tunggu persetujuan user sebelum meng-upload ke GitHub Pages. Setelah disetujui: tambahkan `.qa-item` ke blok `.card-qa`, tambahkan kartu `.cornell-cue` bertag `DARI Q&A` di `.col-cornell` subbab terkait bila mengungkap jebakan penting, perbarui `qaCount` & `updatedAt` di `data/catalog.js`, lalu push ke `origin main`.
@@ -65,7 +66,7 @@ Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran 
 5. **Satriawan, M. (2012).** *Fisika Dasar*. Departemen Fisika, UGM. — *Definisi padat & soal standar kuliah Indonesia.*
 6. **Halliday, Resnick, & Walker (2010).** *Fisika Dasar Edisi 7 Jilid 2*. Jakarta: Erlangga. — *Rujukan Fisika Dasar 2 berbahasa Indonesia.*
 
-Format tag `.ref-badge`: `📚 Ref: Halliday, Resnick & Walker (Ed. 10, Bab X)` atau `📚 Ref: Mikrajuddin Abdullah (ITB, 2016, Bab X)`.
+Format tag `.ref-badge`: `📚 Ref: PPT Materi Kuliah`, `📚 Ref: Halliday, Resnick & Walker (Ed. 10, Bab X)`, `📚 Ref: Mikrajuddin Abdullah (ITB, 2016, Bab X)`, atau `📚 Ref: Slide Kuliah & Halliday Ed. 10`.
 
 ---
 
@@ -132,7 +133,7 @@ Format tag `.ref-badge`: `📚 Ref: Halliday, Resnick & Walker (Ed. 10, Bab X)` 
         <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> ...</div>
       </div>
       ```
-    - `.card-example`: `.card-eyebrow` (judul + `span.ref-badge`) + `.example-problem` + `.solution-steps` (akhiri dengan `span.sanity-check`).
+    - `.card-example`: `.card-eyebrow` (judul + `span.ref-badge`) + `.example-problem` + `.solution-steps` (akhiri dengan `span.sanity-check`) — **wajib langsung diletakkan di akhir setiap subbab berumus sebelum masuk subbab berikutnya**.
     - `.card-qa`: `.card-eyebrow` + `.qa-list` berisi `.qa-item` (`p.qa-question` "🙋 Pertanyaanku: ..." + `div.qa-answer` "💡 Pencerahan Feynman: ...").
   - **Kolom Kanan (`aside.col-cornell`)**:
     - `.cornell-header` + 2–4 `article.cornell-cue`:
