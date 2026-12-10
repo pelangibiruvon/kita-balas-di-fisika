@@ -6,6 +6,26 @@
 
 window.STUDY_CATALOG = [
   {
+    id: "fisika-01-listrik-statis",
+    subject: "fisika",
+    subjectLabel: "Fisika Dasar",
+    chapter: "Bab 01",
+    title: "Listrik Statis: Muatan, Medan, Potensial & Kapasitor",
+    subtitle:
+      "Dari sifat muatan & Hukum Coulomb, garis medan listrik, lereng potensial V, hingga kapasitor berdielektrik dan rangkaian seri-paralel.",
+    path: "fisika/01-listrik-statis.html",
+    references: [
+      "Halliday Ed.10 Bab 21-25",
+      "Halliday Ed.7 Jilid 2",
+      "Mikrajuddin ITB",
+      "Giancoli & Serway"
+    ],
+    tags: ["Listrik Statis", "Hukum Coulomb", "Medan & Potensial", "Kapasitor"],
+    qaCount: 0,
+    updatedAt: "2026-12-10",
+    isTemplate: false
+  },
+  {
     id: "template-catatan-feynman-cornell",
     subject: "template",
     subjectLabel: "Template & Demo",

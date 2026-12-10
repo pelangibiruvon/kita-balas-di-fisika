@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Listrik Statis — Kita Balas di Fisika</title>
+
+  <!-- Shared Theme (Clean Pastel Semantik + Print-Ready A4) -->
+  <link rel="stylesheet" href="../assets/css/note-theme.css" />
+
+  <!-- KaTeX Online CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Shared Interactivity (Cornell Click-to-Reveal, Dot-Grid, Print, TOC) -->
+  <script defer src="../assets/js/note-interactive.js"></script>
+</head>
+<body>
+
+  <!-- TOP STICKY TOOLBAR (Otomatis hilang saat Save to PDF / Ctrl+P) -->
+  <nav class="note-toolbar" aria-label="Navigasi dan Kontrol Catatan">
+    <div class="toolbar-inner">
+      <div class="toolbar-group">
+        <a class="toolbar-btn" href="../index.html">← Rak Buku</a>
+        <select id="toc-jump" class="toolbar-select" aria-label="Lompat ke Subbab">
+          <option value="">📑 Lompat ke Subbab...</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-toggle-all-cues" type="button" class="toolbar-btn" aria-pressed="false">
+          👁️ Buka Semua Jawaban Cornell
+        </button>
+        <button id="btn-toggle-grid" type="button" class="toolbar-btn" aria-pressed="true">
+          ⠿ Kertas: Dot-Grid
+        </button>
+        <button id="btn-print-pdf" type="button" class="toolbar-btn is-primary">
+          🖨️ Cetak / Save PDF
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Fallback notice if user opens without internet -->
+  <div id="offline-math-banner" class="offline-math-banner" role="status">
+    ⚠️ Mode offline terdeteksi: CDN KaTeX tidak dapat dimuat sehingga rumus tampil dalam notasi teks LaTeX mentah. Sambungkan internet lalu muat ulang halaman untuk rendering rumus tajam.
+  </div>
+
+  <main class="note-shell">
+    <article class="note-sheet has-dot-grid">
+
+      <!-- =====================================================================
+           1. HEADER BAB & LEGENDA 6 WARNA SEMANTIK
+           ===================================================================== -->
+      <header class="note-header">
+        <div class="header-top-row">
+          <div class="badge-group">
+            <span class="subject-badge is-fisika">FISIKA DASAR</span>
+            <span class="chapter-badge">Bab 01 · Listrik Statis</span>
+          </div>
+          <span class="header-refs">Ref: Halliday Ed. 10 &amp; Ed. 7 Jilid 2 · Mikrajuddin ITB · Giancoli · Serway &amp; Jewett</span>
+        </div>
+
+        <h1 class="note-title">
+          Listrik Statis: <span class="highlighter-teal">Muatan, Medan, Potensial &amp; Kapasitor</span>
+        </h1>
+        <p class="note-subtitle">
+          Memahami akar elektrostatika dari awal hingga akhir secara runtut: dari muatan titik yang diam, gaya Coulomb, medan listrik sebagai sifat ruang, lereng potensial listrik \(V\), hingga cara kapasitor dan dielektrik menyimpan energi.
+        </p>
+
+        <div class="color-legend" aria-label="Kode Warna Semantik">
+          <span class="legend-title">Kode Warna:</span>
+          <span class="legend-pill is-teal"><span class="legend-dot"></span> Intuisi Feynman</span>
+          <span class="legend-pill is-rose"><span class="legend-dot"></span> Rumus Dasar</span>
+          <span class="legend-pill is-violet"><span class="legend-dot"></span> Pohon &amp; Rantai Turunan</span>
+          <span class="legend-pill is-amber"><span class="legend-dot"></span> Pemantik Cornell (Kanan)</span>
+          <span class="legend-pill is-emerald"><span class="legend-dot"></span> Contoh Soal Ref</span>
+          <span class="legend-pill is-sky"><span class="legend-dot"></span> Pojok Q&amp;A Saya</span>
+        </div>
+      </header>
+
+      <!-- =====================================================================
+           2. BODY: 6 SUBBAB 2-KOLOM (KIRI ~67% MATERI | KANAN ~33% CORNELL)
+           ===================================================================== -->
+      <div class="subbab-list">
+
+        <!-- ===================================================================
+             SUBBAB 1.1: FENOMENA, SIFAT MUATAN & 3 METODE PEMBERIAN MUATAN
+             =================================================================== -->
+        <section class="subbab-row" id="subbab-1" data-subbab="1.1 Muatan Listrik &amp; 3 Metode Charging">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">1.1</span>
+              <h2>Muatan Listrik, Kuantisasi &amp; <span class="highlighter-teal">3 Metode Pemberian Muatan</span></h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">
+                <span>🧠 Intuisi Feynman (Bayangkan Neraca Muatan!)</span>
+              </div>
+              <p>
+                Benda netral seperti rambutmu, balon, atau dinding <strong>bukanlah benda yang kosong dari muatan</strong>. Justru sebaliknya, di dalamnya terdapat triliunan pasang proton (\(+\)) dan elektron (\(-\)) yang jumlahnya persis sama sehingga pengaruh keluarnya saling meniadakan (seimbang).
+              </p>
+              <p>
+                Ketika kita menggosok balon ke kain wol atau menyentuh kubah generator Van de Graaff (yang membuat tiap helai rambut bermuatan sejenis dan saling tolak hingga berdiri!), kita <strong>tidak pernah menciptakan muatan baru</strong> dan proton tidak ikut lari. Yang berpindah hanyalah sebagian <strong>elektron terluar</strong>: pihak yang ketambahan elektron menjadi bermuatan <em>negatif</em> (karet), sedangkan pihak yang ditinggal elektron menjadi bermuatan <em>positif</em> (bulu/wol). Fenomena besar seperti kilat petir hingga defibrilator medis bekerja di atas prinsip ketidakseimbangan muatan yang sama!
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">
+                <span>🔑 Rumus Dasar (2 Hukum Pengatur Muatan)</span>
+                <span class="card-tag">Akar Konsep</span>
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ Q = \pm N e \quad (N = 0, 1, 2, \dots) \]</div>
+                  <p class="formula-caption"><strong>Kuantisasi Muatan (Millikan, 1909):</strong> muatan selalu kelipatan bulat muatan elementer \(e = 1{,}602 \times 10^{-19}\text{ C}\)</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ \sum Q_{\text{awal}} = \sum Q_{\text{akhir}} = \text{konstan} \]</div>
+                  <p class="formula-caption"><strong>Kekekalan Muatan (Franklin):</strong> muatan total sistem terisolasi tak bisa diciptakan/dimusnahkan, hanya berpindah</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span>📐 Visual Fisika (SVG Presisi): 3 Cara Memberi Muatan (<em>Charging</em>)</span>
+                <span class="visual-type">Diagram Mekanisme</span>
+              </div>
+              <svg viewBox="0 0 580 220" class="svg-diagram" role="img" aria-label="Tiga metode pemberian muatan listrik: gesekan antara karet dan bulu, konduksi pada elektroskop, dan induksi polarisasi pada isolator">
+                <defs>
+                  <marker id="arrow-1-1-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                  <marker id="arrow-1-1-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9" />
+                  </marker>
+                </defs>
+
+                <!-- Panel 1: Gesekan / Friksi -->
+                <rect x="8" y="10" width="180" height="200" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5" />
+                <text x="98" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">1. Gesekan (Friksi)</text>
+                <!-- Rubber rod -->
+                <rect x="24" y="64" width="76" height="18" rx="9" fill="#475569" />
+                <text x="62" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Karet (−)</text>
+                <text x="62" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#bae6fd">− − −</text>
+                <!-- Fur pad -->
+                <ellipse cx="146" cy="96" rx="28" ry="22" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5" />
+                <text x="146" y="67" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Bulu (+)</text>
+                <text x="146" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+ + +</text>
+                <!-- Electron transfer arrow -->
+                <path d="M 122 86 Q 106 98 84 85" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-1-1-a)" />
+                <text x="104" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">e⁻ pindah</text>
+                <text x="98" y="176" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155">Cocok untuk 2 isolator</text>
+                <text x="98" y="192" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">Muatan berlawanan tanda</text>
+
+                <!-- Panel 2: Konduksi -->
+                <rect x="200" y="10" width="180" height="200" rx="10" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5" />
+                <text x="290" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">2. Konduksi (Sentuh)</text>
+                <!-- Charged rod touching plate -->
+                <rect x="218" y="50" width="54" height="12" rx="6" fill="#0284c7" transform="rotate(14 245 56)" />
+                <text x="234" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Batang (−)</text>
+                <!-- Electroscope -->
+                <circle cx="305" cy="112" r="36" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                <rect x="280" y="64" width="50" height="7" rx="3" fill="#334155" />
+                <rect x="302" y="71" width="6" height="68" fill="#334155" />
+                <!-- Deflected needle -->
+                <line x1="305" y1="108" x2="278" y2="132" stroke="#be123c" stroke-width="4" stroke-linecap="round" />
+                <text x="291" y="95" font-size="10" font-weight="800" fill="#0284c7">−</text>
+                <text x="313" y="128" font-size="10" font-weight="800" fill="#0284c7">−</text>
+                <text x="275" y="126" font-size="10" font-weight="800" fill="#0284c7">−</text>
+                <text x="290" y="176" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155">Sentuh kepala elektroskop</text>
+                <text x="290" y="192" text-anchor="middle" font-size="10.2" font-weight="700" fill="#be123c">Jarum menyimpang (sejenis)</text>
+
+                <!-- Panel 3: Induksi & Polarisasi -->
+                <rect x="392" y="10" width="180" height="200" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5" />
+                <text x="482" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">3. Induksi (Tanpa Sentuh)</text>
+                <!-- Positive comb/rod -->
+                <rect x="406" y="60" width="20" height="84" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5" />
+                <text x="416" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+                <text x="416" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+                <text x="416" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+                <text x="416" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">Sisir (+)</text>
+                <!-- Neutral insulator / paper with dipoles -->
+                <rect x="476" y="56" width="76" height="92" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5" />
+                <text x="514" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6d28d9">Kertas / Air Netral</text>
+                <!-- 3 dipoles -->
+                <rect x="486" y="66" width="56" height="18" rx="9" fill="#ede9fe" stroke="#a78bfa" />
+                <text x="499" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">−</text>
+                <text x="529" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+                <rect x="486" y="93" width="56" height="18" rx="9" fill="#ede9fe" stroke="#a78bfa" />
+                <text x="499" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">−</text>
+                <text x="529" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+                <rect x="486" y="120" width="56" height="18" rx="9" fill="#ede9fe" stroke="#a78bfa" />
+                <text x="499" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">−</text>
+                <text x="529" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+                <!-- Attraction arrow -->
+                <line x1="472" y1="102" x2="434" y2="102" stroke="#6d28d9" stroke-width="2.2" marker-end="url(#arrow-1-1-b)" />
+                <text x="453" y="95" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6d28d9">Tarik</text>
+                <text x="482" y="176" text-anchor="middle" font-size="10.2" font-weight="600" fill="#334155">Dipol tersusun (r_dekat &lt; r_jauh)</text>
+                <text x="482" y="192" text-anchor="middle" font-size="10.2" font-weight="700" fill="#6d28d9">Benda netral selalu tertarik!</text>
+              </svg>
+              <figcaption>
+                Tiga cara utama memberi atau menggeser muatan. Perhatikan bahwa pada <strong>induksi/polarisasi</strong>, muatan tidak berpindah ke benda netral, tetapi kutub berlawanan mendekat lebih dulu.
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">
+                <span>🌳 Peta Turunan: Rantai Muatan &amp; Cabang Metode Charging</span>
+                <span class="card-tag">Induk → Bawahnya</span>
+              </div>
+
+              <div class="deriv-chain" aria-label="Rantai hubungan muatan elementer, kuantisasi benda, dan kekekalan muatan">
+                <div class="chain-node">
+                  <span class="chain-label">Satuan Terkecil</span>
+                  <span class="chain-sym">\(e \approx 1{,}6 \times 10^{-19}\text{ C}\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ kali selisih bulat \(\Delta N\)</span>
+                  <span class="chain-op is-int">← bagi \(Q / e\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Muatan Benda</span>
+                  <span class="chain-sym">\(Q = (N_p - N_e)e\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ sistem tertutup</span>
+                  <span class="chain-op is-int">← pertukaran muatan</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Hukum Kekekalan</span>
+                  <span class="chain-sym">\(\sum Q = \text{konstan}\)</span>
+                </div>
+              </div>
+
+              <div class="formula-tree" aria-label="Pohon cabang metode pemberian muatan">
+                <div class="tree-root">
+                  <span class="tree-badge">🌱 Akar Mekanisme</span>
+                  <span class="tree-root-math">\( Q_{\text{net}} = (N_p - N_e)e \quad (\text{hanya elektron yang berpindah}) \)</span>
+                </div>
+
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">1. Gesekan / Friksi (Efek Triboelektrik)</span>
+                      <span class="branch-cond">Syarat: 2 benda isolator digosok</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(Q_1 = -Q_2 \implies Q_1 + Q_2 = 0\)</span>
+                        <span class="child-note">elektron pindah ke bahan yang lebih "rakus" elektron (contoh: karet \(\leftarrow\) bulu/rambut, balon \(\leftarrow\) wol)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head">
+                      <span class="branch-title">2. Konduksi (Kontak Fisik Langsung)</span>
+                      <span class="branch-cond">Syarat: Sentuhan konduktor</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(Q_{\text{target}}\) sejenis dengan sumber</span>
+                        <span class="child-note">elektron mengalir menyeimbangkan potensial (contoh: menyentuh elektroskop atau kubah Van de Graaff)</span>
+                      </div>
+                    </div>
+                    <div class="branch-sub">
+                      <span class="sub-label">↳ Turunan Khusus di Bawah Konduksi (2 Bola Konduktor Identik):</span>
+                      <div class="sub-pills">
+                        <span class="sub-pill"><strong>Disentuhkan lalu dipisah</strong>: \(Q'_1 = Q'_2 = \dfrac{Q_1 + Q_2}{2}\)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head">
+                      <span class="branch-title">3. Induksi &amp; Polarisasi (Tanpa Sentuhan)</span>
+                      <span class="branch-cond">Syarat: Didekatkan saja</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">Isolator / Molekul Polar (kertas, air)</span>
+                        <span class="child-note">dipol berbaris sehingga sisi berlawanan tanda lebih dekat (\(r_{\text{dekat}} \lt r_{\text{jauh}}\)) \(\implies\) <strong>selalu tertarik!</strong></span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">Konduktor + <em>Grounding</em></span>
+                        <span class="child-note">muatan sisa yang tertinggal <strong>berlawanan jenis</strong> dengan benda penginduksi</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <strong>Konduktor vs Isolator (Siapa Pembawa Muatannya?):</strong> Pada <strong>konduktor</strong> (logam, tubuh manusia, air keran), elektron valensi bebas berenang di seluruh bahan sehingga muatan mudah mengalir lewat konduksi. Pada <strong>isolator</strong> (kaca, plastik, karet, kertas kering), elektron terikat di molekulnya masing-masing — mereka tidak bisa pindah jauh, tetapi masih bisa sedikit bergeser atau berputar membentuk <em>dipol</em> (polarisasi).
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    <strong>Kenapa benda netral selalu tertarik oleh benda bermuatan (baik \(+\) maupun \(-\))?</strong> Karena jarak muncul di penyebut gaya listrik (\(1/r^2\)). Sisi dipol yang berlawanan tanda selalu berada sedikit lebih dekat ke benda penginduksi daripada sisi yang sejenis, sehingga tarikan pasti mengalahkan tolakan!
+                  </div>
+                </li>
+              </ol>
+
+              <div class="condition-box">
+                <strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Rumus \(Q = \pm N e\) membatasi muatan bebas di alam: muatan sebesar \(0{,}5e\) atau \(1{,}5e\) tidak pernah bisa berdiri sendiri pada benda makroskopik (kuark bermuatan pecahan hanya terkunci di dalam proton/neutron).
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: PEMANTIK CORNELL 1.1 -->
+          <aside class="col-cornell" aria-label="Pertanyaan Pemantik Cornell Subbab 1.1">
+            <div class="cornell-header">
+              <span>❓ Pemantik Cornell (1.1)</span>
+              <span class="cornell-hint">Klik untuk cek</span>
+            </div>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN UJIAN · TUGAS II</span>
+                  <p class="cue-question">Suatu benda bermuatan positif menarik tetesan air mendekatinya. Apa yang terjadi jika benda diganti dengan yang bermuatan negatif?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>C: Air tetap bergerak mendekati benda!</strong> Molekul air (\(\text{H}_2\text{O}\)) bersifat polar: saat didekati benda negatif, ujung hidrogen (\(+\)) berputar menghadap ke benda negatif. Karena sisi tarik lebih dekat daripada sisi tolak, gaya tarik total tetap menang.</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">CEK INTUISI</span>
+                  <p class="cue-question">Saat batang karet digosok dengan bulu sehingga karet bermuatan negatif dan bulu bermuatan positif, apakah proton berpindah dari karet ke bulu?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Tidak!</strong> Proton terikat kuat di dalam inti atom yang sangat berat. Bulu menjadi bermuatan positif karena <strong>kehilangan elektron</strong> yang berpindah menuju batang karet.</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA RUMUS</span>
+                  <p class="cue-question">Mungkinkah sebuah tetes minyak pada percobaan Millikan terukur memiliki muatan total \(2{,}4 \times 10^{-19}\text{ C}\)?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Tidak mungkin!</strong> Jika dibagi \(e = 1{,}6 \times 10^{-19}\text{ C}\), diperoleh \(N = 2{,}4 / 1{,}6 = 1{,}5\). Karena \(N\) wajib bilangan bulat, angka tersebut melanggar kuantisasi muatan.</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">FENOMENA</span>
+                  <p class="cue-question">Bagaimana cara kerja rambut berdiri saat menyentuh kubah generator Van de Graaff, dan kenapa balon yang digosok wol bisa menempel di dinding?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>1. Rambut berdiri (Konduksi):</strong> Muatan mengalir lewat sentuhan ke tiap helai rambut sehingga semuanya sejenis dan saling tolak-menolak.<br /><strong>2. Balon di dinding (Friksi lalu Induksi):</strong> Balon bermuatan mempolarisasi molekul permukaan dinding sehingga kutub berlawanan mendekat dan menarik balon.</p>
+              </div>
+            </article>
+
+            <div class="cornell-keywords">
+              <strong>🏷️ Kata Kunci Ingatan:</strong><br />
+              \(Q = \pm Ne\), kekekalan muatan, elektron yang pindah (bukan proton), konduksi = sejenis, polarisasi = netral selalu ditarik.
+            </div>
+          </aside>
+        </section>
+
+        <!-- ===================================================================
+             SUBBAB 1.2: HUKUM COULOMB, BENTUK VEKTOR & SUPERPOSISI
+             =================================================================== -->
+        <section class="subbab-row" id="subbab-2" data-subbab="1.2 Hukum Coulomb, Vektor &amp; Superposisi">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">1.2</span>
+              <h2>Hukum Coulomb, Bentuk Vektor &amp; <span class="highlighter-rose">Superposisi Gaya</span></h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">
+                <span>🧠 Intuisi Feynman (Kenapa Muncul Faktor \(1/r^2\)?)</span>
+              </div>
+              <p>
+                Charles Coulomb mengukur gaya antar-muatan menggunakan <strong>neraca puntir (torsi)</strong> dan menemukan bahwa gaya listrik menyusut mengikuti hukum kuadrat terbalik \(1/r^2\). Bayangkan sebuah lampu titik yang memancarkan sinar ke segala arah: pada jarak \(r\), cahaya tersebar pada kulit bola seluas \(4\pi r^2\). Jika jarakmu digandakan jadi \(2r\), luas kulit bola menjadi \(4\times\) lebih lebar — maka intensitas pengaruhnya per luas tinggal <strong>seperempatnya</strong>! Itulah alasan kemunculan faktor \(4\pi\) di dalam konstanta \(k = \frac{1}{4\pi\varepsilon_0}\).
+              </p>
+              <p>
+                Bentuk rumusnya kembar identik dengan Gravitasi Newton (\(F_g = G\frac{m_1 m_2}{r^2}\)), tetapi ada dua beda raksasa: (1) Listrik bisa tarik-menarik maupun tolak-menolak, dan (2) Gaya listrik luar biasa buas — antara proton dan elektron dalam atom hidrogen, gaya Coulomb sekitar <strong>\(10^{39}\text{ kali}\)</strong> lebih kuat daripada gravitasinya! Gravitasi baru menang di skala planet dan galaksi semata-mata karena benda langit bermuatan netral sehingga tarik-tolak listriknya saling hapus.
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">
+                <span>🔑 Rumus Dasar (Skalar, Vektor &amp; Superposisi)</span>
+                <span class="card-tag">Akar Konsep</span>
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ |F_{12}| = k \frac{|Q_1 Q_2|}{r_{12}^2} = \frac{1}{4\pi\varepsilon_0}\frac{|Q_1 Q_2|}{r_{12}^2} \]</div>
+                  <p class="formula-caption"><strong>Besar Gaya Coulomb:</strong> \(k = 8{,}988 \times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2 \approx 9\times 10^9\), \(\varepsilon_0 = 8{,}854 \times 10^{-12}\text{ F/m}\)</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ \vec{F}_{12} = \frac{1}{4\pi\varepsilon_0}\frac{Q_1 Q_2}{|\vec{r}_{12}|^2}\hat{r}_{12}, \qquad \vec{F}_1 = \sum_{j \neq 1}^{N} \vec{F}_{1j} \]</div>
+                  <p class="formula-caption"><strong>Bentuk Vektor &amp; Superposisi:</strong> \(\vec{r}_{12} = \vec{r}_1 - \vec{r}_2\) menunjuk dari sumber 2 menuju target 1</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span>📐 Visual Fisika (SVG Presisi): Aksi-Reaksi Vektor &amp; Superposisi Gaya</span>
+                <span class="visual-type">Diagram Vektor &amp; Grafik</span>
+              </div>
+              <svg viewBox="0 0 580 225" class="svg-diagram" role="img" aria-label="Diagram aksi reaksi gaya Coulomb sama besar berlawanan arah antara muatan A dan B serta superposisi vektor dan kurva gaya berbanding terbalik kuadrat jarak">
+                <defs>
+                  <marker id="arrow-1-2-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                  </marker>
+                  <marker id="arrow-1-2-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1" />
+                  </marker>
+                  <marker id="arrow-1-2-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                  <marker id="arrow-1-2-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                  </marker>
+                </defs>
+
+                <!-- Left Panel: Action-Reaction F_AB = -F_BA -->
+                <rect x="8" y="10" width="276" height="205" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="146" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Aksi-Reaksi: |F_AB| = |F_BA| (Sama Panjang!)</text>
+
+                <!-- Connecting line / unit vector -->
+                <line x1="106" y1="138" x2="188" y2="92" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
+                <line x1="118" y1="122" x2="152" y2="103" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-1-2-slate)" />
+                <text x="130" y="101" font-size="11" font-weight="700" fill="#334155">r̂_AB</text>
+
+                <!-- Force on B (down-left, length ~56px) -->
+                <line x1="90" y1="147" x2="41" y2="175" stroke="#0369a1" stroke-width="2.6" marker-end="url(#arrow-1-2-blue)" />
+                <text x="58" y="148" font-size="11.5" font-weight="800" fill="#0369a1">F_BA</text>
+
+                <!-- Force on A (up-right, equal length ~56px) -->
+                <line x1="202" y1="84" x2="251" y2="56" stroke="#be123c" stroke-width="2.6" marker-end="url(#arrow-1-2-red)" />
+                <text x="234" y="84" font-size="11.5" font-weight="800" fill="#be123c">F_AB</text>
+
+                <!-- Charges B (+6 uC) and A (+2 uC) -->
+                <circle cx="96" cy="144" r="19" fill="#fb923c" stroke="#ea580c" stroke-width="1.5" />
+                <text x="96" y="141" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">B</text>
+                <text x="96" y="153" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff7ed">+6 µC</text>
+
+                <circle cx="196" cy="87" r="14" fill="#fb923c" stroke="#ea580c" stroke-width="1.5" />
+                <text x="196" y="85" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">A</text>
+                <text x="196" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff7ed">+2 µC</text>
+
+                <rect x="28" y="185" width="236" height="22" rx="6" fill="#ffe4e6" />
+                <text x="146" y="200" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">F_AB = −F_BA (meski muatan B = 3× A!)</text>
+
+                <!-- Right Panel: Superposition + 1/r^2 curve -->
+                <rect x="296" y="10" width="276" height="205" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="434" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Superposisi Vektor &amp; Kurva F ∝ 1/r²</text>
+
+                <!-- Superposition vector diagram (left side of right panel) -->
+                <circle cx="348" cy="112" r="11" fill="#fb923c" stroke="#ea580c" stroke-width="1.5" />
+                <text x="348" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Q₁+</text>
+
+                <circle cx="422" cy="84" r="9" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5" />
+                <text x="422" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Q₂−</text>
+
+                <circle cx="348" cy="166" r="9" fill="#fb923c" stroke="#ea580c" stroke-width="1.5" />
+                <text x="348" y="170" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Q₃+</text>
+
+                <!-- F_12 (pulled toward Q2) -->
+                <line x1="357" y1="108" x2="404" y2="90" stroke="#be123c" stroke-width="2" marker-end="url(#arrow-1-2-red)" />
+                <text x="380" y="111" font-size="10" font-weight="700" fill="#be123c">F₁₂</text>
+                <!-- F_13 (pushed up away from Q3) -->
+                <line x1="348" y1="100" x2="348" y2="56" stroke="#be123c" stroke-width="2" marker-end="url(#arrow-1-2-red)" />
+                <text x="328" y="68" font-size="10" font-weight="700" fill="#be123c">F₁₃</text>
+                <!-- Parallelogram dashed -->
+                <line x1="348" y1="56" x2="403" y2="42" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+                <line x1="404" y1="90" x2="403" y2="42" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+                <!-- Resultant F_1 -->
+                <line x1="355" y1="104" x2="403" y2="42" stroke="#0f766e" stroke-width="2.6" marker-end="url(#arrow-1-2-teal)" />
+                <text x="412" y="52" font-size="10.5" font-weight="800" fill="#0f766e">F₁ = F₁₂+F₁₃</text>
+
+                <!-- Mini F vs r curve (bottom right of right panel) -->
+                <line x1="458" y1="186" x2="556" y2="186" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-1-2-slate)" />
+                <line x1="458" y1="186" x2="458" y2="108" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-1-2-slate)" />
+                <path d="M 465 114 Q 473 164 550 180" fill="none" stroke="#6d28d9" stroke-width="2.2" />
+                <circle cx="476" cy="144" r="3" fill="#be123c" />
+                <circle cx="504" cy="171" r="3" fill="#0f766e" />
+                <text x="450" y="114" font-size="9.5" font-weight="700" fill="#334155">F</text>
+                <text x="556" y="198" font-size="9.5" font-weight="700" fill="#334155">r</text>
+                <text x="512" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6d28d9">F ∝ 1/r²</text>
+                <text x="515" y="143" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">r → ½r ⇒ 4×F</text>
+              </svg>
+              <figcaption>
+                <strong>Kiri:</strong> Muatan kecil dan besar saling mendorong dengan gaya persis sama kuat (\(\vec{F}_{AB} = -\vec{F}_{BA}\)). <strong>Kanan:</strong> Banyak muatan dijumlahkan secara vektor (superposisi) dan melemah kuadratik terhadap jarak.
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">
+                <span>🌳 Peta Turunan: Rantai Vektor &amp; Cabang Hukum Coulomb</span>
+                <span class="card-tag">Induk → Bawahnya</span>
+              </div>
+
+              <div class="deriv-chain" aria-label="Rantai perhitungan gaya Coulomb dari pasangan muatan hingga superposisi">
+                <div class="chain-node">
+                  <span class="chain-label">Posisi Relatif</span>
+                  <span class="chain-sym">\(\vec{r}_{12} = \vec{r}_1 - \vec{r}_2\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ kali \(k Q_1 Q_2 / |\vec{r}_{12}|^3\)</span>
+                  <span class="chain-op is-int">← bagi \(q_1\) jadi \(\vec{E}\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Gaya Pasangan</span>
+                  <span class="chain-sym">\(\vec{F}_{12}\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ jumlah vektor \(\sum\)</span>
+                  <span class="chain-op is-int">← distribusi kontinu \(\int d\vec{F}\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Resultan Total</span>
+                  <span class="chain-sym">\(\vec{F}_1 = \sum \vec{F}_{1j}\)</span>
+                </div>
+              </div>
+
+              <div class="formula-tree" aria-label="Pohon cabang Hukum Coulomb dan perbandingannya dengan Gravitasi Newton">
+                <div class="tree-root">
+                  <span class="tree-badge">🌱 Rumus Induk Vektor</span>
+                  <span class="tree-root-math">\( \vec{F}_{12} = \frac{1}{4\pi\varepsilon_0}\frac{Q_1 Q_2}{|\vec{r}_{12}|^2}\hat{r}_{12} = \frac{1}{4\pi\varepsilon_0}\frac{Q_1 Q_2}{|\vec{r}_{12}|^3}(\vec{r}_1 - \vec{r}_2) \)</span>
+                </div>
+
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">1. Strategi Praktis 2 Muatan Titik</span>
+                      <span class="branch-cond">Pisahkan besar &amp; arah</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(F = k \dfrac{|Q_1|\,|Q_2|}{r^2}\)</span>
+                        <span class="child-note">masukkan nilai mutlak agar dapat besar gaya, lalu tentukan arah panah dari gambar (sejenis tolak, beda tarik)</span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">\(\vec{F}_{12} = -\vec{F}_{21}\)</span>
+                        <span class="child-note">selalu mematuhi Hukum III Newton berapa pun perbandingan besar muatan</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head">
+                      <span class="branch-title">2. Superposisi Banyak Muatan (2D / 3D)</span>
+                      <span class="branch-cond">Syarat: \(N \ge 3\) muatan</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(F_{1x} = \sum F_{1j}\cos\theta_j, \quad F_{1y} = \sum F_{1j}\sin\theta_j\)</span>
+                        <span class="child-note">uraikan tiap gaya ke sumbu \(x\) &amp; \(y\) sebelum dijumlahkan</span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">\(|\vec{F}_1| = \sqrt{F_{1x}^2 + F_{1y}^2}\)</span>
+                        <span class="child-note">resultan akhir bukan penjumlahan aljabar skalar biasa</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head">
+                      <span class="branch-title">3. Kontras vs Hukum Gravitasi Newton</span>
+                      <span class="branch-cond">Sama \(1/r^2\), beda sifat</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(\vec{F}_{g} = -G\dfrac{m_1 m_2}{|\vec{r}_{12}|^2}\hat{r}_{12}\)</span>
+                        <span class="child-note">selalu tarik-menarik (tanda minus mutlak), sangat lemah (\(G = 6{,}67\times 10^{-11}\)), mendominasi skala planet/semesta</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <strong>Klarifikasi Notasi Vektor \(\vec{r}_{12}\) vs \(\hat{r}_{12}\):</strong> Vektor jarak dari muatan 2 ke muatan 1 adalah \(\vec{r}_{12} = \vec{r}_1 - \vec{r}_2\), sehingga \(\vec{r}_{12} = -\vec{r}_{21}\) (arah berlawanan, namun jaraknya sama: \(|\vec{r}_{12}| = |\vec{r}_{21}|\)). Vektor satuan \(\hat{r}_{12} = \frac{\vec{r}_{12}}{|\vec{r}_{12}|}\) memiliki <strong>panjang</strong> \(|\hat{r}_{12}| = 1\) (hanya membawa informasi arah, itulah sebabnya \(\frac{\hat{r}_{12}}{|\vec{r}_{12}|^2} = \frac{\vec{r}_{12}}{|\vec{r}_{12}|^3}\)).
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    <strong>Aturan Emas Arah dari Tanda Muatan:</strong> Jika hasil kali \(Q_1 Q_2 \gt 0\) (sejenis), vektor gaya \(\vec{F}_{12}\) searah dengan \(\hat{r}_{12}\) (mendorong muatan 1 menjauh dari muatan 2). Jika \(Q_1 Q_2 \lt 0\) (berlawanan jenis), tandanya negatif sehingga \(\vec{F}_{12}\) berlawanan arah \(\hat{r}_{12}\) (menarik muatan 1 mendekati muatan 2).
+                  </div>
+                </li>
+              </ol>
+
+              <div class="condition-box">
+                <strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Hukum Coulomb asli hanya berlaku untuk <strong>muatan titik</strong> (ukuran benda jauh lebih kecil daripada jarak pisah) atau bola konduktor/isolator simetris di luar kulitnya, dan <strong>muatan berada dalam keadaan diam (statik)</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: PEMANTIK CORNELL 1.2 -->
+          <aside class="col-cornell" aria-label="Pertanyaan Pemantik Cornell Subbab 1.2">
+            <div class="cornell-header">
+              <span>❓ Pemantik Cornell (1.2)</span>
+              <span class="cornell-hint">Klik untuk cek</span>
+            </div>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN UJIAN · TUGAS II</span>
+                  <p class="cue-question">Objek A bermuatan \(+2\ \mu\text{C}\) dan objek B bermuatan \(+6\ \mu\text{C}\). Manakah yang benar: \(\vec{F}_{AB} = -3\vec{F}_{BA}\), \(\vec{F}_{AB} = -\vec{F}_{BA}\), atau \(\vec{F}_{AB} = \vec{F}_{BA}\)?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>B: \(\vec{F}_{AB} = -\vec{F}_{BA}\)!</strong> Besar gaya keduanya persis sama karena keduanya memakai hasil kali \(Q_A \cdot Q_B\) (Hukum III Newton), tetapi arah vektornya saling bertolak belakang sehingga wajib memakai tanda minus!</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">PROBLEM 3 SLIDE</span>
+                  <p class="cue-question">Dua muatan berjarak \(1\text{ cm}\) didekatkan jadi \(0{,}5\text{ cm}\). Berapa gayanya sekarang? Bagaimana pula jika salah satu muatan digandakan \(2\times\)?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>1. Jarak jadi setengah (\(0{,}5\text{ cm}\)):</strong> Gaya <strong>meningkat \(4\times\) lipat</strong> (D), karena \(F \propto 1/r^2 \implies 1/(1/2)^2 = 4\).<br /><strong>2. Satu muatan \(2\times\):</strong> Gaya menjadi <strong>\(2\times\) lipat</strong> (A), karena \(F \propto Q_1 Q_2\).</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA RUMUS</span>
+                  <p class="cue-question">Mengapa saat menghitung soal 2D, buku referensi menganjurkan memakai nilai mutlak \(|Q_1|\) dan \(|Q_2|\) dalam rumus skalar Coulomb?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Agar tanda negatif muatan tidak tertukar dengan arah sumbu koordinat (\(-x\) atau \(-y\))! Hitung besarnya selalu positif dulu, lalu tentukan arah panah \(+\)/\(−\) langsung dari sketsa tarik atau tolak.</p>
+              </div>
+            </article>
+
+            <div class="cornell-keywords">
+              <strong>🏷️ Kata Kunci Ingatan:</strong><br />
+              \(F \propto Q_1 Q_2 / r^2\), \(\vec{F}_{12} = -\vec{F}_{21}\) (aksi-reaksi), \(k = 1/(4\pi\varepsilon_0) \approx 9\times 10^9\), superposisi = jumlah vektor.
+            </div>
+          </aside>
+        </section>
+
+        <!-- ===================================================================
+             SUBBAB 1.3: MEDAN LISTRIK, GARIS GAYA & GERAK MUATAN
+             =================================================================== -->
+        <section class="subbab-row" id="subbab-3" data-subbab="1.3 Medan Listrik, Garis Gaya &amp; Gerak Muatan">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">1.3</span>
+              <h2>Medan Listrik \(\vec{E}\), Aturan Garis Gaya &amp; <span class="highlighter-teal">Gerak Muatan</span></h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">
+                <span>🧠 Intuisi Feynman (Sifat Ruang Sebelum Tamu Datang)</span>
+              </div>
+              <p>
+                Gaya Coulomb butuh dua aktor sekaligus agar muncul, tapi bagaimana jika muatan sumber \(Q\) hanya sendirian? Bayangkan api unggun di tengah ruangan dingin: meski belum ada seorang pun meletakkan tangannya di dekat api, ruang di sekitarnya sudah memiliki "peta suhu" pada setiap titik. Begitu kamu menaruh termometer (atau tangan), barulah panasnya terasa!
+              </p>
+              <p>
+                Dalam listrik, peta kondisi ruang itu adalah <strong>Medan Listrik \(\vec{E}\)</strong>: kekuatan dorong atau tarik per \(1\text{ Coulomb}\) muatan uji positif yang disiapkan oleh muatan sumber \(Q\). Muatan sumber mengubah sifat ruang di sekelilingnya; ketika muatan uji \(q\) masuk ke titik itu, ia cukup membaca nilai \(\vec{E}\) setempat dan langsung merasakan gaya \(\vec{F} = q\vec{E}\).
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">
+                <span>🔑 Rumus Dasar (Medan Sumber &amp; Dinamika Muatan)</span>
+                <span class="card-tag">Akar Konsep</span>
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ \vec{E} = \frac{\vec{F}}{q_0} = k \frac{Q}{r^2}\hat{r} \quad (\text{N/C}) \]</div>
+                  <p class="formula-caption"><strong>Medan Muatan Titik:</strong> keluar radial dari sumber \(+\), masuk radial menuju sumber \(-\); tak bergantung pada \(q_0\)</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ \vec{F} = q\vec{E} \implies \vec{a} = \frac{q\vec{E}}{m} \]</div>
+                  <p class="formula-caption"><strong>Gerak dalam Medan:</strong> jika \(q \gt 0\) gaya searah \(\vec{E}\); jika \(q \lt 0\) (elektron) gaya &amp; percepatan <strong>berlawanan</strong> \(\vec{E}\)</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span>📐 Visual Fisika (SVG Presisi): Peta Garis Gaya Dipol &amp; Pembelokan Elektron</span>
+                <span class="visual-type">Garis Gaya &amp; Kinematika</span>
+              </div>
+              <svg viewBox="0 0 580 230" class="svg-diagram" role="img" aria-label="Kiri garis gaya medan listrik dipol plus dan minus dengan vektor singgung di titik P; kanan elektron melengkung parabola ke bawah menuju pelat positif di dalam medan konstan yang mengarah ke atas">
+                <defs>
+                  <marker id="arrow-1-3-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                  </marker>
+                  <marker id="arrow-1-3-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                  <marker id="arrow-1-3-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                  </marker>
+                </defs>
+
+                <!-- Left Panel: Dipole Field Lines -->
+                <rect x="8" y="10" width="276" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="146" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Garis Gaya Dipol (+ keluar, − masuk)</text>
+
+                <!-- Curved field lines between +Q (86, 128) and -Q (206, 128) -->
+                <line x1="99" y1="128" x2="188" y2="128" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow-1-3-rose)" />
+                <path d="M 94 118 Q 146 76 196 116" fill="none" stroke="#be123c" stroke-width="1.6" marker-end="url(#arrow-1-3-rose)" />
+                <path d="M 88 115 Q 146 42 202 113" fill="none" stroke="#be123c" stroke-width="1.6" marker-end="url(#arrow-1-3-rose)" />
+                <path d="M 94 138 Q 146 180 196 140" fill="none" stroke="#be123c" stroke-width="1.6" marker-end="url(#arrow-1-3-rose)" />
+                <path d="M 88 141 Q 146 212 202 143" fill="none" stroke="#be123c" stroke-width="1.6" marker-end="url(#arrow-1-3-rose)" />
+
+                <!-- Outer radial stubs -->
+                <line x1="73" y1="128" x2="36" y2="128" stroke="#be123c" stroke-width="1.6" marker-end="url(#arrow-1-3-rose)" />
+                <path d="M 78 118 Q 58 94 42 82" fill="none" stroke="#be123c" stroke-width="1.5" marker-end="url(#arrow-1-3-rose)" />
+                <path d="M 78 138 Q 58 162 42 174" fill="none" stroke="#be123c" stroke-width="1.5" marker-end="url(#arrow-1-3-rose)" />
+
+                <line x1="256" y1="128" x2="222" y2="128" stroke="#be123c" stroke-width="1.6" marker-end="url(#arrow-1-3-rose)" />
+                <path d="M 250 82 Q 232 95 216 116" fill="none" stroke="#be123c" stroke-width="1.5" marker-end="url(#arrow-1-3-rose)" />
+                <path d="M 250 174 Q 232 161 216 140" fill="none" stroke="#be123c" stroke-width="1.5" marker-end="url(#arrow-1-3-rose)" />
+
+                <!-- Point P & tangent E vector -->
+                <circle cx="116" cy="84" r="3.5" fill="#0f172a" />
+                <text x="104" y="81" font-size="10.5" font-weight="800" fill="#0f172a">P</text>
+                <line x1="116" y1="84" x2="156" y2="54" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrow-1-3-teal)" />
+                <text x="160" y="56" font-size="11" font-weight="800" fill="#0f766e">E (singgung)</text>
+
+                <!-- Charges -->
+                <circle cx="86" cy="128" r="13" fill="#e11d48" />
+                <text x="86" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">+Q</text>
+                <circle cx="206" cy="128" r="13" fill="#0284c7" />
+                <text x="206" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">−Q</text>
+                <text x="146" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Rapat garis = E kuat · Tidak pernah berpotongan</text>
+
+                <!-- Right Panel: Parabolic Motion in Uniform Field -->
+                <rect x="296" y="10" width="276" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="434" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Gerak Elektron (−e) di Medan Konstan</text>
+
+                <!-- Top Negative Plate & Bottom Positive Plate -->
+                <rect x="330" y="46" width="210" height="16" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+                <text x="435" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">−   −   −   −   −   −</text>
+
+                <rect x="330" y="168" width="210" height="16" rx="4" fill="#fecdd3" stroke="#e11d48" stroke-width="1.5" />
+                <text x="435" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+   +   +   +   +   +</text>
+
+                <!-- Upward uniform E arrows -->
+                <line x1="365" y1="162" x2="365" y2="70" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arrow-1-3-slate)" />
+                <line x1="425" y1="162" x2="425" y2="70" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arrow-1-3-slate)" />
+                <line x1="485" y1="162" x2="485" y2="70" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arrow-1-3-slate)" />
+                <text x="342" y="122" font-size="11" font-weight="800" fill="#334155">E ↑</text>
+
+                <!-- Electron entry & parabolic trajectory -->
+                <circle cx="322" cy="96" r="7" fill="#0284c7" />
+                <text x="322" y="99" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">−e</text>
+                <line x1="330" y1="96" x2="362" y2="96" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-1-3-teal)" />
+                <text x="348" y="88" font-size="10" font-weight="700" fill="#0f766e">v₀</text>
+
+                <path d="M 329 96 Q 438 96 534 156" fill="none" stroke="#be123c" stroke-width="2.4" stroke-dasharray="4 3" />
+
+                <!-- Velocity components at exit -->
+                <line x1="522" y1="148" x2="558" y2="148" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-1-3-teal)" />
+                <text x="546" y="142" font-size="9.5" font-weight="800" fill="#0f766e">vₓ</text>
+                <line x1="522" y1="148" x2="522" y2="165" stroke="#be123c" stroke-width="2" marker-end="url(#arrow-1-3-rose)" />
+                <text x="536" y="164" font-size="9.5" font-weight="800" fill="#be123c">vᵧ</text>
+
+                <text x="434" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">vₓ = konstan · aᵧ = −eE/m (parabola ke pelat +)</text>
+              </svg>
+              <figcaption>
+                <strong>Kiri:</strong> Garis gaya memvisualisasikan arah vektor \(\vec{E}\) (garis singgung) dan kekuatannya (kerapatan garis). <strong>Kanan:</strong> Karena muatan elektron negatif, gaya listrik menariknya berlawanan arah \(\vec{E}\) membentuk lintasan parabola seperti gerak peluru.
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">
+                <span>🌳 Peta Turunan: Rantai Sumber → Medan → Gerak Muatan</span>
+                <span class="card-tag">Induk → Bawahnya</span>
+              </div>
+
+              <div class="deriv-chain" aria-label="Rantai hubungan muatan sumber, medan listrik, gaya listrik, dan percepatan">
+                <div class="chain-node">
+                  <span class="chain-label">Muatan Sumber</span>
+                  <span class="chain-sym">\(Q\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ \(kQ/r^2\)</span>
+                  <span class="chain-op is-int">← sifat ruang</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Medan Listrik</span>
+                  <span class="chain-sym">\(\vec{E}\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ kali \(q\)</span>
+                  <span class="chain-op is-int">← bagi \(q\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Gaya &amp; Gerak</span>
+                  <span class="chain-sym">\(\vec{F}=q\vec{E} \implies \vec{a}=\dfrac{q\vec{E}}{m}\)</span>
+                </div>
+              </div>
+
+              <div class="formula-tree" aria-label="Pohon cabang rumus medan listrik dan gerak muatan">
+                <div class="tree-root">
+                  <span class="tree-badge">🌱 Rumus Induk Medan</span>
+                  <span class="tree-root-math">\( \vec{E} = \frac{\vec{F}}{q_0} \quad \text{dan} \quad \vec{a} = \frac{q\vec{E}}{m} \)</span>
+                </div>
+
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">1. Sumber Muatan Titik &amp; Superposisi</span>
+                      <span class="branch-cond">Arah diuji dengan \(q_0 \gt 0\)</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(\vec{E}_{\text{tot}} = \vec{E}_1 + \vec{E}_2 + \vec{E}_3 + \dots\)</span>
+                        <span class="child-note">penjumlahan vektor medan dari masing-masing muatan sumber</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head">
+                      <span class="branch-title">2. Medan Seragam (Keping Sejajar Luas)</span>
+                      <span class="branch-cond">Syarat: \(+Q\) dan \(-Q\) sangat luas</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(E = \dfrac{\sigma}{\varepsilon_0} = \dfrac{Q}{\varepsilon_0 A} = \text{konstan}\)</span>
+                        <span class="child-note">besar &amp; arah seragam di seluruh celah keping (kecuali efek pinggir)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head">
+                      <span class="branch-title">3. Kinematika Muatan di Medan Konstan</span>
+                      <span class="branch-cond">Syarat: \(\vec{E}\) seragam \(\implies \vec{a}\) konstan</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">Berlaku seluruh rumus GLBB dengan \(a = \dfrac{qE}{m}\)</span>
+                        <span class="child-note">\(\vec{a}\) selalu sejajar \(\vec{F}\), tetapi \(\vec{v}\) tidak harus sejajar \(\vec{a}\)</span>
+                      </div>
+                    </div>
+                    <div class="branch-sub">
+                      <span class="sub-label">↳ Turunan Khusus di Bawahnya (Kasus Slide 37 &amp; 38):</span>
+                      <div class="sub-pills">
+                        <span class="sub-pill"><strong>1D dari diam sejajar \(\vec{E}\) sejauh \(d\)</strong>: \(v = \sqrt{2ad} = \sqrt{\dfrac{2|q|Ed}{m}}\)</span>
+                        <span class="sub-pill"><strong>2D masuk tegak lurus \(\vec{E}\)</strong>: \(v_x = v_0,\; v_y = \dfrac{qE}{m}t,\; y = \dfrac{1}{2}\dfrac{qE}{m}t^2\)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <strong>7 Aturan Emas Garis Gaya Medan Listrik:</strong> (1) Garis singgungnya sejajar \(\vec{E}\); (2) Keluar dari muatan positif, masuk ke muatan negatif (atau menuju tak hingga); (3) Jumlah garis yang keluar/masuk sebanding dengan besar muatan \(|Q|\); (4) Kerapatan garis menunjukkan kuat medan \(|\vec{E}|\); (5) <strong>Tidak pernah saling berpotongan!</strong>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    <strong>Hubungan ke Gerak Peluru di Mekanika:</strong> Saat elektron ditembakkan horizontal ke celah keping sejajar, tidak ada gaya ke arah \(x\) sehingga \(v_x = \text{konstan}\), sedangkan gaya listrik menarik ke arah \(y\) secara konstan sehingga \(v_y = \frac{qE}{m}t\) — persis seperti bola dilempar mendatar di medan gravitasi!
+                  </div>
+                </li>
+              </ol>
+
+              <div class="condition-box">
+                <strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Rumus GLBB listrik \(v = \sqrt{2|q|Ed/m}\) dan \(y = \frac{1}{2}\frac{qE}{m}t^2\) <strong>hanya berlaku jika medan listrik \(\vec{E}\) konstan</strong> (misal di antara dua keping sejajar), tidak boleh langsung dipakai di sekitar muatan titik tunggal karena di sana \(E \propto 1/r^2\) terus berubah sepanjang jarak!
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: PEMANTIK CORNELL 1.3 -->
+          <aside class="col-cornell" aria-label="Pertanyaan Pemantik Cornell Subbab 1.3">
+            <div class="cornell-header">
+              <span>❓ Pemantik Cornell (1.3)</span>
+              <span class="cornell-hint">Klik untuk cek</span>
+            </div>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA RUMUS</span>
+                  <p class="cue-question">Jika muatan uji \(q_0\) di suatu titik diganti menjadi \(-3q_0\), apakah medan listrik \(\vec{E}\) di titik itu ikut berubah?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Tidak berubah sama sekali!</strong> Gaya \(\vec{F}\) yang dirasakan memang berubah menjadi \(3\times\) dan berbalik arah, tetapi rasio \(\vec{E} = \vec{F}/q_0 = kQ/r^2\hat{r}\) hanya ditentukan oleh muatan sumber \(Q\) dan jarak \(r\).</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN KONSEP</span>
+                  <p class="cue-question">Mengapa dua garis gaya medan listrik tidak mungkin pernah saling berpotongan di satu titik ruang?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena arah \(\vec{E}\) adalah garis singgung kurva. Jika dua garis berpotongan, maka di titik potong itu akan ada <strong>dua arah resultan \(\vec{E}\) sekaligus</strong> — mustahil secara fisis karena resultan gaya pada satu muatan uji di satu titik harus tunggal!</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">PROBLEM 1–2 SLIDE</span>
+                  <p class="cue-question">Di sekitar muatan titik, titik C paling dekat dan titik A paling jauh: di mana \(E\) terbesar? Dan diagram dipol mana yang benar bila panahnya keluar dari \(+\) menuju \(-\)?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>1. Problem-1: (C) Paling besar pada titik C</strong> (jarak terkecil &amp; garis gaya paling rapat, \(E \propto 1/r^2\)).<br /><strong>2. Problem-2: Diagram C</strong> (garis gaya melengkung berawal dari \(+\) dan masuk berakhir di \(-\)).</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">SLIDE 36 &amp; 37</span>
+                  <p class="cue-question">Jika medan listrik \(\vec{E}\) mengarah ke kiri, ke arah manakah sebuah elektron dipercepat?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Ke kanan!</strong> Karena muatan elektron bernilai negatif (\(q = -e\)), maka \(\vec{F} = -e\vec{E}\) selalu berlawanan arah dengan medan listrik \(\vec{E}\).</p>
+              </div>
+            </article>
+
+            <div class="cornell-keywords">
+              <strong>🏷️ Kata Kunci Ingatan:</strong><br />
+              \(\vec{E} = \vec{F}/q_0\) bebas dari \(q_0\), garis gaya keluar \(+\) masuk \(-\) &amp; tak pernah silang, elektron dipercepat melawan \(\vec{E}\).
+            </div>
+          </aside>
+        </section>
+
+        <!-- ===================================================================
+             SUBBAB 1.4: ENERGI POTENSIAL & POTENSIAL LISTRIK (TEGANGAN)
+             =================================================================== -->
+        <section class="subbab-row" id="subbab-4" data-subbab="1.4 Energi Potensial &amp; Potensial Listrik">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">1.4</span>
+              <h2>Energi Potensial Listrik &amp; <span class="highlighter-rose">Potensial Listrik (Tegangan)</span></h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">
+                <span>🧠 Intuisi Feynman (Tebing Gravitasi vs Lereng Potensial \(V\))</span>
+              </div>
+              <p>
+                Bayangkan kamu berdiri di tepi tebing setinggi \(h\) sambil memegang kerikil (\(m\)) dan batu besar (\(2m\)). Energi potensial gravitasi (\(PE = mgh\)) milik batu besar tentu dua kali lebih besar — artinya <strong>\(PE\) bergantung pada benda yang kamu taruh</strong>. Supaya punya ukuran "ketinggian tebing" yang murni milik lokasi ruang saja, kamu cukup membagi energi potensial dengan massa atau muatannya: lahirlah <strong>Potensial Listrik \(V = \frac{PE}{q}\)</strong>!
+              </p>
+              <p>
+                Sama seperti medan gravitasi menarik batu jatuh ke bawah tebing (ketinggian \(h\) turun), medan listrik \(\vec{E}\) juga selalu menunjuk "menuruni lereng" dari daerah <strong>potensial tinggi (dekat pelat \(+\)) menuju potensial rendah (dekat pelat \(-\))</strong>. Bedanya dengan gaya atau medan: potensial listrik \(V\) adalah <strong>besaran skalar</strong> (tidak punya arah panah, cukup dijumlahkan dengan tanda \(+\) atau \(-\) biasa!).
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">
+                <span>🔑 Rumus Dasar (Energi, Potensial Skalar &amp; Hubungan Medan)</span>
+                <span class="card-tag">Akar Konsep</span>
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ V = \frac{U}{q} \implies W_{b \to a}^{\text{listrik}} = U_b - U_a = q(V_b - V_a) \]</div>
+                  <p class="formula-caption"><strong>Potensial &amp; Kerja Medan:</strong> \(1\text{ Volt} = 1\text{ J/C}\); kerja gaya listrik tak bergantung lintasan (konservatif)</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ |\Delta V| = E \cdot d \iff E = \frac{|\Delta V|}{d} \]</div>
+                  <p class="formula-caption"><strong>Keping Medan Seragam:</strong> \(\Delta V = V_b - V_a\) disebut tegangan (<em>voltage</em>); satuan \(1\text{ V/m} = 1\text{ N/C}\)</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span>📐 Visual Fisika (SVG Presisi): Analogi Tebing \(h\) &amp; Garis Ekuipotensial Kapasitor</span>
+                <span class="visual-type">Energi &amp; Lereng Potensial</span>
+              </div>
+              <svg viewBox="0 0 580 220" class="svg-diagram" role="img" aria-label="Kiri batu jatuh dari tebing gravitasi tinggi ke rendah; kanan muatan positif bergerak dari pelat positif potensial 20 volt ke pelat negatif 0 volt melewati garis ekuipotensial 15, 10, dan 5 volt">
+                <defs>
+                  <marker id="arrow-1-4-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                  </marker>
+                  <marker id="arrow-1-4-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                  </marker>
+                </defs>
+
+                <!-- Left Panel: Gravity Cliff Analogy -->
+                <rect x="8" y="10" width="212" height="200" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="114" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Analogi Tebing Gravitasi</text>
+                <!-- Cliff -->
+                <polygon points="20,64 74,64 80,180 206,180 206,192 20,192" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+                <!-- Rock falling -->
+                <circle cx="102" cy="64" r="9" fill="#64748b" />
+                <text x="124" y="68" font-size="10.2" font-weight="800" fill="#be123c">High PE (mgh)</text>
+                <line x1="102" y1="78" x2="102" y2="162" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-1-4-slate)" />
+                <text x="110" y="122" font-size="10.5" font-weight="700" fill="#334155">h</text>
+                <text x="124" y="168" font-size="10.2" font-weight="800" fill="#0f766e">Low PE (0)</text>
+
+                <!-- Right Panel: Uniform Field & Equipotential Lines -->
+                <rect x="232" y="10" width="340" height="200" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="402" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Medan E Menuruni Lereng V (E ⊥ Ekuipotensial)</text>
+
+                <!-- Left + Plate (20 V) & Right - Plate (0 V) -->
+                <rect x="262" y="46" width="18" height="128" rx="4" fill="#fecdd3" stroke="#e11d48" stroke-width="1.5" />
+                <text x="271" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+                <text x="271" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+                <text x="271" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+                <text x="271" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+
+                <rect x="524" y="46" width="18" height="128" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+                <text x="533" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">−</text>
+                <text x="533" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">−</text>
+                <text x="533" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">−</text>
+                <text x="533" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">−</text>
+
+                <!-- Equipotential dashed green lines -->
+                <line x1="341" y1="48" x2="341" y2="174" stroke="#10b981" stroke-width="1.6" stroke-dasharray="5 4" />
+                <line x1="402" y1="48" x2="402" y2="174" stroke="#10b981" stroke-width="1.6" stroke-dasharray="5 4" />
+                <line x1="463" y1="48" x2="463" y2="174" stroke="#10b981" stroke-width="1.6" stroke-dasharray="5 4" />
+
+                <!-- Horizontal red E field lines -->
+                <line x1="284" y1="68" x2="516" y2="68" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow-1-4-rose)" />
+                <line x1="284" y1="148" x2="516" y2="148" stroke="#be123c" stroke-width="1.8" marker-end="url(#arrow-1-4-rose)" />
+                <text x="402" y="60" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">E (Tinggi → Rendah)</text>
+
+                <!-- Positive charge moving b -> a -->
+                <circle cx="318" cy="108" r="10" fill="#e11d48" />
+                <text x="318" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">+q</text>
+                <text x="318" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">b (High)</text>
+
+                <line x1="332" y1="108" x2="472" y2="108" stroke="#334155" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-1-4-slate)" />
+
+                <circle cx="488" cy="108" r="10" fill="#f43f5e" opacity="0.82" />
+                <text x="488" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">+q</text>
+                <text x="488" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">a (Low)</text>
+
+                <!-- Potential voltage labels below plates -->
+                <text x="271" y="191" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">20 V</text>
+                <text x="341" y="191" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">15 V</text>
+                <text x="402" y="191" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">10 V</text>
+                <text x="463" y="191" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">5 V</text>
+                <text x="533" y="191" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">0 V</text>
+              </svg>
+              <figcaption>
+                Sama seperti batu jatuh menuruni tebing, muatan positif \(+q\) terdorong secara alami dari potensial tinggi ke potensial rendah (\(20\text{ V} \to 0\text{ V}\)), dan garis medan \(\vec{E}\) selalu tegak lurus bidang ekuipotensial.
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">
+                <span>🌳 Peta Turunan: Rantai "Empat Sekawan" Elektrostatika</span>
+                <span class="card-tag">Induk → Bawahnya</span>
+              </div>
+
+              <div class="deriv-chain" aria-label="Rantai hubungan vektor dan skalar antara Gaya, Medan, Potensial, dan Energi Potensial">
+                <div class="chain-node">
+                  <span class="chain-label">Medan Listrik (Vektor)</span>
+                  <span class="chain-sym">\(\vec{E}\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-int">→ \(\Delta V = -\int \vec{E}\cdot d\vec{s}\)</span>
+                  <span class="chain-op is-diff">← \(E_s = -dV/ds\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Potensial (Skalar)</span>
+                  <span class="chain-sym">\(V = U/q\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ kali \(q\)</span>
+                  <span class="chain-op is-int">← bagi \(q\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Energi Potensial (Skalar)</span>
+                  <span class="chain-sym">\(U = qV\)</span>
+                </div>
+              </div>
+
+              <div class="formula-tree" aria-label="Pohon cabang rumus potensial dan energi potensial listrik">
+                <div class="tree-root">
+                  <span class="tree-badge">🌱 Rumus Induk Umum</span>
+                  <span class="tree-root-math">\( \Delta V = V_f - V_i = -\int_i^f \vec{E}\cdot d\vec{s} \quad \text{dan} \quad V = \frac{U}{q} \)</span>
+                </div>
+
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">1. Medan Seragam (Keping Sejajar)</span>
+                      <span class="branch-cond">Syarat: \(\vec{E} = \text{konstan}\)</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(|\Delta V| = E\,d \quad \text{(turun ke arah }\vec{E}\text{)}\)</span>
+                        <span class="child-note">integral \(\int_0^d E\,ds\) langsung menjadi perkalian \(E\cdot d\)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head">
+                      <span class="branch-title">2. Potensial oleh Muatan Titik (Ref: Halliday Bab 24)</span>
+                      <span class="branch-cond">Syarat: acuan \(V(\infty) = 0\)</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(V = k\dfrac{Q}{r}, \qquad V_{\text{tot}} = \sum k\dfrac{Q_i}{r_i}\)</span>
+                        <span class="child-note">pangkat \(r^1\) (bukan \(r^2\)!) dan tanda \(+/-\) wajib ikut dijumlahkan aljabar</span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">\(U_{12} = k\dfrac{Q_1 Q_2}{r_{12}}\)</span>
+                        <span class="child-note">energi potensial sistem dua muatan titik</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head">
+                      <span class="branch-title">3. Kekekalan Energi &amp; Satuan Elektron-Volt (eV)</span>
+                      <span class="branch-cond">Gaya konservatif</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(\Delta K + \Delta U = 0 \implies \frac{1}{2}mv^2 = |q \Delta V|\)</span>
+                        <span class="child-note">muatan dipercepat menukar energi potensial menjadi energi kinetik</span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">\(1\text{ eV} = 1{,}602 \times 10^{-19}\text{ J}\)</span>
+                        <span class="child-note">energi yang didapat \(1\text{ elektron}\) saat melewati beda potensial \(1\text{ Volt}\)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <strong>Beda Tanda \(W_{\text{listrik}}\) vs \(W_{\text{luar}}\) (Jangan Sampai Terbalik!):</strong>
+                    <div class="math-block">\[ W_{\text{listrik}} = -\Delta U = q(V_{\text{awal}} - V_{\text{akhir}}), \qquad W_{\text{luar}} = +\Delta U = q(V_{\text{akhir}} - V_{\text{awal}}) \]</div>
+                    Saat muatan \(+\) meluncur bebas dari \(b\) (tinggi) ke \(a\) (rendah), medan listrik melakukan usaha positif \(W_{\text{listrik}} = q(V_b - V_a) \gt 0\). Sebaliknya, jika tanganmu memaksa mendorong muatan \(+\) naik dari \(a\) ke \(b\) secara pelan, tanganmulah yang melakukan usaha positif sebesar \(+\Delta U\).
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    <strong>Jembatan Kalkulus ke Kemiringan Grafik:</strong> Turunan spasial \(E_x = -dV/dx\) artinya kuat medan di sumbu \(x\) adalah <em>kemiringan lereng</em> grafik \(V(x)\) dengan tanda minus: makin curam beda potensial per sentimeter, makin kuat medan listriknya!
+                  </div>
+                </li>
+              </ol>
+
+              <div class="condition-box">
+                <strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Rumus \(\Delta V = Ed\) <strong>hanya berlaku jika \(\vec{E}\) seragam/konstan</strong> dan \(d\) adalah jarak sejajar arah medan. Untuk muatan titik di ruang bebas, \(E\) berubah menurut \(1/r^2\) sehingga wajib memakai \(V = kQ/r\) hasil integral.
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: PEMANTIK CORNELL 1.4 -->
+          <aside class="col-cornell" aria-label="Pertanyaan Pemantik Cornell Subbab 1.4">
+            <div class="cornell-header">
+              <span>❓ Pemantik Cornell (1.4)</span>
+              <span class="cornell-hint">Klik untuk cek</span>
+            </div>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN UJIAN</span>
+                  <p class="cue-question">Jika sebuah elektron (muatan negatif) dilepas dari diam di dalam ruang berpotensial, ke mana ia bergerak sendiri: potensial lebih tinggi atau lebih rendah?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Menuju potensial lebih TINGGI (\(V\) lebih besar)!</strong> Semua partikel ingin menurunkan energi potensialnya (\(U = qV\)). Karena \(q = -e\) negatif, agar \(U = -eV\) makin kecil/negatif, nilai \(V\) harus naik menuju pelat positif!</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA RUMUS</span>
+                  <p class="cue-question">Jika di suatu titik ruang medan listrik \(\vec{E} = 0\), apakah potensial listrik \(V\) di titik itu pasti ikut nol?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Tidak pasti!</strong> Contoh persis di tengah antara dua muatan identik \(+Q\) dan \(+Q\): vektor \(\vec{E}\) saling meniadakan (\(\vec{E} = 0\)), tetapi potensial skalar menjumlah (\(V = \frac{2kQ}{r} \neq 0\)) — sama seperti puncak bukit yang rata (\(dV/dx = 0\)), ketinggiannya tetap tinggi!</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">CEK INTUISI</span>
+                  <p class="cue-question">Berapakah usaha gaya listrik saat kita menggeser muatan \(+5\ \mu\text{C}\) sejauh \(2\text{ m}\) menyusuri garis ekuipotensial \(10\text{ V}\)?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Nol Joule (\(W = 0\))!</strong> Sepanjang permukaan ekuipotensial tidak ada perubahan potensial (\(\Delta V = 0\)), sehingga \(W = q\Delta V = 0\) (gaya listrik selalu tegak lurus arah gerak).</p>
+              </div>
+            </article>
+
+            <div class="cornell-keywords">
+              <strong>🏷️ Kata Kunci Ingatan:</strong><br />
+              \(V = U/q\) (skalar), \(\vec{E}\) menunjuk dari \(V\) tinggi ke rendah, \(|\Delta V| = Ed\) hanya saat \(E\) konstan, elektron mengejar \(V\) tinggi.
+            </div>
+          </aside>
+        </section>
+
+        <!-- ===================================================================
+             SUBBAB 1.5: KAPASITANSI, DIELEKTRIK, ENERGI & RANGKAIAN KAPASITOR
+             =================================================================== -->
+        <section class="subbab-row" id="subbab-5" data-subbab="1.5 Kapasitansi, Dielektrik, Energi &amp; Rangkaian">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">1.5</span>
+              <h2>Kapasitansi, Dielektrik, Energi Tersimpan &amp; <span class="highlighter-teal">Seri–Paralel</span></h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">
+                <span>🧠 Intuisi Feynman ("Tangki Penampung Muatan" &amp; Kenapa Dielektrik Membantu)</span>
+              </div>
+              <p>
+                Kapasitor adalah dua pelat konduktor berhadapan yang dipisahkan celah isolator: satu pelat menyimpan \(+Q\), pelat lawannya menyimpan \(-Q\) sehingga <strong>muatan bersih totalnya selalu nol (<em>net charge</em> = 0)</strong>. Kapasitansi \(C = Q/V\) ibarat <strong>luas alas tangki air</strong>: makin besar \(C\), makin banyak muatan \(Q\) yang bisa ditampung hanya dengan tekanan tegangan \(V\) yang kecil. Yang paling sering menjebak: nilai \(C\) ditentukan mutlak oleh geometri fisik (\(A\), \(d\), dan bahan penyekat \(K\)), <strong>bukan</strong> oleh tegangan baterai yang kamu pasang!
+              </p>
+              <p>
+                Kenapa menyelipkan bahan non-konduktor (<strong>dielektrik</strong>) di antara pelat bisa melipatgandakan kapasitas \(C\) sebesar \(K\) kali? Di dalam dielektrik, molekul-molekul berbaris menjadi dipol yang medan internalnya <strong>melawan arah medan asli</strong> keping. Akibatnya medan bersih turun menjadi \(E/K\) dan tegangan antar-pelat ikut melandai jadi \(V/K\) — memberi ruang lebih lega bagi baterai untuk memompa muatan hingga \(K\) kali lebih banyak!
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">
+                <span>🔑 Rumus Dasar (Kapasitansi, Geometri Dielektrik &amp; Energi)</span>
+                <span class="card-tag">Akar Konsep</span>
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ Q = C V, \qquad C = K \varepsilon_0 \frac{A}{d} \quad (K \ge 1) \]</div>
+                  <p class="formula-caption"><strong>Definisi &amp; Geometri Keping Sejajar:</strong> \(1\text{ Farad} = 1\text{ C/V}\); \(A\) luas pelat, \(d\) jarak celah, \(K\) konstanta dielektrik</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ U = \frac{Q^2}{2C} = \frac{1}{2}QV = \frac{1}{2}CV^2 \]</div>
+                  <p class="formula-caption"><strong>Energi Tersimpan dalam Medan Kapasitor:</strong> faktor \(\frac{1}{2}\) muncul karena tegangan tumbuh dari \(0 \to V\) saat diisi</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span>📐 Visual Fisika (SVG Presisi): Polarisasi Dielektrik &amp; Rangkaian Paralel vs Seri</span>
+                <span class="visual-type">Mekanisme &amp; Rangkaian</span>
+              </div>
+              <svg viewBox="0 0 580 230" class="svg-diagram" role="img" aria-label="Tiga panel kapasitor: kiri penyisipan dielektrik K lebih besar dari 1 melemahkan medan internal; tengah rangkaian paralel memiliki tegangan sama; kanan rangkaian seri memiliki muatan sama pada tiap pulau logam">
+                <defs>
+                  <marker id="arrow-1-5-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                  </marker>
+                </defs>
+
+                <!-- Panel 1: Dielectric Slab -->
+                <rect x="8" y="10" width="180" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="98" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">1. Dielektrik (K &gt; 1)</text>
+
+                <!-- Plates -->
+                <rect x="28" y="48" width="14" height="114" rx="2" fill="#fecdd3" stroke="#e11d48" stroke-width="1.5" />
+                <text x="35" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">+Q</text>
+                <text x="35" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">+</text>
+                <text x="35" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">+</text>
+                <text x="35" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">+</text>
+
+                <rect x="154" y="48" width="14" height="114" rx="2" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+                <text x="161" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">−Q</text>
+                <text x="161" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">−</text>
+                <text x="161" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">−</text>
+                <text x="161" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">−</text>
+
+                <!-- Orange dielectric block & dipoles -->
+                <rect x="56" y="54" width="84" height="102" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+                <rect x="64" y="64" width="68" height="20" rx="10" fill="#fff7ed" stroke="#f97316" />
+                <text x="79" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">−</text>
+                <text x="117" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+
+                <rect x="64" y="95" width="68" height="20" rx="10" fill="#fff7ed" stroke="#f97316" />
+                <text x="79" y="109" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">−</text>
+                <text x="117" y="109" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+
+                <rect x="64" y="126" width="68" height="20" rx="10" fill="#fff7ed" stroke="#f97316" />
+                <text x="79" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">−</text>
+                <text x="117" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">+</text>
+
+                <text x="98" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">Dipol lawan E₀ → E = E₀/K</text>
+                <text x="98" y="199" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">Kapasitansi naik: C = KC₀</text>
+
+                <!-- Panel 2: Parallel Capacitors -->
+                <rect x="200" y="10" width="180" height="210" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5" />
+                <text x="290" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">2. Rangkaian Paralel</text>
+
+                <!-- Parallel wires & nodes a, b -->
+                <line x1="220" y1="98" x2="246" y2="98" stroke="#334155" stroke-width="2" />
+                <line x1="334" y1="98" x2="360" y2="98" stroke="#334155" stroke-width="2" />
+                <line x1="246" y1="58" x2="246" y2="138" stroke="#334155" stroke-width="2" />
+                <line x1="334" y1="58" x2="334" y2="138" stroke="#334155" stroke-width="2" />
+                <circle cx="232" cy="98" r="3" fill="#0f172a" />
+                <circle cx="348" cy="98" r="3" fill="#0f172a" />
+                <text x="229" y="90" font-size="10" font-weight="700" fill="#0f172a">a</text>
+                <text x="346" y="90" font-size="10" font-weight="700" fill="#0f172a">b</text>
+
+                <!-- 3 Parallel capacitor branches -->
+                <line x1="246" y1="58" x2="284" y2="58" stroke="#334155" stroke-width="1.8" />
+                <line x1="296" y1="58" x2="334" y2="58" stroke="#334155" stroke-width="1.8" />
+                <line x1="284" y1="48" x2="284" y2="68" stroke="#0f766e" stroke-width="3" />
+                <line x1="296" y1="48" x2="296" y2="68" stroke="#0f766e" stroke-width="3" />
+                <text x="314" y="52" font-size="9.5" font-weight="800" fill="#0f766e">C₁</text>
+
+                <line x1="246" y1="98" x2="284" y2="98" stroke="#334155" stroke-width="1.8" />
+                <line x1="296" y1="98" x2="334" y2="98" stroke="#334155" stroke-width="1.8" />
+                <line x1="284" y1="88" x2="284" y2="108" stroke="#0f766e" stroke-width="3" />
+                <line x1="296" y1="88" x2="296" y2="108" stroke="#0f766e" stroke-width="3" />
+                <text x="314" y="92" font-size="9.5" font-weight="800" fill="#0f766e">C₂</text>
+
+                <line x1="246" y1="138" x2="284" y2="138" stroke="#334155" stroke-width="1.8" />
+                <line x1="296" y1="138" x2="334" y2="138" stroke="#334155" stroke-width="1.8" />
+                <line x1="284" y1="128" x2="284" y2="148" stroke="#0f766e" stroke-width="3" />
+                <line x1="296" y1="128" x2="296" y2="148" stroke="#0f766e" stroke-width="3" />
+                <text x="314" y="132" font-size="9.5" font-weight="800" fill="#0f766e">C₃</text>
+
+                <text x="290" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">V₁ = V₂ = V₃ = V sama</text>
+                <text x="290" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Q = Q₁ + Q₂ + Q₃</text>
+                <text x="290" y="201" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">C_eq = C₁ + C₂ + C₃</text>
+
+                <!-- Panel 3: Series Capacitors -->
+                <rect x="392" y="10" width="180" height="210" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5" />
+                <text x="482" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">3. Rangkaian Seri</text>
+
+                <!-- Series loop -->
+                <line x1="406" y1="84" x2="430" y2="84" stroke="#334155" stroke-width="2" />
+                <line x1="430" y1="70" x2="430" y2="98" stroke="#6d28d9" stroke-width="3" />
+                <line x1="442" y1="70" x2="442" y2="98" stroke="#6d28d9" stroke-width="3" />
+                <text x="436" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6d28d9">C₁</text>
+                <text x="421" y="110" font-size="8.5" font-weight="700" fill="#be123c">+Q</text>
+                <text x="442" y="110" font-size="8.5" font-weight="700" fill="#0369a1">−Q</text>
+
+                <line x1="442" y1="84" x2="476" y2="84" stroke="#f59e0b" stroke-width="2.5" />
+                <line x1="476" y1="70" x2="476" y2="98" stroke="#6d28d9" stroke-width="3" />
+                <line x1="488" y1="70" x2="488" y2="98" stroke="#6d28d9" stroke-width="3" />
+                <text x="482" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6d28d9">C₂</text>
+                <text x="467" y="110" font-size="8.5" font-weight="700" fill="#be123c">+Q</text>
+                <text x="488" y="110" font-size="8.5" font-weight="700" fill="#0369a1">−Q</text>
+
+                <line x1="488" y1="84" x2="522" y2="84" stroke="#f59e0b" stroke-width="2.5" />
+                <line x1="522" y1="70" x2="522" y2="98" stroke="#6d28d9" stroke-width="3" />
+                <line x1="534" y1="70" x2="534" y2="98" stroke="#6d28d9" stroke-width="3" />
+                <text x="528" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6d28d9">C₃</text>
+                <text x="513" y="110" font-size="8.5" font-weight="700" fill="#be123c">+Q</text>
+                <text x="534" y="110" font-size="8.5" font-weight="700" fill="#0369a1">−Q</text>
+
+                <line x1="534" y1="84" x2="558" y2="84" stroke="#334155" stroke-width="2" />
+                <text x="482" y="138" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b45309">Pulau logam terisolasi: Q wajib sama!</text>
+
+                <text x="482" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Q₁ = Q₂ = Q₃ = Q sama</text>
+                <text x="482" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">V = V₁ + V₂ + V₃</text>
+                <text x="482" y="201" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6d28d9">1/C_eq = 1/C₁ + 1/C₂ + 1/C₃</text>
+              </svg>
+              <figcaption>
+                <strong>Kiri:</strong> Dielektrik menurunkan medan dalam keping sehingga kapasitansi naik menjadi \(KC_0\). <strong>Tengah &amp; Kanan:</strong> Paralel menyamakan tegangan \(V\) dan menambah luas efektif; Seri memaksa muatan \(Q\) sama di pulau logam terisolasi.
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">
+                <span>🌳 Peta Turunan: Rantai Geometri → Energi &amp; Cabang Kasus Kapasitor</span>
+                <span class="card-tag">Induk → Bawahnya</span>
+              </div>
+
+              <div class="deriv-chain" aria-label="Rantai penurunan kapasitansi geometri keping sejajar hingga energi tersimpan">
+                <div class="chain-node">
+                  <span class="chain-label">Rapat &amp; Medan</span>
+                  <span class="chain-sym">\(E = \dfrac{Q}{\varepsilon_0 A}\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ kali jarak \(d\)</span>
+                  <span class="chain-op is-int">← bagi \(d\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Tegangan &amp; \(C_0\)</span>
+                  <span class="chain-sym">\(C_0 = \dfrac{Q}{V} = \dfrac{\varepsilon_0 A}{d}\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-int">→ \(\int_0^Q (q/C)\,dq\)</span>
+                  <span class="chain-op is-diff">← \(dU/dQ = V\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Energi Tersimpan</span>
+                  <span class="chain-sym">\(U = \dfrac{Q^2}{2C}\)</span>
+                </div>
+              </div>
+
+              <div class="formula-tree" aria-label="Pohon cabang duel penyisipan dielektrik dan rangkaian kapasitor">
+                <div class="tree-root">
+                  <span class="tree-badge">🌱 Rumus Induk Kapasitor</span>
+                  <span class="tree-root-math">\( Q = CV, \qquad C = K\varepsilon_0 \frac{A}{d}, \qquad U = \int_0^Q \frac{q}{C}\,dq = \frac{Q^2}{2C} \)</span>
+                </div>
+
+                <div class="tree-branches">
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head">
+                      <span class="branch-title">1. Duel Penyisipan Dielektrik (\(C \to K C_0\))</span>
+                      <span class="branch-cond">Cek: Baterai dipasang atau dilepas?</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">Kasus A &amp; Kasus B menghasilkan arah perubahan energi yang <strong>berlawanan</strong>!</span>
+                        <span class="child-note">selalu pilih rumus energi yang memuat variabel konstan (\(V\) atau \(Q\))</span>
+                      </div>
+                    </div>
+                    <div class="branch-sub">
+                      <span class="sub-label">↳ Turunan Khusus di Bawah Duel Dielektrik (Slide 52):</span>
+                      <div class="sub-pills">
+                        <span class="sub-pill"><strong>Baterai Terhubung</strong> (\(V\) konstan): \(Q \to KQ_0\), pakai \(U=\frac{1}{2}CV^2 \implies \mathbf{U \to K U_0}\) (Naik!)</span>
+                        <span class="sub-pill"><strong>Baterai Diputus</strong> (\(Q\) konstan): \(V \to V_0/K\), pakai \(U=\frac{Q^2}{2C} \implies \mathbf{U \to U_0/K}\) (Turun!)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">2. Rangkaian Paralel</span>
+                      <span class="branch-cond">Syarat: Kaki terhubung ke simpul yang sama</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(V_1 = V_2 = V_3 = V, \quad Q_{\text{tot}} = \sum Q_i\)</span>
+                        <span class="child-note">tegangan tiap cabang sama; total muatan dijumlahkan</span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">\(C_{\text{eq}} = C_1 + C_2 + C_3\)</span>
+                        <span class="child-note">ekivalen lebih besar daripada kapasitor terbesar</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head">
+                      <span class="branch-title">3. Rangkaian Seri</span>
+                      <span class="branch-cond">Syarat: Satu jalur berurutan tanpa cabang</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <span class="child-math">\(Q_1 = Q_2 = Q_3 = Q, \quad V_{\text{tot}} = \sum V_i\)</span>
+                        <span class="child-note">muatan tiap kapasitor sama; tegangan baterai terbagi</span>
+                      </div>
+                      <div class="child-formula">
+                        <span class="child-math">\(\dfrac{1}{C_{\text{eq}}} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \dfrac{1}{C_3}\)</span>
+                        <span class="child-note">ekivalen selalu lebih kecil daripada kapasitor terkecil</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <strong>Asal Rumus Geometri \(C_0 = \frac{\varepsilon_0 A}{d}\):</strong> Dalam kapasitor keping sejajar, medan listrik di antara pelat bernilai \(E = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 A}\), sekaligus \(E = \frac{V}{d}\). Menyamakan keduanya langsung melahirkan:
+                    <div class="math-block">\[ \frac{Q}{\varepsilon_0 A} = \frac{V}{d} \implies Q = \left(\frac{\varepsilon_0 A}{d}\right)V \implies C_0 = \frac{\varepsilon_0 A}{d} \]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    <strong>Kenapa Energi Kapasitor Ada Faktor \(\frac{1}{2}\) (Sedangkan \(W = q\Delta V\) Tidak)?</strong> Saat mengisi kapasitor dari kosong sampai bermuatan \(Q\), tegangan pelat tidak langsung \(V\), melainkan merangkak naik linear dari \(0\) menuju \(V\) seiring bertambahnya muatan \(q\) (\(V(q) = q/C\)). Kerja totalnya adalah luas segitiga di bawah grafik \(V(q)\):
+                    <div class="math-block">\[ U = W = \int_{0}^{Q} V(q)\,dq = \frac{1}{C}\int_{0}^{Q} q\,dq = \frac{Q^2}{2C} = \frac{1}{2}QV = \frac{1}{2}CV^2 \]</div>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="condition-box">
+                <strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Rumus \(C_{\text{eq}}\) seri dan paralel pada kapasitor <strong>berkebalikan</strong> dengan rumus hambatan (resistor)! Dan ingat: saat dielektrik masuk pada baterai yang diputus, ke mana hilangnya energi yang berkurang (\(U_0 \to U_0/K\))? Energi itu berubah menjadi kerja mekanik yang menyedot lempeng dielektrik masuk ke celah keping!
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: PEMANTIK CORNELL 1.5 -->
+          <aside class="col-cornell" aria-label="Pertanyaan Pemantik Cornell Subbab 1.5">
+            <div class="cornell-header">
+              <span>❓ Pemantik Cornell (1.5)</span>
+              <span class="cornell-hint">Klik untuk cek</span>
+            </div>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA RUMUS</span>
+                  <p class="cue-question">Dari persamaan \(C = Q/V\), jika sebuah kapasitor dihubungkan ke baterai bertegangan \(2\times\) lebih besar, apakah kapasitansinya \(C\) ikut menjadi \(2\times\)?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Tidak!</strong> Kapasitansi \(C\) tetap konstan karena ditentukan murni oleh bentuk fisik (\(K\varepsilon_0 A/d\)). Saat \(V\) dinaikkan \(2\times\), muatan \(Q\) ikut terisi \(2\times\) sehingga rasio \(Q/V\) tetap sama.</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN UJIAN · SLIDE 52</span>
+                  <p class="cue-question">Mengapa saat baterai diputus lalu disisipi dielektrik, kita memakai \(U = \frac{Q^2}{2C}\) dan bukan \(U = \frac{1}{2}CV^2\) untuk menebak naik-turunnya energi?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena saat baterai diputus, muatan terjebak di pelat sehingga yang konstan adalah <strong>\(Q\)</strong>! Sedangkan tegangan ikut turun menjadi \(V/K\). Jika memakai \(\frac{1}{2}CV^2\) tanpa sadar bahwa \(V\) berubah, kamu bisa salah menebak bahwa \(U\) ikut naik.</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">CEK INTUISI</span>
+                  <p class="cue-question">Mengapa pada rangkaian kapasitor seri, muatan \(Q\) di setiap kapasitor wajib sama besar meskipun nilai \(C_1, C_2, C_3\) berbeda-beda?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena pelat kanan \(C_1\) dan pelat kiri \(C_2\) terhubung oleh kawat yang membentuk satu pulau logam terisolasi netral. Jika di pelat kanan \(C_1\) ditarik muatan \(-Q\), mau tidak mau sisi pelat kiri \(C_2\) harus ditinggalkan sebesar \(+Q\) agar muatan total pulau tetap nol!</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">SLIDE 48</span>
+                  <p class="cue-question">Sebuah kapasitor diisi muatan sebesar \(10\ \mu\text{C}\). Berapa muatan bersih total (<em>net charge</em>) seluruh kapasitor tersebut?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Nol (\(0\))!</strong> Salah satu keping menyimpan \(+10\ \mu\text{C}\) dan keping lawannya menyimpan \(-10\ \mu\text{C}\).</p>
+              </div>
+            </article>
+
+            <div class="cornell-keywords">
+              <strong>🏷️ Kata Kunci Ingatan:</strong><br />
+              \(C = K\varepsilon_0 A/d\) (sifat geometri), baterai terhubung = \(V\) tetap (\(U \to KU\)), diputus = \(Q\) tetap (\(U \to U/K\)), seri = \(Q\) sama, paralel = \(V\) sama.
+            </div>
+          </aside>
+        </section>
+
+        <!-- ===================================================================
+             SUBBAB 1.6: 3 CONTOH SOAL REFERENSI & POJOK DISKUSI Q&A SAYA
+             =================================================================== -->
+        <section class="subbab-row" id="subbab-6" data-subbab="1.6 Contoh Soal Referensi &amp; Pojok Q&amp;A">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num is-emerald">1.6</span>
+              <h2>Contoh Soal Strategis (Referensi Utama) &amp; <span class="highlighter-teal">Pojok Q&amp;A Saya</span></h2>
+            </div>
+
+            <!-- CONTOH SOAL 1 -->
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>✅ Contoh Soal 1 — Menentukan Titik Medan Listrik Nol (Superposisi Vektor)</span>
+                <span class="ref-badge">📚 Ref: Halliday, Resnick &amp; Walker (Ed. 10, Bab 22 &amp; Ed. 7 Jilid 2)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Muatan titik \(q_1 = +4{,}0\ \mu\text{C}\) diletakkan di \(x = 0\text{ cm}\) dan muatan \(q_2 = -1{,}0\ \mu\text{C}\) di \(x = 10\text{ cm}\). Di posisi \(x\) manakah pada sumbu-\(x\) kuat medan listrik totalnya sama dengan nol (\(\vec{E}_{\text{tot}} = 0\))?
+                </p>
+              </div>
+              <div class="solution-steps">
+                <p><strong>1. Eliminasi Wilayah dengan Logika Arah (Sebelum Berhitung!):</strong> Bayangkan menaruh muatan uji \(+\) di tiga wilayah sumbu-\(x\): (a) <em>Di antara \(0\) dan \(10\text{ cm}\)</em>: medan dari \(q_1\) (+) mendorong ke kanan dan medan dari \(q_2\) (−) menarik ke kanan — searah, tidak mungkin nol! (b) <em>Di kiri \(q_1\) (\(x \lt 0\))</em>: arah memang berlawanan, tetapi jarak ke \(q_1\) selalu lebih dekat <em>padahal</em> \(|q_1| = 4|q_2|\) — maka \(E_1\) selalu menang telak! (c) <em>Di kanan \(q_2\) (\(x \gt 10\text{ cm}\))</em>: arah berlawanan dan dekat ke muatan yang lebih kecil — satu-satunya zona yang mungkin!</p>
+                <p><strong>2. Seimbangkan Besar Medan Tanpa Rumus Kuadrat Rumit:</strong> Misal jarak titik dari \(q_2\) ke kanan adalah \(d\), maka jarak ke \(q_1\) adalah \((10 + d)\). Syarat \(|\vec{E}_1| = |\vec{E}_2|\):</p>
+                <div class="math-block">\[ k\frac{|q_1|}{r_1^2} = k\frac{|q_2|}{r_2^2} \implies \frac{r_1}{r_2} = \sqrt{\frac{|q_1|}{|q_2|}} = \sqrt{\frac{4{,}0}{1{,}0}} = 2 \implies \frac{10 + d}{d} = 2 \implies d = 10\text{ cm} \]</div>
+                <p><strong>3. Posisi Akhir:</strong> Karena titik berjarak \(10\text{ cm}\) di sebelah kanan \(q_2\) (\(x = 10\text{ cm}\)), maka posisinya berada di <strong>\(x = 20\text{ cm}\)</strong>. <span class="sanity-check">(Sanity check: pada \(x = 20\text{ cm}\), \(E_1 = k(4)/20^2 = k/100\) ke kanan dan \(E_2 = k(1)/10^2 = k/100\) ke kiri — pas saling hapus ✓)</span></p>
+              </div>
+            </div>
+
+            <!-- CONTOH SOAL 2 -->
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>✅ Contoh Soal 2 — Gerak Elektron dalam Medan Listrik Konstan (2 Jembatan Sekaligus)</span>
+                <span class="ref-badge">📚 Ref: Serway &amp; Jewett (2008, Bab 23 &amp; 25) · Kasus Slide 37</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah elektron (\(e = 1{,}6 \times 10^{-19}\text{ C}\), \(m = 9{,}1 \times 10^{-31}\text{ kg}\)) dilepas dari keadaan diam di dekat keping negatif dan dipercepat oleh medan listrik konstan \(E = 2{,}0 \times 10^4\text{ N/C}\) menuju lubang keping positif sejauh \(d = 1{,}5\text{ cm} = 0{,}015\text{ m}\). Berapakah kelajuan akhir elektron tepat saat keluar dari lubang dan energi kinetiknya dalam \(\text{eV}\)?
+                </p>
+              </div>
+              <div class="solution-steps">
+                <p><strong>1. Cara A — Jembatan Dinamika &amp; GLBB (Gaya → Percepatan → Kecepatan):</strong></p>
+                <div class="math-block">\[ a = \frac{F}{m} = \frac{eE}{m} = \frac{(1{,}6 \times 10^{-19})(2{,}0 \times 10^4)}{9{,}1 \times 10^{-31}} \approx 3{,}516 \times 10^{15}\text{ m/s}^2 \]</div>
+                <div class="math-block">\[ v = \sqrt{v_0^2 + 2ad} = \sqrt{2(3{,}516 \times 10^{15})(0{,}015)} \approx \mathbf{1{,}03 \times 10^7\text{ m/s}} \]</div>
+                <p><strong>2. Cara B — Jembatan Potensial &amp; Energi (Jauh Lebih Ringkas!):</strong> Hitung beda potensial antar-keping \(\Delta V = E d = (2{,}0 \times 10^4)(0{,}015) = 300\text{ V}\). Maka energi kinetik elektron langsung terbaca <strong>\(K = e\Delta V = 300\text{ eV}\)</strong> \(= 4{,}8 \times 10^{-17}\text{ J}\), dan kelajuannya \(v = \sqrt{\frac{2K}{m}} \approx \mathbf{1{,}03 \times 10^7\text{ m/s}}\). <span class="sanity-check">(Cek kewajaran: \(1{,}03 \times 10^7\text{ m/s} \approx 3{,}4\%\) laju cahaya \(c\), masih aman untuk mekanika klasik non-relativistik ✓)</span></p>
+              </div>
+            </div>
+
+            <!-- CONTOH SOAL 3 -->
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>✅ Contoh Soal 3 — Duel Dielektrik: Baterai Terhubung vs Baterai Diputus</span>
+                <span class="ref-badge">📚 Ref: Giancoli (2005) &amp; Mikrajuddin Abdullah (ITB)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Kapasitor keping sejajar \(C_0 = 4{,}0\ \mu\text{F}\) diisi hingga penuh oleh baterai \(V_0 = 12\text{ V}\). Tentukan muatan awal \(Q_0\) dan energi awal \(U_0\), lalu hitung kapasitansi, muatan, tegangan, dan energi akhir jika disisipkan dielektrik dengan konstanta \(K = 3{,}0\) pada dua kondisi: <strong>(a)</strong> baterai tetap terhubung, dan <strong>(b)</strong> baterai diputus lebih dulu sebelum dielektrik disisipkan!
+                </p>
+              </div>
+              <div class="solution-steps">
+                <p><strong>1. Kondisi Awal (Ruang Hampa / Udara):</strong> \(Q_0 = C_0 V_0 = (4{,}0\ \mu\text{F})(12\text{ V}) = \mathbf{48\ \mu\text{C}}\), dan energi awal \(U_0 = \frac{1}{2}C_0 V_0^2 = \frac{1}{2}(4{,}0)(12^2) = \mathbf{288\ \mu\text{J}}\). Setelah dielektrik masuk, nilai geometri kapasitor selalu naik menjadi \(C = K C_0 = 3{,}0 \times 4{,}0 = \mathbf{12\ \mu\text{F}}\) di kedua kondisi.</p>
+                <p><strong>2. Kondisi (a) Baterai Tetap Terhubung (\(V = 12\text{ V}\) konstan):</strong> Baterai memompa muatan tambahan sehingga \(Q_a = C V_0 = (12)(12) = \mathbf{144\ \mu\text{C}}\) (\(3Q_0\)), dan energinya melonjak menjadi \(U_a = \frac{1}{2} C V_0^2 = \frac{1}{2}(12)(144) = \mathbf{864\ \mu\text{J}}\) (\(= K U_0\)).</p>
+                <p><strong>3. Kondisi (b) Baterai Diputus Lebih Dulu (\(Q = 48\ \mu\text{C}\) terjebak konstan):</strong> Tegangan turun karena dipol dielektrik melawan medan: \(V_b = \frac{Q_0}{C} = \frac{48}{12} = \mathbf{4{,}0\text{ V}}\) (\(V_0/K\)), sehingga energi tersimpannya berkurang menjadi \(U_b = \frac{Q_0^2}{2C} = \frac{48^2}{2(12)} = \mathbf{96\ \mu\text{J}}\) (\(= U_0/K\)). <span class="sanity-check">(Cek silang: pada kasus (b), \(\frac{1}{2}Q_0 V_b = \frac{1}{2}(48)(4{,}0) = 96\ \mu\text{J}\) — selisih \(192\ \mu\text{J}\) dipakai menarik dielektrik masuk ✓)</span></p>
+              </div>
+            </div>
+
+            <!-- BLOK SKY BLUE: POJOK DISKUSI & Q&A SAYA -->
+            <div class="card-qa">
+              <div class="card-eyebrow">
+                <span>💬 Pojok Diskusi &amp; Q&amp;A Saya (Otomatis Terisi Setelah Kamu Diskusi)</span>
+                <span class="card-tag">Living Feynman Note</span>
+              </div>
+              <div class="qa-list">
+                <p class="qa-empty">
+                  Belum ada catatan diskusi untuk bab ini. Setelah kamu membaca materi ini di web dan menanyakan bagian yang masih bikin penasaran di chat, pencerahan diskusi kita akan dimasukkan ke sini setelah mendapat persetujuanmu!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: PEMANTIK CORNELL 1.6 -->
+          <aside class="col-cornell" aria-label="Pertanyaan Pemantik Cornell Subbab 1.6">
+            <div class="cornell-header">
+              <span>❓ Pemantik Cornell (1.6)</span>
+              <span class="cornell-hint">Klik untuk cek</span>
+            </div>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">VARIASI SOAL 1</span>
+                  <p class="cue-question">Bagaimana jika pada Contoh Soal 1, kedua muatan dibuat sejenis (\(+4{,}0\ \mu\text{C}\) di \(x=0\) dan \(+1{,}0\ \mu\text{C}\) di \(x=10\text{ cm}\))? Di mana titik medan nolnya berpindah?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Pindah ke antara keduanya, lebih dekat ke muatan kecil (\(+1\ \mu\text{C}\))!</strong> Karena keduanya saling mendorong berlawanan arah di celah tengah. Dengan rasio \(r_1/r_2 = 2\) dan \(r_1 + r_2 = 10\text{ cm}\), diperoleh \(r_2 = \frac{10}{3} \approx 3{,}33\text{ cm}\) dari \(q_2\), atau di <strong>\(x \approx 6{,}67\text{ cm}\)</strong>.</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">VARIASI SOAL 2</span>
+                  <p class="cue-question">Jika pada Contoh Soal 2 elektron diganti dengan proton bermuatan sama (\(+e\)) namun massanya \(\sim 1836\times\) lebih berat, bagaimana energi kinetik (dalam \(\text{eV}\)) dan kecepatannya?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Energi kinetik tetap sama (\(300\text{ eV}\))</strong> karena hanya bergantung pada \(|q\Delta V|\), tetapi <strong>kecepatan proton jauh lebih lambat</strong> (\(\sqrt{1836} \approx 42{,}8\times\) lebih kecil) dan arah percepatannya berbalik ke arah \(\vec{E}\).</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">LATIHAN RANGKAIAN</span>
+                  <p class="cue-question">Dua kapasitor \(C_1 = 6\ \mu\text{F}\) dan \(C_2 = 3\ \mu\text{F}\) dirangkai seri pada baterai \(12\text{ V}\). Berapa \(C_{\text{eq}}\) dan tegangan masing-masing?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>\(\frac{1}{C_{\text{eq}}} = \frac{1}{6} + \frac{1}{3} = \frac{1}{2} \implies C_{\text{eq}} = 2\ \mu\text{F}\)!</strong> Muatan seri sama: \(Q = C_{\text{eq}}V = 24\ \mu\text{C}\). Jadi \(V_1 = \frac{24}{6} = \mathbf{4\text{ V}}\) dan \(V_2 = \frac{24}{3} = \mathbf{8\text{ V}}\) (kapasitor kecil menanggung tegangan lebih besar!).</p>
+              </div>
+            </article>
+
+            <div class="cornell-keywords">
+              <strong>🏷️ Kata Kunci Ingatan:</strong><br />
+              titik \(E=0\) selalu lebih dekat ke \(|q|\) kecil, \(K = |q\Delta V|\) dalam \(\text{eV}\), seri: \(C\) kecil dapat \(V\) paling besar.
+            </div>
+          </aside>
+        </section>
+
+      </div>
+
+      <!-- =====================================================================
+           3. FOOTER: KESIMPULAN CORNELL (INTISARI 30 DETIK)
+           ===================================================================== -->
+      <footer class="note-summary">
+        <div class="summary-title-row">
+          <span class="summary-pill">📌 Kesimpulan Cornell (Intisari 30 Detik)</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card is-teal">
+            <strong>1. Akar Konsep</strong>
+            Semua fenomena listrik statis berawal dari elektron yang berpindah (\(Q = \pm Ne\) kekal). Muatan sumber menebar medan ruang \(\vec{E}\) dan lereng potensial skalar \(V = U/q\).
+          </div>
+          <div class="summary-card is-violet">
+            <strong>2. Alur Logika 4 Sekawan &amp; Kapasitor</strong>
+            Hukum Coulomb \(\vec{F} = q\vec{E}\) menggerakkan muatan (GLBB saat \(E\) konstan). Di kapasitor, medan antara dua pelat menyimpan energi \(U = \frac{Q^2}{2C} = \frac{1}{2}CV^2\) dengan \(C = K\varepsilon_0 A/d\).
+          </div>
+          <div class="summary-card is-rose">
+            <strong>3. Batas Pakai &amp; Jebakan Ujian</strong>
+            Jangan lupa tanda minus aksi-reaksi \(\vec{F}_{AB} = -\vec{F}_{BA}\), elektron bergerak berlawanan arah \(\vec{E}\) (menuju \(V\) tinggi), dan cek apakah baterai terhubung (\(V\) tetap) atau diputus (\(Q\) tetap) sebelum menyisipkan dielektrik!
+          </div>
+        </div>
+      </footer>
+
+    </article>
+  </main>
+</body>
+</html>
