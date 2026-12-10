@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bab 02: Listrik Dinamis — Kita Balas di Fisika</title>
+  <link rel="stylesheet" href="../assets/css/note-theme.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/note-interactive.js"></script>
+</head>
+<body>
+  <nav class="note-toolbar" aria-label="Navigasi Catatan">
+    <div class="toolbar-inner">
+      <div class="toolbar-group">
+        <a class="toolbar-btn" href="../index.html">← Rak Buku</a>
+        <select id="toc-jump" class="toolbar-select" aria-label="Lompat ke Subbab">
+          <option value="">Lompat ke Subbab...</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-toggle-all-cues" type="button" class="toolbar-btn">Buka Semua Pemantik</button>
+        <button id="btn-toggle-grid" type="button" class="toolbar-btn">Grid Titik: ON</button>
+        <button id="btn-print-pdf" type="button" class="toolbar-btn is-primary">Cetak / PDF A4</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="offline-math-banner" class="offline-math-banner" hidden>
+    Mode offline terdeteksi atau KaTeX CDN belum termuat: rumus tampil dalam sintaks LaTeX mentah sampai koneksi tersedia.
+  </div>
+
+  <main class="note-shell">
+    <article class="note-sheet has-dot-grid">
+      <header class="note-header">
+        <div class="header-top-row">
+          <div class="badge-group">
+            <span class="subject-badge is-fisika">Fisika Dasar</span>
+            <span class="chapter-badge">Bab 02</span>
+          </div>
+          <span class="header-refs">Ref: PPT Kuliah Listrik Dinamis • Halliday Ed. 10 (Bab 26–27) • Halliday Ed. 7 Jilid 2 • Mikrajuddin ITB • Giancoli • Serway</span>
+        </div>
+        <h1 class="note-title">Listrik Dinamis: Arus, Hukum Ohm, Rangkaian DC, Kirchhoff, Alat Ukur &amp; AC</h1>
+        <p class="note-subtitle">
+          Dari aliran muatan mikroskopis &amp; Hukum Ohm, rangkaian seri-paralel, jembatan Wheatstone &amp; transformasi Segitiga–Bintang, Hukum I–II Kirchhoff, Hukum Joule, alat ukur (shunt &amp; multiplier), hingga arus bolak-balik (RMS) dan keselamatan grounding.
+        </p>
+        <div class="color-legend" aria-label="Kode Warna Semantik">
+          <span class="legend-pill is-teal">Teal: Intuisi Feynman</span>
+          <span class="legend-pill is-rose">Coral: Rumus Dasar</span>
+          <span class="legend-pill is-violet">Violet: Peta Turunan</span>
+          <span class="legend-pill is-amber">Amber: Pemantik Cornell</span>
+          <span class="legend-pill is-emerald">Emerald: Contoh Soal</span>
+          <span class="legend-pill is-sky">Sky: Pojok Q&amp;A</span>
+        </div>
+      </header>
+
+      <div class="subbab-list">
+        <!-- ============================================================== -->
+        <!-- SUBBAB 2.1 -->
+        <!-- ============================================================== -->
+        <section class="subbab-row" id="subbab-1" data-subbab="2.1 Arus Listrik, Rapat Arus &amp; Model Mikroskopis">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">2.1</span>
+              <h2>Arus Listrik, Rapat Arus &amp; Model Mikroskopis</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <p>
+                Bayangkan <strong>pemain ski di lereng bersalju</strong>. Pemain ski meluncur turun dari puncak berpotensial tinggi (<em>High PE</em>) menuju lembah berpotensial rendah (<em>Low PE</em>). Supaya permainan tidak berhenti di bawah, dibutuhkan <strong><em>ski lift</em></strong> yang mengangkutnya kembali ke puncak. Di dalam rangkaian listrik, muatan adalah pemain ski, medan listrik adalah lerengnya, dan <strong>baterai adalah <em>ski lift</em></strong> yang mengubah energi kimia menjadi energi listrik untuk mengangkat muatan kembali ke potensial tinggi!
+              </p>
+              <p>
+                Agar lampu menyala, harus ada <strong>tiga syarat mutlak</strong>: (1) tersedia muatan bebas (<em>konduktor</em>), (2) <strong>sirkuit tertutup</strong> (jalur pulang ke baterai tidak putus), dan (3) ada <strong>beda potensial</strong> di antara dua kaki lampu (jika kedua kaki dihubungkan ke kutub <code>+</code> yang sama, tidak ada "kemiringan bukit", arus nol!). Meski di logam yang bergerak adalah elektron bermuatan negatif ke arah kutub <code>+</code>, kesepakatan fisika sejak Benjamin Franklin mendefinisikan <strong>arah arus konvensional \(I\) searah gerakan muatan positif</strong> (dari kutub <code>+</code> ke kutub <code>-</code>), dan selama arus mengalir, muatan total kawat tetap netral (<em>net charge = 0</em>) karena elektron yang masuk di satu ujung sama banyaknya dengan yang keluar di ujung lain.
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow"><span>📌 Rumus Dasar (Akar Konsep)</span><span class="card-tag">Wajib Hafal Akarnya</span></div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ I = \frac{dq}{dt}, \qquad I_{\text{rata}} = \frac{\Delta Q}{\Delta t} \]</div>
+                  <p class="formula-caption">Definisi kuat arus: jumlah muatan menembus penampang tiap satuan waktu (\(1\text{ A} = 1\text{ C/s}\)).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ I = n\,e\,v_d\,A, \qquad J = \frac{I}{A} = n\,e\,v_d \]</div>
+                  <p class="formula-caption">Model mikroskopis &amp; rapat arus \(J\) (\(\text{A/m}^2\)); \(n\) kerapatan pembawa muatan (\(\text{m}^{-3}\)), \(v_d\) kecepatan hanyut.</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span class="visual-title">🔬 Model Mikroskopis Kawat, 3 Syarat Sirkuit &amp; Simbol DC</span>
+                <span class="visual-badge">Diagram SVG</span>
+              </div>
+              <svg class="svg-diagram" viewBox="0 0 580 245" role="img" aria-label="Diagram silinder konduktor elektron bergerak, 3 kondisi rangkaian lampu, dan simbol DC">
+                <defs>
+                  <marker id="m-21-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                  <marker id="m-21-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+                  </marker>
+                </defs>
+                <!-- Panel kiri: Silinder Konduktor -->
+                <rect x="12" y="10" width="335" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="24" y="27" font-size="11" font-weight="700" fill="#0f172a">Silinder Konduktor: Volume = A · (v_d dt)</text>
+                <!-- Tabung kawat -->
+                <line x1="36" y1="54" x2="296" y2="54" stroke="#334155" stroke-width="1.8" />
+                <line x1="36" y1="106" x2="296" y2="106" stroke="#334155" stroke-width="1.8" />
+                <ellipse cx="115" cy="80" rx="12" ry="26" fill="rgba(15,118,110,0.08)" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3" />
+                <ellipse cx="240" cy="80" rx="12" ry="26" fill="rgba(15,118,110,0.22)" stroke="#0f766e" stroke-width="1.8" />
+                <!-- Dimensi v_d dt -->
+                <line x1="115" y1="44" x2="240" y2="44" stroke="#0f766e" stroke-width="1.4" marker-start="url(#m-21-blue)" marker-end="url(#m-21-blue)" />
+                <text x="177" y="39" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">v_d dt</text>
+                <!-- Elektron ke kiri, Arus ke kanan -->
+                <circle cx="195" cy="70" r="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+                <text x="195" y="74" font-size="11" font-weight="700" text-anchor="middle" fill="#0369a1">e⁻</text>
+                <line x1="184" y1="70" x2="152" y2="70" stroke="#0f766e" stroke-width="1.8" marker-end="url(#m-21-blue)" />
+                <text x="167" y="64" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">v_d</text>
+                <!-- Panah Arus I dan J -->
+                <line x1="48" y1="90" x2="96" y2="90" stroke="#e11d48" stroke-width="2.2" marker-end="url(#m-21-rose)" />
+                <text x="72" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="#e11d48">I, J</text>
+                <text x="240" y="121" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">Luas A</text>
+                <text x="145" y="128" font-size="9.5" text-anchor="middle" fill="#475569">net charge = 0 (+ ion kisi seimbang dengan e⁻)</text>
+
+                <!-- Panel kanan: Simbol Elemen DC -->
+                <rect x="357" y="10" width="211" height="128" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2" />
+                <text x="369" y="27" font-size="11" font-weight="700" fill="#78350f">Simbol Elemen Rangkaian DC</text>
+                <!-- Baterai -->
+                <line x1="374" y1="48" x2="394" y2="48" stroke="#1e293b" stroke-width="1.6" />
+                <line x1="394" y1="38" x2="394" y2="58" stroke="#1e293b" stroke-width="1.8" />
+                <line x1="400" y1="42" x2="400" y2="54" stroke="#1e293b" stroke-width="3.2" />
+                <line x1="400" y1="48" x2="420" y2="48" stroke="#1e293b" stroke-width="1.6" />
+                <text x="387" y="42" font-size="9" font-weight="700" fill="#e11d48">+</text>
+                <text x="430" y="51" font-size="10" fill="#334155">Baterai (Sumber V)</text>
+                <!-- Kapasitor -->
+                <line x1="374" y1="74" x2="394" y2="74" stroke="#1e293b" stroke-width="1.6" />
+                <line x1="394" y1="65" x2="394" y2="83" stroke="#1e293b" stroke-width="2" />
+                <line x1="401" y1="65" x2="401" y2="83" stroke="#1e293b" stroke-width="2" />
+                <line x1="401" y1="74" x2="420" y2="74" stroke="#1e293b" stroke-width="1.6" />
+                <text x="430" y="77" font-size="10" fill="#334155">Kapasitor (C)</text>
+                <!-- Resistor -->
+                <polyline points="374,100 382,100 385,94 391,106 397,94 403,106 409,94 412,100 420,100" fill="none" stroke="#1e293b" stroke-width="1.6" />
+                <text x="430" y="103" font-size="10" fill="#334155">Resistor (R)</text>
+                <!-- Kawat ideal -->
+                <line x1="374" y1="122" x2="420" y2="122" stroke="#1e293b" stroke-width="1.8" />
+                <text x="430" y="125" font-size="10" fill="#334155">Kawat ideal (R ≈ 0)</text>
+
+                <!-- Panel bawah: 3 Kasus Baterai + Lampu -->
+                <rect x="12" y="148" width="556" height="87" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <!-- (a) Terbuka -->
+                <rect x="26" y="170" width="28" height="40" rx="3" fill="#fbcfe8" stroke="#db2777" stroke-width="1.4" />
+                <text x="40" y="182" font-size="10" font-weight="700" text-anchor="middle" fill="#831843">+</text>
+                <text x="40" y="206" font-size="10" font-weight="700" text-anchor="middle" fill="#831843">−</text>
+                <path d="M 40 170 L 40 162 L 82 162" fill="none" stroke="#334155" stroke-width="1.5" />
+                <circle cx="96" cy="184" r="9" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" />
+                <path d="M 96 193 L 96 216 L 40 216 L 40 210" fill="none" stroke="#334155" stroke-width="1.5" />
+                <text x="118" y="182" font-size="10.5" font-weight="700" fill="#b91c1c">(a) MATI</text>
+                <text x="118" y="196" font-size="9.5" fill="#475569">Sirkuit terbuka</text>
+
+                <!-- (b) Potensial Sama -->
+                <rect x="208" y="170" width="28" height="40" rx="3" fill="#fbcfe8" stroke="#db2777" stroke-width="1.4" />
+                <text x="222" y="182" font-size="10" font-weight="700" text-anchor="middle" fill="#831843">+</text>
+                <text x="222" y="206" font-size="10" font-weight="700" text-anchor="middle" fill="#831843">−</text>
+                <path d="M 222 170 L 222 160 L 266 160 L 266 175" fill="none" stroke="#334155" stroke-width="1.5" />
+                <path d="M 222 170 L 245 198 L 266 198 L 266 193" fill="none" stroke="#334155" stroke-width="1.5" />
+                <circle cx="266" cy="184" r="9" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" />
+                <text x="285" y="182" font-size="10.5" font-weight="700" fill="#b91c1c">(b) MATI</text>
+                <text x="285" y="196" font-size="9.5" fill="#475569">Potensial sama (+)</text>
+                <text x="285" y="208" font-size="9.5" fill="#475569">ΔV = 0</text>
+
+                <!-- (c) Tertutup & Bekerja -->
+                <rect x="394" y="170" width="28" height="40" rx="3" fill="#fbcfe8" stroke="#db2777" stroke-width="1.4" />
+                <text x="408" y="182" font-size="10" font-weight="700" text-anchor="middle" fill="#831843">+</text>
+                <text x="408" y="206" font-size="10" font-weight="700" text-anchor="middle" fill="#831843">−</text>
+                <path d="M 408 170 L 408 162 L 456 162 L 456 175" fill="none" stroke="#0f766e" stroke-width="1.8" />
+                <path d="M 456 193 L 456 216 L 408 216 L 408 210" fill="none" stroke="#0f766e" stroke-width="1.8" />
+                <circle cx="456" cy="184" r="10" fill="#fde047" stroke="#ca8a04" stroke-width="1.8" />
+                <text x="478" y="182" font-size="10.5" font-weight="700" fill="#047857">(c) MENYALA</text>
+                <text x="478" y="196" font-size="9.5" fill="#475569">Tertutup &amp; ada ΔV</text>
+              </svg>
+              <figcaption>Gambar 2.1: Elektron hanyut ke kiri dengan kecepatan \(v_d\), arus konvensional \(I\) ke kanan, simbol komponen DC, dan 3 kondisi menyalakan lampu.</figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow"><span>🌳 Peta Turunan: Rantai Besaran &amp; Cabang Rumus</span><span class="card-tag">Induk → Bawahnya</span></div>
+              <div class="deriv-chain">
+                <div class="chain-node"><span class="chain-label">Muatan Total</span><span class="chain-sym">\(q(t)\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ turunkan \(d/dt\)</span>
+                  <span class="chain-op is-int">← integralkan \(\int dt\)</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Kuat Arus</span><span class="chain-sym">\(I(t)\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ bagi luas \(/A\)</span>
+                  <span class="chain-op is-int">← integralkan \(\int \vec{J}\cdot d\vec{A}\)</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Rapat Arus</span><span class="chain-sym">\(J(t)\)</span></div>
+              </div>
+
+              <div class="formula-tree">
+                <div class="tree-root"><span class="tree-badge">🌱 Rumus Induk</span><span class="tree-root-math">\( I = \frac{dq}{dt} \)</span></div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head"><span class="branch-title">1. Arus Konstan (DC Stabil)</span><span class="branch-cond">Syarat: \(I\) tidak berubah terhadap waktu</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(I = \frac{\Delta Q}{\Delta t} \iff \Delta Q = I\,\Delta t\)</span><span class="child-note">Menghitung total muatan atau jumlah elektron \(N = \Delta Q / e\).</span></div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head"><span class="branch-title">2. Model Mikroskopis Pembawa Muatan</span><span class="branch-cond">Syarat: \(n, v_d, A\) seragam</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(dq = n\,e\,(A\,v_d\,dt) \implies I = n\,e\,v_d\,A\)</span><span class="child-note">Jumlah partikel dalam volume tabung \(dV = A\,v_d\,dt\) dikali muatan \(e\).</span></div>
+                    </div>
+                    <div class="branch-sub">
+                      <span class="sub-label">↳ Turunan Rapat Arus (Vektor):</span>
+                      <div class="sub-pills"><span class="sub-pill"><strong>Seragam</strong>: \(J = I/A = n e v_d\)</span><span class="sub-pill"><strong>Tak Seragam</strong>: \(I = \int \vec{J}\cdot d\vec{A}\)</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body"><strong>Jembatan Kalkulus Arus ↔ Muatan:</strong> Dalam waktu \(dt\), elektron bergerak sejauh \(dx = v_d\,dt\), menyapu volume silinder \(dV = A\,v_d\,dt\). Karena ada \(n\) elektron per satuan volume, muatan yang menembus penampang adalah:
+                    <div class="math-block">\[ dq = (n\,dV)\,e = n\,e\,A\,v_d\,dt \implies I = \frac{dq}{dt} = n\,e\,v_d\,A \]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body"><strong>Mencari Muatan saat Arus Berubah \(I(t)\):</strong> Balikkan turunan menggunakan integral tentu:
+                    <div class="math-block">\[ q(t_2) - q(t_1) = \int_{t_1}^{t_2} I(t)\,dt \]</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Rumus \(I = \Delta Q / \Delta t\) dan \(J = I/A\) hanya berlaku persis jika arus dan rapat arusnya seragam di seluruh penampang; untuk arus berubah terhadap waktu wajib memakai turunan/integral, dan \(e = 1{,}6\times 10^{-19}\text{ C}\).</div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow"><span>📝 Contoh Soal 2.1 — Kecepatan Hanyut &amp; Rapat Arus</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 21–22 &amp; Halliday Ed. 10 Bab 26</span></div>
+              <div class="example-problem">
+                Di dalam sebuah penghantar kawat berpenampang \(A = 1\text{ mm}^2\) terdapat \(n = 3\times 10^{21}\) elektron bebas per \(\text{m}^3\). Jika kawat dialiri arus listrik \(I = 12\text{ A}\), hitung: (a) kecepatan hanyut elektron \(v_d\), dan (b) rapat arusnya \(J\)!
+              </div>
+              <div class="solution-steps">
+                <p><strong>1. Ubah satuan ke SI:</strong> \(A = 1\text{ mm}^2 = 10^{-6}\text{ m}^2\), muatan elektron \(e = 1{,}6\times 10^{-19}\text{ C}\).</p>
+                <p><strong>2. Cari kecepatan hanyut \(v_d\) dari \(I = n\,e\,v_d\,A\):</strong></p>
+                <div class="math-block">\[ 12 = (3\times 10^{21})(1{,}6\times 10^{-19})\,v_d\,(10^{-6}) = 4{,}8\times 10^{-4}\,v_d \]</div>
+                <div class="math-block">\[ v_d = \frac{12}{4{,}8\times 10^{-4}} = 25\times 10^3\text{ m/s} = 2{,}5\times 10^4\text{ m/s} \]</div>
+                <p><strong>3. Cari rapat arus \(J\):</strong></p>
+                <div class="math-block">\[ J = n\,e\,v_d = (3\times 10^{21})(1{,}6\times 10^{-19})(25\times 10^3) = 12\times 10^6\text{ A/m}^2 = \frac{I}{A} = \frac{12}{10^{-6}} \]</div>
+                <span class="sanity-check">✓ Sanity Check: Nilai \(J = 12\times 10^6\text{ A/m}^2\) konsisten antara cara mikroskopis (\(n e v_d\)) dan makroskopis (\(I/A\)). Di logam tembaga asli (\(n \approx 8{,}5\times 10^{28}\text{ m}^{-3}\)), \(v_d\) jauh lebih lambat (\(\sim 10^{-4}\text{ m/s}\)); angka soal besar karena \(n\) di soal setara bahan semikonduktor encer.</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell">
+            <div class="cornell-header"><span>📌 Pemantik Cornell</span><span>Klik untuk uji diri</span></div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Jika di kawat tembaga elektron merangkak kurang dari 1 mm/detik, kok lampu langsung menyala seketika saat sakelar ditekan?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Yang merambat mendekati kecepatan cahaya (\(c\)) adalah <strong>medan listrik (sinyal dorongan)</strong> di sepanjang kawat, bukan elektronnya. Begitu sakelar ditutup, semua elektron bebas di filamen lampu terdorong serempak—mirip selang yang sudah penuh air langsung menyembur saat keran dibuka.</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Apakah kawat yang sedang dialiri arus 12 A menjadi bermuatan negatif karena banyak elektron lewat?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Tidak! Muatan bersih kawat tetap <strong>nol (netral)</strong>. Setiap 1 elektron yang masuk ke segmen kawat pada saat yang sama mendorong 1 elektron keluar di ujung lain, sehingga jumlah total elektron selalu pas menyeimbangi muatan inti ion positif.</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Mengapa dua utas kawat yang menghubungkan kedua terminal lampu ke kutub (+) baterai membuat rangkaian tetap mati?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Karena kedua ujung lampu berada pada <strong>potensial yang sama (\(\Delta V = 0\))</strong>. Tanpa beda potensial (lereng), tidak ada gaya pendorong bersih untuk menggerakkan muatan melewati filamen.</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Bagaimana cara cepat membedakan simbol baterai dan simbol kapasitor di skema rangkaian?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> <strong>Baterai</strong> punya dua garis yang panjangnya <em>berbeda</em> (garis panjang = kutub positif, garis pendek tebal = kutub negatif), sedangkan <strong>kapasitor</strong> pelat sejajar punya dua garis yang panjangnya <em>sama persis</em>.</p></div>
+            </article>
+            <div class="cornell-keywords"><strong>Kata Kunci 2.1:</strong> Arus \(dq/dt\), Ampere, Kecepatan Hanyut \(v_d\), Rapat Arus \(J\), Sirkuit Tertutup, Net Charge = 0.</div>
+          </aside>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SUBBAB 2.2 -->
+        <!-- ============================================================== -->
+        <section class="subbab-row" id="subbab-2" data-subbab="2.2 Hukum Ohm, Resistivitas Bahan &amp; Pengaruh Suhu">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">2.2</span>
+              <h2>Hukum Ohm, Resistivitas Bahan &amp; Pengaruh Suhu</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <p>
+                Bayangkan air mengalir di dalam pipa yang penuh kerikil. Semakin besar selisih tekanan air di kedua ujung pipa (<strong>beda potensial \(V\)</strong>), semakin deras debit air yang lewat (<strong>arus \(I\)</strong>). Hambatan (<strong>resistansi \(R\)</strong>) adalah ukuran seberapa susah arus lewat: makin <strong>panjang</strong> pipanya (\(L\)) kerikil yang ditabrak makin banyak; makin <strong>lebar</strong> penampangnya (\(A\)) jalan alternatif makin luas; dan jenis kerikilnya adalah sifat alami bahan bernama <strong>hambat jenis (\(\rho\))</strong>.
+              </p>
+              <p>
+                Apa jadinya jika pipa kawat dipanaskan? Atom-atom kisi logam bergetar lebih liar sehingga elektron lebih sering bertumbukan—akibatnya <strong>hambat jenis logam naik seiring naiknya suhu</strong>! Catatan fisika penting dari Halliday: \(R \equiv V/I\) adalah <em>definisi umum hambatan</em> (berlaku kapan saja), sedangkan <strong>Hukum Ohm</strong> berlaku khusus bila \(R\) <em>konstan</em> (grafik \(I\) vs \(V\) berupa garis lurus) seperti pada resistor logam bersuhu tetap.
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow"><span>📌 Rumus Dasar (Akar Konsep)</span><span class="card-tag">Wajib Hafal Akarnya</span></div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ I = \frac{V_A - V_B}{R} \iff V = I\,R \]</div>
+                  <p class="formula-caption">Hukum Ohm makroskopis (\(1\ \Omega = 1\text{ V/A}\)); arus mengalir dari potensial tinggi \(V_A\) ke rendah \(V_B\).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ R = \rho\frac{L}{A}, \qquad \rho(T) = \rho_0(1 + \alpha\,\Delta T) \]</div>
+                  <p class="formula-caption">Resistansi geometri kawat (\(\rho\) dalam \(\Omega\cdot\text{m}\)) dan perubahan terhadap suhu (\(\Delta T = T - T_0\)).</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span class="visual-title">📏 Geometri Penghantar, Grafik Ohmik vs Non-Ohmik &amp; Efek Suhu</span>
+                <span class="visual-badge">Diagram SVG</span>
+              </div>
+              <svg class="svg-diagram" viewBox="0 0 580 230" role="img" aria-label="Diagram kawat dengan beda potensial VA-VB, grafik I vs V ohmik dan non-ohmik, serta grafik resistivitas terhadap suhu">
+                <defs>
+                  <marker id="m-22-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+                  </marker>
+                  <marker id="m-22-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                  </marker>
+                </defs>
+                <!-- Panel kiri: Kawat L, A, rho -->
+                <rect x="12" y="10" width="232" height="210" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="128" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Hambatan Batang Konduktor</text>
+                <rect x="52" y="68" width="152" height="44" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.6" />
+                <ellipse cx="204" cy="90" rx="8" ry="22" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" />
+                <circle cx="52" cy="90" r="3.5" fill="#e11d48" />
+                <text x="36" y="94" font-size="11" font-weight="700" fill="#e11d48">A</text>
+                <text x="48" y="59" font-size="10" font-weight="700" fill="#0f766e">V_A</text>
+                <circle cx="204" cy="90" r="3.5" fill="#0284c7" />
+                <text x="218" y="94" font-size="11" font-weight="700" fill="#0284c7">B</text>
+                <text x="196" y="59" font-size="10" font-weight="700" fill="#0284c7">V_B</text>
+                <line x1="90" y1="90" x2="165" y2="90" stroke="#e11d48" stroke-width="2" marker-end="url(#m-22-arrow)" />
+                <text x="128" y="83" font-size="10.5" font-weight="700" text-anchor="middle" fill="#e11d48">I (V_A &gt; V_B)</text>
+                <text x="128" y="103" font-size="10" text-anchor="middle" fill="#334155">bahan ρ</text>
+                <line x1="52" y1="130" x2="204" y2="130" stroke="#475569" stroke-width="1.2" />
+                <line x1="52" y1="125" x2="52" y2="135" stroke="#475569" stroke-width="1.2" />
+                <line x1="204" y1="125" x2="204" y2="135" stroke="#475569" stroke-width="1.2" />
+                <text x="128" y="146" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">Panjang L, Luas A</text>
+                <text x="128" y="176" font-size="11" font-weight="700" text-anchor="middle" fill="#6d28d9">R = ρ (L / A)</text>
+                <text x="128" y="196" font-size="9.5" text-anchor="middle" fill="#475569">Makin panjang → R naik</text>
+                <text x="128" y="209" font-size="9.5" text-anchor="middle" fill="#475569">Makin tebal (A besar) → R turun</text>
+
+                <!-- Panel tengah: Grafik I vs V -->
+                <rect x="254" y="10" width="156" height="210" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="332" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Kurva I vs V</text>
+                <line x1="276" y1="185" x2="276" y2="48" stroke="#334155" stroke-width="1.5" marker-end="url(#m-22-axis)" />
+                <line x1="276" y1="185" x2="394" y2="185" stroke="#334155" stroke-width="1.5" marker-end="url(#m-22-axis)" />
+                <text x="272" y="44" font-size="10.5" font-weight="700" fill="#334155">I</text>
+                <text x="396" y="196" font-size="10.5" font-weight="700" fill="#334155">V</text>
+                <!-- Garis Ohmik -->
+                <line x1="276" y1="185" x2="385" y2="75" stroke="#0f766e" stroke-width="2.2" />
+                <text x="338" y="72" font-size="9.5" font-weight="700" fill="#0f766e">Ohmik (R tetap)</text>
+                <!-- Kurva Non-ohmik -->
+                <path d="M 276 185 Q 340 176 385 102" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 3" />
+                <text x="348" y="155" font-size="9.5" font-weight="700" fill="#e11d48">Non-ohmik</text>
+                <text x="348" y="167" font-size="8.5" fill="#be123c">(mis. dioda/filamen)</text>
+
+                <!-- Panel kanan: Grafik rho vs T -->
+                <rect x="420" y="10" width="148" height="210" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="494" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Logam: ρ vs Suhu</text>
+                <line x1="444" y1="185" x2="444" y2="48" stroke="#334155" stroke-width="1.5" marker-end="url(#m-22-axis)" />
+                <line x1="436" y1="185" x2="554" y2="185" stroke="#334155" stroke-width="1.5" marker-end="url(#m-22-axis)" />
+                <text x="441" y="44" font-size="10.5" font-weight="700" fill="#334155">ρ</text>
+                <text x="545" y="198" font-size="10" font-weight="700" fill="#334155">T (°C)</text>
+                <path d="M 444 150 Q 495 144 544 74" fill="none" stroke="#7c3aed" stroke-width="2.2" />
+                <circle cx="444" cy="150" r="3" fill="#7c3aed" />
+                <text x="431" y="154" font-size="9.5" font-weight="700" fill="#7c3aed">ρ₀</text>
+                <text x="502" y="166" font-size="9" text-anchor="middle" fill="#475569">Rentang moderat:</text>
+                <text x="502" y="177" font-size="9" font-weight="700" text-anchor="middle" fill="#6d28d9">R(T) ≈ R₀(1 + αΔT)</text>
+              </svg>
+              <figcaption>Gambar 2.2: Bentuk fisis hambatan kawat, pembeda bahan Ohmik vs Non-ohmik, dan ketergantungan hambat jenis logam terhadap suhu.</figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow"><span>🌳 Peta Turunan: Rantai Lokal ↔ Makroskopis &amp; Cabang Rumus</span><span class="card-tag">Induk → Bawahnya</span></div>
+              <div class="deriv-chain">
+                <div class="chain-node"><span class="chain-label">Ohm Lokal</span><span class="chain-sym">\(\vec{E} = \rho\,\vec{J}\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ \(V = EL,\ I = JA\)</span>
+                  <span class="chain-op is-int">← \(E = V/L,\ J = I/A\)</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Ohm Makro</span><span class="chain-sym">\(V = I\left(\rho\frac{L}{A}\right)\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ definisi \(R\)</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Resistansi</span><span class="chain-sym">\(R = \rho\frac{L}{A}\)</span></div>
+              </div>
+
+              <div class="formula-tree">
+                <div class="tree-root"><span class="tree-badge">🌱 Akar Bahan &amp; Medan</span><span class="tree-root-math">\( \vec{E} = \rho\,\vec{J} \quad (\text{dengan } \sigma = 1/\rho) \)</span></div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head"><span class="branch-title">1. Hukum Ohm Makroskopis</span><span class="branch-cond">Syarat: Bahan Ohmik, \(T\) tetap</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(I = \frac{V_A - V_B}{R} \iff R = \frac{V}{I}\)</span><span class="child-note">Rasio \(V/I\) tetap konstan; beda potensial turun searah arus.</span></div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head"><span class="branch-title">2. Geometri Kawat &amp; Penarikan Ulang</span><span class="branch-cond">Syarat: Bahan homogen</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(R = \rho\frac{L}{A}\)</span><span class="child-note">Dengan penampang lingkaran \(A = \pi r^2 = \frac{1}{4}\pi d^2\).</span></div>
+                    </div>
+                    <div class="branch-sub">
+                      <span class="sub-label">↳ Kawat ditarik menjadi \(k L\) (volume \(A L\) konstan):</span>
+                      <div class="sub-pills"><span class="sub-pill"><strong>Luas menyusut</strong>: \(A' = A/k\)</span><span class="sub-pill"><strong>Hambatan</strong>: \(R' = k^2 R\)</span></div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head"><span class="branch-title">3. Ketergantungan Suhu</span><span class="branch-cond">Syarat: Perubahan suhu tidak ekstrem</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(R(T) = R_0\,[1 + \alpha\,(T - T_0)]\)</span><span class="child-note">Logam punya \(\alpha \gt 0\) (dipanaskan → \(R\) naik); semikonduktor punya \(\alpha \lt 0\).</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body"><strong>Menghubungkan Mikroskopis ke Makroskopis:</strong> Untuk batang kawat homogen panjang \(L\) dan luas \(A\), medan listrik seragam adalah \(E = V/L\) dan rapat arus adalah \(J = I/A\). Substitusikan ke \(\vec{E} = \rho\vec{J}\):
+                    <div class="math-block">\[ \frac{V}{L} = \rho\,\frac{I}{A} \implies V = I\,\left(\rho\frac{L}{A}\right) = I\,R \]</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> (1) \(R\) pada komponen ohmik <em>tidak</em> berubah saat \(V\) dinaikkan, yang berubah justru \(I\)-nya. (2) Jangan gunakan \(R = \rho L/A\) pada arah penampang yang tidak seragam tanpa integrasi \(dR = \rho\,dx/A(x)\).</div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow"><span>📝 Contoh Soal 2.2a &amp; 2.2b — Amper-Voltmeter &amp; Geometri Kawat</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 24–28</span></div>
+              <div class="example-problem">
+                <p><strong>(a) Metode Amper-Voltmeter (Hal. 24–25):</strong> Sebuah resistor diukur dengan amperemeter seri yang terbaca \(I = 0{,}3\text{ A}\) dan voltmeter paralel yang terbaca \(V = 1{,}5\text{ V}\). Hitung besar hambatan \(R\).</p>
+                <p><strong>(b) Perbandingan Kawat Aluminium vs Besi (Hal. 27–28):</strong> Sebatang aluminium panjangnya \(L_{\text{Al}} = 2{,}5\text{ m}\), penampang \(A_{\text{Al}} = 5\text{ cm}^2\), dengan hambat jenis \(\rho_{\text{Al}} = 2{,}63\times 10^{-8}\ \Omega\cdot\text{m}\). Jika hambatan aluminium sama dengan hambatan sepotong kawat besi berdiameter \(d = 15\text{ mm}\) (\(\rho_{\text{Fe}} = 10\times 10^{-8}\ \Omega\cdot\text{m}\)), berapakah panjang kawat besi \(L_{\text{Fe}}\)?</p>
+              </div>
+              <div class="solution-steps">
+                <p><strong>Penyelesaian (a):</strong></p>
+                <div class="math-block">\[ R = \frac{V}{I} = \frac{1{,}5\text{ V}}{0{,}3\text{ A}} = 5\ \Omega \]</div>
+                <p><strong>Penyelesaian (b):</strong></p>
+                <p>1. Hitung hambatan batang aluminium (\(A_{\text{Al}} = 5\text{ cm}^2 = 5\times 10^{-4}\text{ m}^2\)):</p>
+                <div class="math-block">\[ R_{\text{Al}} = \rho_{\text{Al}}\frac{L_{\text{Al}}}{A_{\text{Al}}} = 2{,}63\times 10^{-8}\cdot\frac{2{,}5}{5\times 10^{-4}} = 13{,}15\times 10^{-5}\ \Omega \]</div>
+                <p>2. Hitung luas penampang kawat besi (\(r = \frac{1}{2}\cdot 15\text{ mm} = 7{,}5\times 10^{-3}\text{ m}\), dengan \(\pi \approx 3{,}14\)):</p>
+                <div class="math-block">\[ A_{\text{Fe}} = \pi\,r^2 = 3{,}14\,(7{,}5\times 10^{-3})^2 = 176{,}625\times 10^{-6}\text{ m}^2 \]</div>
+                <p>3. Samakan \(R_{\text{Fe}} = R_{\text{Al}}\) untuk memperoleh \(L_{\text{Fe}}\):</p>
+                <div class="math-block">\[ 13{,}15\times 10^{-5} = 10\times 10^{-8}\cdot\frac{L_{\text{Fe}}}{176{,}625\times 10^{-6}} \implies L_{\text{Fe}} = \frac{13{,}15\times 10^{-5}\cdot 176{,}625\times 10^{-6}}{10\times 10^{-8}} \approx 0{,}2323\text{ m} = 23{,}23\text{ cm} \]</div>
+                <span class="sanity-check">✓ Sanity Check: Hambat jenis besi \(\approx 3{,}8\times\) lebih besar dari Al, sedangkan penampang besi hanya \(\approx 0{,}353\times\) penampang Al; karena itu agar \(R\) sama, kawat besi wajib sekitar \(3{,}8 / 0{,}353 \approx 10{,}8\times\) lebih pendek (\(2{,}5\text{ m} / 10{,}8 \approx 23{,}2\text{ cm}\)). Cocok tepat!</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell">
+            <div class="cornell-header"><span>📌 Pemantik Cornell</span><span>Klik untuk uji diri</span></div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Jika tegangan pada resistor ohmik \(10\ \Omega\) dinaikkan dua kali lipat, apakah nilai \(R\)-nya berubah?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> <strong>Tidak!</strong> Hambatan \(R = \rho L/A\) ditentukan oleh bahan dan ukuran kawat (selama suhu konstan). Yang ikut naik dua kali lipat adalah arusnya (\(I\)), bukan \(R\)-nya.</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Sebatang kawat hambatan \(R\) ditarik hingga panjangnya menjadi \(2L\) tanpa ada massa yang terbuang. Berapa hambatan barunya?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Menjadi <strong>\(4R\)</strong>! Karena volume \(V = A L\) tetap, jika \(L\) digandakan maka penampang \(A\) menyempit jadi \(\frac{1}{2}A\). Jadi \(R' = \rho \frac{2L}{A/2} = 4\rho\frac{L}{A} = 4R\).</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Mengapa naiknya suhu membuat hambatan logam naik, tetapi pada semikonduktor justru sering turun?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Pada logam, jumlah elektron bebas sudah penuh dan tetap, sehingga suhu tinggi hanya memperbanyak tabrakan (\(\alpha \gt 0\)). Pada semikonduktor, panas justru melepaskan jauh lebih banyak elektron bebas (\(n\) melonjak drastis), mengalahkan efek tabrakan (\(\alpha \lt 0\)).</p></div>
+            </article>
+            <div class="cornell-keywords"><strong>Kata Kunci 2.2:</strong> Hukum Ohm, Resistivitas \(\rho\), Ohmik vs Non-Ohmik, Volume Tetap \(R \propto L^2\), Koefisien Suhu \(\alpha\).</div>
+          </aside>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SUBBAB 2.3 -->
+        <!-- ============================================================== -->
+        <section class="subbab-row" id="subbab-3" data-subbab="2.3 Rangkaian Seri, Paralel &amp; Perbandingan Terang Lampu">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">2.3</span>
+              <h2>Rangkaian Seri, Paralel &amp; Perbandingan Terang Lampu</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <p>
+                Bayangkan antrean mobil di gerbang tol:
+                <br>• <strong>Rangkaian Seri</strong> ibarat <strong>satu lajur jalan dengan banyak gerbang tol berurutan</strong>. Semua mobil yang sama harus melewati tiap gerbang satu per satu—akibatnya <strong>arusnya sama di mana-mana</strong> (\(I = I_1 = I_2 = I_3\)), hambatannya menumpuk makin besar (\(R_s = R_1 + R_2 + R_3\)), dan total tenaga baterai terbagi habis di sepanjang jalan (\(V = V_1 + V_2 + V_3\)), seperti pemain ski yang turun bertahap dari puncak \(e \to a \to b \to c\) lalu diangkat kembali oleh lift baterai \(d \to e\).
+                <br>• <strong>Rangkaian Paralel</strong> ibarat membuka <strong>beberapa gerbang tol berdampingan</strong>. Setiap jalur langsung menyentuh ujung baterai yang sama, sehingga <strong>beda potensialnya sama</strong> (\(V = V_1 = V_2 = V_3\); <em>catatan koreksi typo slide hal. 30</em>: yang sama adalah beda potensial masing-masing cabang \(V_{AB}\), bukan \(V_A = V_B\)) dan arusnya terbagi (\(I = I_1 + I_2 + I_3\)). Karena jalur makin banyak, hambatan totalnya malah <strong>lebih kecil daripada resistor terkecil</strong>!
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow"><span>📌 Rumus Dasar &amp; Perbandingan Terang Lampu</span><span class="card-tag">Seri vs Paralel</span></div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ R_s = R_1 + R_2 + R_3, \quad V_1 : V_2 : V_3 = R_1 : R_2 : R_3 \]</div>
+                  <p class="formula-caption"><strong>Seri:</strong> Arus sama (\(I = I_1 = I_2\)); tegangan terbagi proporsional terhadap \(R\).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ \frac{1}{R_p} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3}, \quad I_1 : I_2 : I_3 = \frac{1}{R_1} : \frac{1}{R_2} : \frac{1}{R_3} \]</div>
+                  <p class="formula-caption"><strong>Paralel:</strong> Tegangan cabang sama (\(V = V_1 = V_2\)); arus memilih jalan lebih lancar (\(R\) kecil).</p>
+                </div>
+              </div>
+              <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:0.9rem;">
+                <thead>
+                  <tr style="background:rgba(225,29,72,0.08);text-align:left;">
+                    <th style="padding:7px 10px;border-bottom:1px solid #fecdd3;">3 Lampu Identik (\(R\)) pada Baterai \(V\)</th>
+                    <th style="padding:7px 10px;border-bottom:1px solid #fecdd3;">Susunan Seri</th>
+                    <th style="padding:7px 10px;border-bottom:1px solid #fecdd3;">Susunan Paralel</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding:6px 10px;border-bottom:1px solid #f1f5f9;">Hambatan Total (\(R_{\text{eq}}\))</td>
+                    <td style="padding:6px 10px;border-bottom:1px solid #f1f5f9;">\(3R\) (lebih besar)</td>
+                    <td style="padding:6px 10px;border-bottom:1px solid #f1f5f9;">\(R/3\) (lebih kecil)</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px 10px;border-bottom:1px solid #f1f5f9;">Arus Total (\(I_{\text{net}}\)) &amp; Tiap Lampu (\(I_1\))</td>
+                    <td style="padding:6px 10px;border-bottom:1px solid #f1f5f9;">\(I_{\text{net}} = I_1 = \frac{V}{3R}\)</td>
+                    <td style="padding:6px 10px;border-bottom:1px solid #f1f5f9;">\(I_{\text{net}} = \frac{3V}{R},\ I_1 = \frac{V}{R}\)</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px 10px;">Daya Total (\(P_{\text{net}}\)) &amp; Terang 1 Lampu (\(P_1\))</td>
+                    <td style="padding:6px 10px;">\(P_{\text{net}} = \frac{V^2}{3R},\ P_1 = \frac{V^2}{9R}\)</td>
+                    <td style="padding:6px 10px;">\(P_{\text{net}} = \frac{3V^2}{R},\ P_1 = \frac{V^2}{R}\) (<strong>9× lebih terang!</strong>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span class="visual-title">🪜 Rangkaian Tangga Seri–Paralel &amp; Profil Jatuh Potensial Seri</span>
+                <span class="visual-badge">Diagram SVG</span>
+              </div>
+              <svg class="svg-diagram" viewBox="0 0 580 235" role="img" aria-label="Diagram rangkaian tangga seri-paralel dari slide kuliah dan grafik penurunan potensial">
+                <defs>
+                  <marker id="m-23-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+                  </marker>
+                  <marker id="m-23-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Bagian atas: Rangkaian Tangga PPT Hal 31-32 -->
+                <rect x="10" y="8" width="560" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="22" y="24" font-size="10.5" font-weight="700" fill="#0f172a">Rangkaian Tangga (Contoh 2.3b): Reduksi dari KANAN ke KIRI</text>
+                <!-- Rel atas dan bawah -->
+                <text x="18" y="51" font-size="11" font-weight="700" fill="#0f172a">A</text>
+                <text x="18" y="106" font-size="11" font-weight="700" fill="#0f172a">B</text>
+                <line x1="30" y1="47" x2="485" y2="47" stroke="#334155" stroke-width="1.6" />
+                <line x1="30" y1="102" x2="485" y2="102" stroke="#334155" stroke-width="1.6" />
+                <!-- Cabang vertikal: x = 112 (5Ω), 198 (8Ω), 284 (9Ω), 370 (6Ω), 456 (4Ω) -->
+                <line x1="112" y1="47" x2="112" y2="102" stroke="#334155" stroke-width="1.6" />
+                <line x1="198" y1="47" x2="198" y2="102" stroke="#334155" stroke-width="1.6" />
+                <line x1="284" y1="47" x2="284" y2="102" stroke="#334155" stroke-width="1.6" />
+                <line x1="370" y1="47" x2="370" y2="102" stroke="#334155" stroke-width="1.6" />
+                <line x1="456" y1="47" x2="456" y2="102" stroke="#334155" stroke-width="1.6" />
+                <!-- Kotak resistor atas -->
+                <rect x="52" y="40" width="38" height="14" rx="2" fill="#e0e7ff" stroke="#4338ca" /><text x="71" y="50" font-size="9" font-weight="700" text-anchor="middle" fill="#1e1b4b">4Ω</text>
+                <rect x="136" y="40" width="38" height="14" rx="2" fill="#dcfce7" stroke="#15803d" /><text x="155" y="50" font-size="9" font-weight="700" text-anchor="middle" fill="#14532d">10Ω</text>
+                <rect x="222" y="40" width="38" height="14" rx="2" fill="#dcfce7" stroke="#15803d" /><text x="241" y="50" font-size="9" font-weight="700" text-anchor="middle" fill="#14532d">6Ω</text>
+                <rect x="308" y="40" width="38" height="14" rx="2" fill="#ffedd5" stroke="#c2410c" /><text x="327" y="50" font-size="9" font-weight="700" text-anchor="middle" fill="#7c2d12">7Ω</text>
+                <rect x="394" y="40" width="38" height="14" rx="2" fill="#fef9c3" stroke="#a16207" /><text x="413" y="50" font-size="9" font-weight="700" text-anchor="middle" fill="#713f12">5Ω</text>
+                <!-- Ujung terbuka kanan atas (dicoret) -->
+                <rect x="492" y="40" width="38" height="14" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3 2" /><text x="511" y="50" font-size="9" font-weight="700" text-anchor="middle" fill="#991b1b">5Ω (×)</text>
+                <line x1="485" y1="47" x2="492" y2="47" stroke="#dc2626" stroke-width="1.4" />
+                <line x1="530" y1="47" x2="545" y2="47" stroke="#dc2626" stroke-width="1.4" />
+
+                <!-- Kotak resistor bawah -->
+                <rect x="52" y="95" width="38" height="14" rx="2" fill="#e0e7ff" stroke="#4338ca" /><text x="71" y="105" font-size="9" font-weight="700" text-anchor="middle" fill="#1e1b4b">2Ω</text>
+                <rect x="136" y="95" width="38" height="14" rx="2" fill="#dcfce7" stroke="#15803d" /><text x="155" y="105" font-size="9" font-weight="700" text-anchor="middle" fill="#14532d">4Ω</text>
+                <rect x="222" y="95" width="38" height="14" rx="2" fill="#dcfce7" stroke="#15803d" /><text x="241" y="105" font-size="9" font-weight="700" text-anchor="middle" fill="#14532d">12Ω</text>
+                <rect x="308" y="95" width="38" height="14" rx="2" fill="#ffedd5" stroke="#c2410c" /><text x="327" y="105" font-size="9" font-weight="700" text-anchor="middle" fill="#7c2d12">7Ω</text>
+                <rect x="394" y="95" width="38" height="14" rx="2" fill="#fef9c3" stroke="#a16207" /><text x="413" y="105" font-size="9" font-weight="700" text-anchor="middle" fill="#713f12">3Ω</text>
+                <!-- Ujung terbuka kanan bawah (dicoret) -->
+                <rect x="492" y="95" width="38" height="14" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3 2" /><text x="511" y="105" font-size="9" font-weight="700" text-anchor="middle" fill="#991b1b">3Ω (×)</text>
+                <line x1="485" y1="102" x2="492" y2="102" stroke="#dc2626" stroke-width="1.4" />
+                <line x1="530" y1="102" x2="545" y2="102" stroke="#dc2626" stroke-width="1.4" />
+                <text x="518" y="77" font-size="9" font-weight="700" text-anchor="middle" fill="#b91c1c">Ujung terbuka</text>
+                <text x="518" y="88" font-size="9" font-weight="700" text-anchor="middle" fill="#b91c1c">I = 0 (buang)</text>
+
+                <!-- Label vertikal -->
+                <rect x="99" y="64" width="26" height="21" rx="2" fill="#f3e8ff" stroke="#7c3aed" /><text x="112" y="78" font-size="9" font-weight="700" text-anchor="middle" fill="#4c1d95">5Ω</text>
+                <rect x="185" y="64" width="26" height="21" rx="2" fill="#fce7f3" stroke="#be185d" /><text x="198" y="78" font-size="9" font-weight="700" text-anchor="middle" fill="#831843">8Ω</text>
+                <rect x="271" y="64" width="26" height="21" rx="2" fill="#ccfbf1" stroke="#0f766e" /><text x="284" y="78" font-size="9" font-weight="700" text-anchor="middle" fill="#134e4a">9Ω</text>
+                <rect x="357" y="64" width="26" height="21" rx="2" fill="#e0f2fe" stroke="#0369a1" /><text x="370" y="78" font-size="9" font-weight="700" text-anchor="middle" fill="#0c4a6e">6Ω</text>
+                <rect x="443" y="64" width="26" height="21" rx="2" fill="#fef9c3" stroke="#a16207" /><text x="456" y="78" font-size="9" font-weight="700" text-anchor="middle" fill="#713f12">4Ω</text>
+                <line x1="462" y1="122" x2="112" y2="122" stroke="#0f766e" stroke-width="1.6" marker-end="url(#m-23-teal)" />
+                <text x="287" y="119" font-size="9" font-weight="700" text-anchor="middle" fill="#0f766e">Arah reduksi seri-paralel</text>
+
+                <!-- Panel bawah: Profil Potensial Bukit Ski (Hal. 9) -->
+                <rect x="10" y="138" width="560" height="90" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2" />
+                <text x="22" y="154" font-size="10.5" font-weight="700" fill="#881337">Profil Penurunan Potensial Seri (Slide Hal. 9: 12,0 V → 400 Ω + 290 Ω)</text>
+                <!-- Sumbu grafik -->
+                <line x1="58" y1="212" x2="58" y2="162" stroke="#334155" stroke-width="1.3" />
+                <line x1="58" y1="212" x2="538" y2="212" stroke="#334155" stroke-width="1.3" />
+                <text x="38" y="172" font-size="9" font-weight="700" fill="#334155">12 V</text>
+                <text x="34" y="196" font-size="9" font-weight="700" fill="#334155">5,2 V</text>
+                <text x="42" y="214" font-size="9" font-weight="700" fill="#334155">0 V</text>
+                <!-- Kurva potensial e-a-b-c-d-e -->
+                <polyline points="68,170 135,170 245,193 355,212 435,212 515,170" fill="none" stroke="#be123c" stroke-width="2.3" />
+                <line x1="58" y1="193" x2="245" y2="193" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2" />
+                <text x="68" y="223" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">e</text>
+                <text x="135" y="223" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">a</text>
+                <text x="245" y="223" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">b</text>
+                <text x="355" y="223" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">c</text>
+                <text x="435" y="223" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">d</text>
+                <text x="515" y="223" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">e</text>
+                <text x="190" y="178" font-size="9" font-weight="700" fill="#be123c">−6,8 V (400Ω)</text>
+                <text x="305" y="198" font-size="9" font-weight="700" fill="#be123c">−5,2 V (290Ω)</text>
+                <text x="486" y="192" font-size="9" font-weight="700" fill="#0f766e">+12 V</text>
+                <text x="492" y="203" font-size="8.5" fill="#0f766e">(Lift Baterai)</text>
+              </svg>
+              <figcaption>Gambar 2.3: Rangkaian tangga dengan ujung terbuka yang diabaikan dan profil potensial seri ("turun bukit" lewat resistor, "naik lift" di baterai).</figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow"><span>🌳 Peta Turunan: Kekekalan Muatan &amp; Energi → Rumus Ekivalen</span><span class="card-tag">Induk → Bawahnya</span></div>
+              <div class="deriv-chain">
+                <div class="chain-node"><span class="chain-label">Hukum Kekekalan</span><span class="chain-sym">Muatan &amp; Energi</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ gabung \(V = IR\)</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Cabang Seri</span><span class="chain-sym">\(R_s = \sum R_k\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-int">↔ dualitas paralel</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Cabang Paralel</span><span class="chain-sym">\(R_p^{-1} = \sum R_k^{-1}\)</span></div>
+              </div>
+
+              <div class="formula-tree">
+                <div class="tree-root"><span class="tree-badge">🌱 Akar Prinsip</span><span class="tree-root-math">\( qV = \sum qV_k \ (\text{Seri}) \quad \text{vs} \quad I = \sum I_k \ (\text{Paralel}) \)</span></div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head"><span class="branch-title">1. Rangkaian Seri</span><span class="branch-cond">Syarat: Tidak ada percabangan arus</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(I R_s = I R_1 + I R_2 + \dots \implies R_s = R_1 + R_2 + \dots\)</span><span class="child-note">Untuk \(n\) resistor identik \(R\): \(R_s = nR\).</span></div>
+                    </div>
+                    <div class="branch-sub">
+                      <span class="sub-label">↳ Pembagi Tegangan (Voltage Divider):</span>
+                      <div class="sub-pills"><span class="sub-pill">\(V_k = \frac{R_k}{R_s}\,V_{\text{total}}\)</span></div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head"><span class="branch-title">2. Rangkaian Paralel</span><span class="branch-cond">Syarat: Kedua ujung terhubung ke simpul sama</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(\frac{V}{R_p} = \frac{V}{R_1} + \frac{V}{R_2} + \dots \implies \frac{1}{R_p} = \sum \frac{1}{R_k}\)</span><span class="child-note">Khusus 2 resistor: \(R_p = \frac{R_1 R_2}{R_1+R_2}\); untuk \(n\) identik: \(R_p = \frac{R}{n}\).</span></div>
+                    </div>
+                    <div class="branch-sub">
+                      <span class="sub-label">↳ Pembagi Arus (2 Cabang):</span>
+                      <div class="sub-pills"><span class="sub-pill">\(I_1 = \frac{R_2}{R_1+R_2}\,I_{\text{total}}\)</span><span class="sub-pill">\(I_2 = \frac{R_1}{R_1+R_2}\,I_{\text{total}}\)</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Aturan seri hanya berlaku jika <em>semua</em> arus dari satu resistor masuk 100% ke resistor berikutnya tanpa ada kabel bercabang di antaranya. Jangan lupa membalik hasil \(\frac{1}{R_p}\) untuk mendapatkan \(R_p\)!</div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow"><span>📝 Contoh Soal 2.3a &amp; 2.3b — Konsep Seri &amp; Rangkaian Tangga</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 17 &amp; Hal. 31–32</span></div>
+              <div class="example-problem">
+                <p><strong>(a) Problem-4 (Hal. 17):</strong> Jika beberapa resistor dirangkai seri, besaran manakah yang <em>pasti sama</em> untuk masing-masing resistor? (A) Arus yang melaluinya, (B) Beda potensialnya, (C) Resistansinya, atau (D) Disipasi dayanya?</p>
+                <p><strong>(b) Rangkaian Tangga Seri–Paralel (Hal. 31–32):</strong> Hitung hambatan pengganti antara titik \(A\) dan \(B\) pada rangkaian tangga pada Gambar 2.3 di atas!</p>
+              </div>
+              <div class="solution-steps">
+                <p><strong>Penyelesaian (a):</strong> Jawaban benar adalah <strong>(A) Arus yang melaluinya</strong>. Berdasarkan kekekalan muatan pada jalur tunggal tanpa cabang, \(I_1 = I_2 = I_3\). Sedangkan tegangan (\(V_k = I R_k\)) dan daya (\(P_k = I^2 R_k\)) hanya sama jika nilai resistansi masing-masing kebetulan sama.</p>
+                <p><strong>Penyelesaian (b):</strong> Ujung paling kanan (\(5\ \Omega\) atas dan \(3\ \Omega\) bawah) terputus (<em>open circuit</em>), sehingga arusnya nol dan dibuang. Reduksi bertahap dari <strong>kanan ke kiri</strong>:</p>
+                <div class="math-block">\[
+                  \begin{aligned}
+                  R_{s1} &= 5 + 4 + 3 = 12\ \Omega &\longrightarrow\quad R_{p1} &= 6 \parallel 12 = \frac{6\cdot 12}{6+12} = 4\ \Omega \\
+                  R_{s2} &= 7 + 4 + 7 = 18\ \Omega &\longrightarrow\quad R_{p2} &= 9 \parallel 18 = \frac{9\cdot 18}{9+18} = 6\ \Omega \\
+                  R_{s3} &= 6 + 6 + 12 = 24\ \Omega &\longrightarrow\quad R_{p3} &= 8 \parallel 24 = \frac{8\cdot 24}{8+24} = 6\ \Omega \\
+                  R_{s4} &= 10 + 6 + 4 = 20\ \Omega &\longrightarrow\quad R_{p4} &= 5 \parallel 20 = \frac{5\cdot 20}{5+20} = 4\ \Omega
+                  \end{aligned}
+                \]</div>
+                <div class="math-block">\[ R_{AB} = 4 + 4 + 2 = 10\ \Omega \]</div>
+                <span class="sanity-check">✓ Sanity Check: Di sebelah paling kiri, \(4\ \Omega\) dan \(2\ \Omega\) tersusun seri dengan cabang paralel \(5\ \Omega \parallel R_{\text{kanan}}\). Karena hasil paralel selalu lebih kecil dari \(5\ \Omega\), nilai \(R_{AB}\) wajib terletak antara \(4+2 = 6\ \Omega\) dan \(4+5+2 = 11\ \Omega\). Hasil \(10\ \Omega\) tepat di rentang itu!</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell">
+            <div class="cornell-header"><span>📌 Pemantik Cornell</span><span>Klik untuk uji diri</span></div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Jika kita menambahkan resistor \(100\ \Omega\) secara paralel dengan resistor \(2\ \Omega\), apakah hambatan totalnya naik atau turun?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> <strong>Turun!</strong> (\(R_p = \frac{200}{102} \approx 1{,}96\ \Omega \lt 2\ \Omega\)). Menambah jalur baru—seberapa pun sempitnya—selalu membuka kapasitas arus tambahan sehingga \(R_{\text{eq}}\) selalu lebih kecil dari komponen terkecilnya.</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Mengapa dua resistor di ujung kanan rangkaian tangga pada Soal 2.3b boleh dicoret tidak dihitung?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Karena ujungnya terbuka (tidak terhubung ke sirkuit tertutup mana pun). Muatan tidak bisa mengalir keluar ke udara, sehingga \(I = 0\) dan tegangan jatuh di kedua resistor itu juga nol.</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Mengapa stopkontak dan lampu di rumah dipasang paralel, bukan seri?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Dua alasan besar: (1) setiap alat mendapat tegangan penuh yang sama (\(220\text{ V}\)) sehingga lampu menyala terang maksimal, dan (2) jika satu lampu mati atau dicabut, jalur lain tetap menyala normal.</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Lampu paralel 9× lebih terang daripada seri untuk 3 lampu identik—apa konsekuensinya pada baterai?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Energi tidak datang gratis: daya yang disedot dari baterai juga <strong>9× lebih besar</strong> (\(3V^2/R\) vs \(V^2/3R\)), artinya baterai akan habis <strong>9× lebih cepat</strong>!</p></div>
+            </article>
+            <div class="cornell-keywords"><strong>Kata Kunci 2.3:</strong> Seri (\(R_s\)), Paralel (\(R_p\)), Pembagi Tegangan, Pembagi Arus, Rangkaian Tangga, Terang Lampu.</div>
+          </aside>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SUBBAB 2.4 -->
+        <!-- ============================================================== -->
+        <section class="subbab-row" id="subbab-4" data-subbab="2.4 Jembatan Wheatstone &amp; Transformasi Segitiga–Bintang (Δ → Y)">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">2.4</span>
+              <h2>Jembatan Wheatstone &amp; Transformasi Segitiga–Bintang (\(\Delta \to Y\))</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <p>
+                Terkadang resistor tersusun membentuk huruf <strong>H</strong> atau bentuk belah ketupat (<strong>rangkaian jembatan</strong>)—tidak murni seri dan tidak murni paralel! Analogi paling jernihnya: bayangkan dua parit air sejajar yang melandai turun, lalu di tengah-tengahnya digali parit penghubung (<strong>jembatan</strong>). Jika ketinggian air di kedua ujung jembatan persis sama (\(V_B = V_D\)), air di parit tengah <strong>diam sama sekali (\(I_G = 0\))</strong>! Kondisi ini disebut <strong>Jembatan Wheatstone setimbang</strong>, dan jembatan tengahnya boleh dicabut sehingga rangkaian langsung berubah menjadi seri-paralel sederhana.
+              </p>
+              <p>
+                Bagaimana kalau ketinggian kedua sisi <em>tidak</em> sama (tidak setimbang)? Jembatan tengah tidak boleh dicabut! Solusi cerdasnya adalah mengganti salah satu simpul segitiga (\(\Delta\)) dengan bentuk bintang tiga kaki (\(Y\)) yang secara kelistrikan identik dari ketiga terminal luarnya. Setelah diganti jadi \(Y\), rangkaian langsung terurai menjadi seri dan paralel biasa!
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow"><span>📌 Rumus Dasar (Wheatstone &amp; Segitiga–Bintang)</span><span class="card-tag">Strategi Jembatan</span></div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ R_1\,R_3 = R_x\,R_2 \implies R_x = \frac{R_1\,R_3}{R_2} \]</div>
+                  <p class="formula-caption"><strong>Syarat Setimbang (\(I_G = 0\)):</strong> Hasil kali silang resistor berseberangan sama besar.</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ R_A = \frac{R_1 R_2}{\sum R},\quad R_B = \frac{R_2 R_3}{\sum R},\quad R_C = \frac{R_1 R_3}{\sum R} \]</div>
+                  <p class="formula-caption"><strong>Transformasi \(\Delta \to Y\) (\(\sum R = R_1+R_2+R_3\)):</strong> Kaki bintang = hasil kali 2 sisi pengapit sudut dibagi jumlah ketiga sisi.</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span class="visual-title">💎 Skema Jembatan Wheatstone &amp; Pemetaan Sudut Segitiga–Bintang</span>
+                <span class="visual-badge">Diagram SVG</span>
+              </div>
+              <svg class="svg-diagram" viewBox="0 0 580 230" role="img" aria-label="Diagram Jembatan Wheatstone dan Transformasi Segitiga Bintang Delta ke Y">
+                <defs>
+                  <marker id="m-24-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Panel kiri: Jembatan Wheatstone -->
+                <rect x="12" y="10" width="276" height="210" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="150" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Jembatan Wheatstone (I_G = 0)</text>
+                <!-- Wajik A-B-C-D -->
+                <polygon points="62,110 150,50 238,110 150,170" fill="none" stroke="#334155" stroke-width="1.8" />
+                <line x1="150" y1="50" x2="150" y2="170" stroke="#e11d48" stroke-width="1.8" />
+                <circle cx="150" cy="110" r="14" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8" />
+                <text x="150" y="114" font-size="11" font-weight="700" text-anchor="middle" fill="#be123c">G</text>
+                <!-- Simpul A, B, C, D -->
+                <circle cx="62" cy="110" r="4" fill="#0f172a" /><text x="48" y="106" font-size="10.5" font-weight="700" fill="#0f172a">A</text>
+                <circle cx="150" cy="50" r="4" fill="#0f172a" /><text x="150" y="42" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f172a">B</text>
+                <circle cx="238" cy="110" r="4" fill="#0f172a" /><text x="249" y="106" font-size="10.5" font-weight="700" fill="#0f172a">C</text>
+                <circle cx="150" cy="170" r="4" fill="#0f172a" /><text x="150" y="185" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f172a">D</text>
+                <!-- Label R1, Rx, R2, R3 -->
+                <rect x="82" y="65" width="28" height="16" rx="3" fill="#e0f2fe" stroke="#0284c7" /><text x="96" y="77" font-size="10" font-weight="700" text-anchor="middle" fill="#0369a1">R₁</text>
+                <rect x="190" y="65" width="28" height="16" rx="3" fill="#fef3c7" stroke="#d97706" /><text x="204" y="77" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">Rₓ</text>
+                <rect x="82" y="138" width="28" height="16" rx="3" fill="#fef3c7" stroke="#d97706" /><text x="96" y="150" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">R₂</text>
+                <rect x="190" y="138" width="28" height="16" rx="3" fill="#e0f2fe" stroke="#0284c7" /><text x="204" y="150" font-size="10" font-weight="700" text-anchor="middle" fill="#0369a1">R₃</text>
+                <!-- Jalur baterai -->
+                <polyline points="62,110 34,110 34,200 266,200 266,110 238,110" fill="none" stroke="#475569" stroke-width="1.4" />
+                <text x="150" y="212" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">Setimbang (V_B = V_D): R₁·R₃ = Rₓ·R₂</text>
+
+                <!-- Panel kanan: Segitiga - Bintang -->
+                <rect x="298" y="10" width="270" height="210" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="433" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Transformasi Segitiga (Δ) → Bintang (Y)</text>
+                <!-- Segitiga luar -->
+                <polygon points="433,52 343,182 523,182" fill="none" stroke="#334155" stroke-width="2" />
+                <!-- Bintang dalam -->
+                <line x1="433" y1="52" x2="433" y2="132" stroke="#7c3aed" stroke-width="2.2" />
+                <line x1="343" y1="182" x2="433" y2="132" stroke="#0f766e" stroke-width="2.2" />
+                <line x1="523" y1="182" x2="433" y2="132" stroke="#e11d48" stroke-width="2.2" />
+                <circle cx="433" cy="132" r="5" fill="#0f172a" />
+                <circle cx="433" cy="52" r="4" fill="#0f172a" />
+                <circle cx="343" cy="182" r="4" fill="#0f172a" />
+                <circle cx="523" cy="182" r="4" fill="#0f172a" />
+                <!-- Label luar Δ -->
+                <text x="372" y="114" font-size="11" font-weight="700" fill="#334155">R₃</text>
+                <text x="488" y="114" font-size="11" font-weight="700" fill="#334155">R₂</text>
+                <text x="433" y="198" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">R₁</text>
+                <!-- Label dalam Y -->
+                <rect x="440" y="84" width="24" height="16" rx="3" fill="#f3e8ff" stroke="#7c3aed" /><text x="452" y="96" font-size="10" font-weight="700" text-anchor="middle" fill="#5b21b6">R_B</text>
+                <rect x="376" y="142" width="24" height="16" rx="3" fill="#ccfbf1" stroke="#0f766e" /><text x="388" y="154" font-size="10" font-weight="700" text-anchor="middle" fill="#115e59">R_C</text>
+                <rect x="466" y="142" width="24" height="16" rx="3" fill="#ffe4e6" stroke="#e11d48" /><text x="478" y="154" font-size="10" font-weight="700" text-anchor="middle" fill="#9f1239">R_A</text>
+                <text x="433" y="213" font-size="9.2" font-weight="700" text-anchor="middle" fill="#6d28d9">R_A mengapit R₁ &amp; R₂ | R_B mengapit R₂ &amp; R₃ | R_C mengapit R₁ &amp; R₃</text>
+              </svg>
+              <figcaption>Gambar 2.4: Jembatan Wheatstone dan pemetaan visual rumus Segitiga–Bintang (kalikan dua sisi yang mengapit kaki bintang tersebut).</figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow"><span>🌳 Peta Turunan: Pohon Keputusan Rangkaian Jembatan</span><span class="card-tag">Induk → Bawahnya</span></div>
+              <div class="deriv-chain">
+                <div class="chain-node"><span class="chain-label">Cek Jembatan</span><span class="chain-sym">\(R_1 R_3 \stackrel{?}{=} R_x R_2\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ sama: lepas tengah</span>
+                  <span class="chain-op is-int">→ beda: ubah \(\Delta \to Y\)</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Rangkaian Baru</span><span class="chain-sym">Seri &amp; Paralel</span></div>
+              </div>
+
+              <div class="formula-tree">
+                <div class="tree-root"><span class="tree-badge">🌱 Akar Kondisi</span><span class="tree-root-math">\( V_B = V_D \iff \frac{R_1}{R_1+R_x} = \frac{R_2}{R_2+R_3} \)</span></div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head"><span class="branch-title">1. Jembatan Setimbang</span><span class="branch-cond">Syarat: \(R_1 R_3 = R_2 R_x\)</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(I_G = 0 \implies R_{\text{eq}} = (R_1 + R_x) \parallel (R_2 + R_3)\)</span><span class="child-note">Resistor di tengah jembatan boleh langsung dicabut (seolah tidak ada).</span></div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head"><span class="branch-title">2. Jembatan Tak Setimbang (\(\Delta \to Y\))</span><span class="branch-cond">Syarat: \(R_1 R_3 \neq R_2 R_x\)</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(R_k = \frac{\text{sisi kiri}\cdot\text{sisi kanan}}{R_1 + R_2 + R_3}\)</span><span class="child-note">Hapus segitiga lama setelah 3 kaki bintang \(R_A, R_B, R_C\) terpasang.</span></div>
+                    </div>
+                    <div class="branch-sub">
+                      <span class="sub-label">↳ Kasus Segitiga Sama Sisi (\(R_1=R_2=R_3=R_\Delta\)):</span>
+                      <div class="sub-pills"><span class="sub-pill">\(R_A = R_B = R_C = \frac{R_\Delta}{3}\)</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> <em>Jangan pernah</em> menghapus resistor tengah jika \(R_1 R_3 \neq R_2 R_x\)! Selain itu, saat menggambar transformasi \(\Delta \to Y\), hapus segitiga aslinya agar komponen tidak terhitung ganda.</div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow"><span>📝 Contoh Soal 2.4a &amp; 2.4b — Jembatan Setimbang, Tak Setimbang &amp; Alat Ukur</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 34–35 &amp; Hal. 41–42</span></div>
+              <div class="example-problem">
+                <p><strong>(a) Dua Rangkaian Jembatan (Hal. 34–35):</strong> Hitung hambatan pengganti dari: (i) Jembatan atas \(12\ \Omega\) &amp; \(6\ \Omega\), bawah \(4\ \Omega\) &amp; \(2\ \Omega\), tengah \(10\ \Omega\); dan (ii) Jembatan kiri berbentuk segitiga \(6\ \Omega, 6\ \Omega, 6\ \Omega\) disambung kanan atas \(10\ \Omega\) serta kanan bawah \(2\ \Omega\).</p>
+                <p><strong>(b) Alat Ukur Wheatstone (Hal. 41–42):</strong> Hambatan tak diketahui \(R_x\) dipasang pada Jembatan Wheatstone bersama \(R_1 = 3\ \Omega,\ R_2 = 2\ \Omega,\ R_3 = 10\ \Omega\). Jika jarum galvanometer menunjukkan angka nol, hitung \(R_x\).</p>
+              </div>
+              <div class="solution-steps">
+                <p><strong>Penyelesaian (a.i):</strong> Cek silang: \(12 \times 2 = 24\) dan \(4 \times 6 = 24\) (<strong>sama → setimbang!</strong>). Resistor \(10\ \Omega\) di tengah dilepas:</p>
+                <div class="math-block">\[ R_{\text{atas}} = 12 + 6 = 18\ \Omega,\quad R_{\text{bawah}} = 4 + 2 = 6\ \Omega \implies R_p = \frac{18\cdot 6}{18+6} = 4{,}5\ \Omega \]</div>
+                <p><strong>Penyelesaian (a.ii):</strong> Cek silang: \(6 \times 2 = 12 \neq 6 \times 10 = 60\) (tak setimbang). Ubah segitiga kiri \((6,6,6)\) menjadi bintang \(Y\):</p>
+                <div class="math-block">\[ R_A = R_B = R_C = \frac{6\cdot 6}{6+6+6} = 2\ \Omega \]</div>
+                <p>Lalu \(R_B\) seri dengan \(10\ \Omega\) (\(R_{s1} = 2+10 = 12\ \Omega\)), \(R_C\) seri dengan \(2\ \Omega\) (\(R_{s2} = 2+2 = 4\ \Omega\)), keduanya diparalelkan, lalu diserikan dengan \(R_A\):</p>
+                <div class="math-block">\[ R_p = \frac{12\cdot 4}{12+4} = 3\ \Omega \implies R_{\text{eq}} = 3 + 2 = 5\ \Omega \]</div>
+                <p><strong>Penyelesaian (b):</strong> Karena \(I_G = 0\):</p>
+                <div class="math-block">\[ R_x\,R_2 = R_1\,R_3 \implies R_x = \frac{3\cdot 10}{2} = 15\ \Omega \]</div>
+                <span class="sanity-check">✓ Sanity Check: Pada (a.ii), kalau jembatan tengah \(6\ \Omega\) dilepas paksa (salah), hasilnya \((6+10)\parallel(6+2) = 16\parallel 8 = 5{,}33\ \Omega\). Memasang jembatan tengah memberi jalur tambahan sehingga \(R_{\text{eq}}\) turun menjadi \(5\ \Omega \lt 5{,}33\ \Omega\)—masuk akal secara fisis!</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell">
+            <div class="cornell-header"><span>📌 Pemantik Cornell</span><span>Klik untuk uji diri</span></div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Apa kesalahan fatal yang paling sering dilakukan saat mengerjakan soal rangkaian jembatan?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Langsung mencabut resistor tengah tanpa mengecek perkalian silang \(R_1 R_3 \stackrel{?}{=} R_2 R_x\). Jika tidak sama, resistor tengah <em>dialiri arus</em> dan tidak boleh dibuang!</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Bagaimana cara cepat menghafal pembilang pada rumus \(R_A, R_B, R_C\) tanpa tertukar?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Lihat sudut tempat kaki bintang menancap! Kaki bintang \(R_k\) selalu sama dengan <strong>hasil kali dua sisi segitiga yang langsung menyentuh (mengapit) sudut tersebut</strong>, dibagi jumlah ketiga sisi segitiga.</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Mengapa Jembatan Wheatstone jauh lebih akurat daripada sekadar membaca Amperemeter &amp; Voltmeter biasa?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Karena memakai metode nol (<em>null method</em>): saat \(I_G = 0\), pengukuran tidak terpengaruh oleh turunnya tegangan baterai atau hambatan dalam galvanometer—ketelitiannya hanya bergantung pada resistor standar \(R_1, R_2, R_3\).</p></div>
+            </article>
+            <div class="cornell-keywords"><strong>Kata Kunci 2.4:</strong> Jembatan Wheatstone, Perkalian Silang, Galvanometer Nol, Segitiga–Bintang (\(\Delta \to Y\)).</div>
+          </aside>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SUBBAB 2.5 -->
+        <!-- ============================================================== -->
+        <section class="subbab-row" id="subbab-5" data-subbab="2.5 GGL (ε), Tegangan Jepit &amp; Hukum I–II Kirchhoff">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">2.5</span>
+              <h2>GGL (\(\varepsilon\)), Tegangan Jepit &amp; Hukum I–II Kirchhoff</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <p>
+                <strong>Gaya Gerak Listrik (GGL, \(\varepsilon\))</strong> sejatinya bukanlah gaya (satuan Newton), melainkan <em>energi atau kerja yang diberikan pompa baterai per 1 Coulomb muatan</em> (satuan Volt = J/C). Karena di dalam baterai ada cairan kimia yang ikut menghambat muatan, setiap baterai nyata punya <strong>hambatan dalam \(r\)</strong>—akibatnya tegangan yang keluar di terminal baterai (<strong>tegangan jepit \(V\)</strong>) sedikit lebih kecil daripada \(\varepsilon\) saat baterai bekerja menyuplai arus!
+              </p>
+              <p>
+                Ketika rangkaian punya banyak cabang atau lebih dari satu baterai (misalnya saat aki diisi/<em>charging</em>), penyederhanaan seri-paralel tidak cukup. Gustav Kirchhoff memberi dua hukum kekekalan yang tak pernah meleset:
+                <br>• <strong>Hukum I Kirchhoff (Simpul / KCL)</strong> = kekekalan muatan di pertigaan pipa air: total debit air yang masuk persis sama dengan yang keluar (\(\sum I_{\text{masuk}} = \sum I_{\text{keluar}}\)).
+                <br>• <strong>Hukum II Kirchhoff (Loop / KVL)</strong> = kekekalan energi saat mendaki gunung lalu berputar kembali ke titik awal: jumlah seluruh kenaikan dan penurunan ketinggian (tegangan) dalam satu putaran tertutup pasti nol (\(\sum \Delta V = 0\)).
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow"><span>📌 Rumus Dasar (GGL, Tegangan Jepit &amp; Kirchhoff)</span><span class="card-tag">Analisis Multi-Loop</span></div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ \varepsilon = \frac{dW}{dq}, \qquad V_{\text{jepit}} = \varepsilon \mp I\,r \]</div>
+                  <p class="formula-caption">GGL (\(\text{J/C} = \text{V}\)); tanda \((-)\) saat baterai menyuplai (<em>discharge</em>), \((+)\) saat dicas (<em>charging</em>).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ \sum I_{\text{masuk}} = \sum I_{\text{keluar}}, \qquad \sum \Delta V_{\text{loop}} = 0 \ \Big(\text{atau } \sum \varepsilon + \sum IR = 0\Big) \]</div>
+                  <p class="formula-caption">Hukum I Kirchhoff (Kekekalan Muatan) dan Hukum II Kirchhoff (Kekekalan Energi pada loop tertutup).</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span class="visual-title">🔁 Simpul Hukum I &amp; Loop 2 Baterai Hukum II Kirchhoff (Slide Hal. 36–37)</span>
+                <span class="visual-badge">Diagram SVG</span>
+              </div>
+              <svg class="svg-diagram" viewBox="0 0 580 225" role="img" aria-label="Diagram simpul Hukum I Kirchhoff dan rangkaian loop tertutup 2 baterai Hukum II Kirchhoff">
+                <defs>
+                  <marker id="m-25-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                  </marker>
+                  <marker id="m-25-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Panel kiri: KCL Simpul -->
+                <rect x="12" y="10" width="218" height="205" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="121" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Hukum I Kirchhoff (Simpul)</text>
+                <line x1="34" y1="110" x2="108" y2="110" stroke="#0f766e" stroke-width="2.2" marker-end="url(#m-25-teal)" />
+                <polyline points="114,110 144,74 198,74" fill="none" stroke="#be123c" stroke-width="2.2" marker-end="url(#m-25-red)" />
+                <polyline points="114,110 144,146 198,146" fill="none" stroke="#be123c" stroke-width="2.2" marker-end="url(#m-25-red)" />
+                <circle cx="114" cy="110" r="5" fill="#0f172a" />
+                <text x="66" y="99" font-size="11" font-weight="700" fill="#0f766e">I_m</text>
+                <text x="168" y="65" font-size="11" font-weight="700" fill="#be123c">I₁</text>
+                <text x="168" y="137" font-size="11" font-weight="700" fill="#be123c">I₂</text>
+                <text x="121" y="182" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">I_m = I₁ + I₂</text>
+                <text x="121" y="198" font-size="9.5" text-anchor="middle" fill="#475569">Kekekalan Muatan (∑I = 0)</text>
+
+                <!-- Panel kanan: KVL Loop 2 Baterai -->
+                <rect x="242" y="10" width="326" height="205" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="405" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Hukum II Kirchhoff (Loop Tertutup, Slide Hal. 37)</text>
+                <!-- Persegi panjang a-b-c-d -->
+                <rect x="292" y="62" width="226" height="114" fill="none" stroke="#334155" stroke-width="1.8" />
+                <!-- Label sudut -->
+                <text x="282" y="59" font-size="10" font-weight="700" fill="#334155">b</text>
+                <text x="524" y="59" font-size="10" font-weight="700" fill="#334155">c</text>
+                <text x="282" y="184" font-size="10" font-weight="700" fill="#334155">a</text>
+                <text x="524" y="184" font-size="10" font-weight="700" fill="#334155">d</text>
+                <!-- Baterai atas ε2 (kiri + atau kanan +: disini kutub panjang di kiri, lawan loop searah jarum jam!) -->
+                <rect x="394" y="50" width="22" height="24" fill="#f8fafc" />
+                <line x1="400" y1="49" x2="400" y2="75" stroke="#0f172a" stroke-width="1.8" />
+                <line x1="408" y1="54" x2="408" y2="70" stroke="#0f172a" stroke-width="3.2" />
+                <text x="390" y="52" font-size="9" font-weight="700" fill="#e11d48">+</text>
+                <text x="412" y="52" font-size="9" font-weight="700" fill="#0284c7">−</text>
+                <text x="405" y="45" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">ε₂ = 6 V, r₂ = 1Ω</text>
+                <!-- Baterai bawah ε1 (kutub panjang di kiri -> dorong ke kiri a) -->
+                <rect x="394" y="164" width="22" height="24" fill="#f8fafc" />
+                <line x1="400" y1="163" x2="400" y2="189" stroke="#0f172a" stroke-width="1.8" />
+                <line x1="408" y1="168" x2="408" y2="184" stroke="#0f172a" stroke-width="3.2" />
+                <text x="390" y="167" font-size="9" font-weight="700" fill="#e11d48">+</text>
+                <text x="412" y="167" font-size="9" font-weight="700" fill="#0284c7">−</text>
+                <text x="405" y="201" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">ε₁ = 12 V, r₁ = 1Ω</text>
+                <!-- Resistor kiri R4 & kanan R3 -->
+                <rect x="278" y="102" width="28" height="32" rx="3" fill="#e0e7ff" stroke="#4338ca" />
+                <text x="292" y="121" font-size="10" font-weight="700" text-anchor="middle" fill="#1e1b4b">R₄</text>
+                <text x="260" y="121" font-size="9.5" font-weight="700" fill="#4338ca">6Ω</text>
+                <rect x="504" y="102" width="28" height="32" rx="3" fill="#e0e7ff" stroke="#4338ca" />
+                <text x="518" y="121" font-size="10" font-weight="700" text-anchor="middle" fill="#1e1b4b">R₃</text>
+                <text x="545" y="121" font-size="9.5" font-weight="700" fill="#4338ca">4Ω</text>
+                <!-- Panah loop searah jarum jam (a->b->c->d->a) -->
+                <path d="M 340 120 A 65 28 0 1 1 345 135" fill="none" stroke="#be123c" stroke-width="1.8" marker-end="url(#m-25-red)" />
+                <text x="405" y="116" font-size="10" font-weight="700" text-anchor="middle" fill="#be123c">Arah Loop &amp; I</text>
+                <text x="405" y="130" font-size="9.5" text-anchor="middle" fill="#be123c">(searah jarum jam)</text>
+                <line x1="365" y1="176" x2="325" y2="176" stroke="#0f766e" stroke-width="2" marker-end="url(#m-25-teal)" />
+                <text x="345" y="168" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">I</text>
+              </svg>
+              <figcaption>Gambar 2.5: Hukum I Kirchhoff di titik percabangan dan loop tertutup dua sumber tegangan yang saling berlawanan.</figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow"><span>🌳 Peta Turunan: Aturan Tanda Anti-Bingung &amp; Cabang Loop</span><span class="card-tag">Induk → Bawahnya</span></div>
+              <div class="deriv-chain">
+                <div class="chain-node"><span class="chain-label">Kekekalan Energi</span><span class="chain-sym">\(\sum \Delta V = 0\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ pisah \(\varepsilon\) &amp; \(IR\)</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Persamaan Loop</span><span class="chain-sym">\(\sum \varepsilon + \sum IR = 0\)</span></div>
+              </div>
+
+              <div class="formula-tree">
+                <div class="tree-root"><span class="tree-badge">🌱 Aturan Tanda Penelusuran Loop</span><span class="tree-root-math">\( \text{Mulai dari 1 titik} \xrightarrow{\text{putar 1 loop}} \text{kembali ke titik awal} \)</span></div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head"><span class="branch-title">1. Loop Tunggal 1 Baterai Nyata</span><span class="branch-cond">Ada hambatan dalam \(r\)</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(I = \frac{\varepsilon}{R + r}, \qquad V_{\text{jepit}} = \varepsilon - I r = I R\)</span><span class="child-note">Saat korsleting (\(R=0\)): \(I_{\text{maks}} = \varepsilon/r\).</span></div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head"><span class="branch-title">2. Loop 2 Baterai Berlawanan (Pengisian Aki)</span><span class="branch-cond">\(\varepsilon_1 \gt \varepsilon_2\) saling berhadapan</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(I = \frac{\varepsilon_1 - \varepsilon_2}{R_{\text{total}} + r_1 + r_2}\)</span><span class="child-note">Baterai besar menyuplai (\(V_1 = \varepsilon_1 - Ir_1\)); baterai kecil dicas (\(V_2 = \varepsilon_2 + Ir_2\)).</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body"><strong>Cara Anti-Salah Tanda (\(\sum \Delta V = 0\)):</strong> Pilih arah arus \(I\) dan arah jalan loop bebas.
+                    <br>• Melewati <strong>resistor searah arus \(I\)</strong> → potensial turun → tulis <strong>\(-IR\)</strong> (jika berlawanan arus → <strong>\(+IR\)</strong>).
+                    <br>• Melewati <strong>baterai dari kutub \(-\) ke \(+\)</strong> → potensial naik → tulis <strong>\(+\varepsilon\)</strong> (dari \(+\) ke \(-\) → <strong>\(-\varepsilon\)</strong>).
+                    <br>Ini identik secara aljabar dengan rumus slide \(\sum \varepsilon + \sum (I\cdot R) = 0\) (di mana jatuh tegangan di resistor ditulis bertanda negatif ke dalam \(\sum IR\)).
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Jumlah persamaan KVL bebas yang dibutuhkan sama dengan jumlah loop independen. Jika hasil akhir hitungan arus bernilai <strong>negatif</strong>, angkanya tetap benar—artinya arah arus sebenarnya berkebalikan dari panah tebakan awal Anda!</div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow"><span>📝 Contoh Soal 2.5 — Loop Dua Baterai Berhambatan Dalam</span><span class="ref-badge">📚 Ref: Adaptasi Slide Hal. 37 &amp; Halliday Ed. 10 Bab 27</span></div>
+              <div class="example-problem">
+                Berdasarkan skema loop tertutup pada Gambar 2.5 (slide hal. 37): diketahui \(\varepsilon_1 = 12\text{ V}\ (r_1 = 1\ \Omega)\), \(\varepsilon_2 = 6\text{ V}\ (r_2 = 1\ \Omega)\), serta hambatan luar \(R_3 = 4\ \Omega\) dan \(R_4 = 6\ \Omega\). Tentukan: (a) kuat arus \(I\) dan arahnya, serta (b) tegangan jepit masing-masing baterai!
+              </div>
+              <div class="solution-steps">
+                <p><strong>1. Tebak arus \(I\) searah jarum jam (\(a \to b \to c \to d \to a\)):</strong></p>
+                <p>Mulai dari \(d\) melewati \(\varepsilon_1\) (dari \(-\) ke \(+\) = \(+12\text{ V}\)), melewati \(R_4\) (searah \(I\) = \(-6I\)), melewati \(\varepsilon_2\) (dari \(+\) ke \(-\) = \(-6\text{ V}\)), melewati \(R_3\) (searah \(I\) = \(-4I\)), serta kedua hambatan dalam (\(-1I - 1I\)):</p>
+                <div class="math-block">\[ +12 - I(1) - I(6) - 6 - I(1) - I(4) = 0 \implies 6 - 12I = 0 \implies I = \frac{6}{12} = 0{,}5\text{ A} \]</div>
+                <p>Karena \(I \gt 0\), arah arus benar <strong>searah jarum jam</strong>.</p>
+                <p><strong>2. Tegangan jepit kedua baterai:</strong></p>
+                <div class="math-block">\[ V_1 = \varepsilon_1 - I\,r_1 = 12 - 0{,}5(1) = 11{,}5\text{ V} \quad (\text{menyuplai daya}) \]</div>
+                <div class="math-block">\[ V_2 = \varepsilon_2 + I\,r_2 = 6 + 0{,}5(1) = 6{,}5\text{ V} \quad (\text{sedang diisi / charging}) \]</div>
+                <span class="sanity-check">✓ Sanity Check: Selisih tegangan jepit kedua baterai adalah \(V_1 - V_2 = 11{,}5 - 6{,}5 = 5{,}0\text{ V}\), tepat sama dengan tegangan jatuh pada dua resistor luar \(I(R_3 + R_4) = 0{,}5(4 + 6) = 5{,}0\text{ V}\)!</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell">
+            <div class="cornell-header"><span>📌 Pemantik Cornell</span><span>Klik untuk uji diri</span></div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Kalau hasil perhitungan Kirchhoff memberi nilai arus \(I_2 = -2\text{ A}\), apakah hitungan kita salah?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> <strong>Tidak salah!</strong> Besar arusnya benar \(2\text{ A}\); tanda minus hanya memberi tahu bahwa arah arus nyata di kawat tersebut berkebalikan dengan arah panah asumsi Anda.</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Mengapa saat baterai dicas (charging), tegangan jepitnya justru lebih besar daripada GGL-nya (\(V \gt \varepsilon\))?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Karena charger luar harus mendorong arus <em>melawan</em> kutub \(+\) baterai. Selain mengalahkan GGL \(\varepsilon\), charger juga harus menanggung jatuh tegangan di hambatan dalam \(Ir\), sehingga \(V_{\text{jepit}} = \varepsilon + Ir\).</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Kapan tegangan jepit baterai sama persis dengan nilai GGL yang tertulis di kemasannya?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Ketika arus \(I = 0\) (rangkaian terbuka/tidak ada beban), atau pada baterai ideal yang hambatan dalamnya \(r = 0\).</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Mengapa rangkaian dengan dua sumber tegangan seperti pengisi daya baterai tidak bisa diselesaikan hanya dengan \(R_s\) dan \(R_p\)?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Karena sumber tegangan berada di cabang yang berbeda sehingga arus tidak bisa digabung oleh satu hambatan ekivalen tunggal; wajib menggunakan Hukum I &amp; II Kirchhoff.</p></div>
+            </article>
+            <div class="cornell-keywords"><strong>Kata Kunci 2.5:</strong> GGL \(\varepsilon\), Hambatan Dalam \(r\), Tegangan Jepit, KCL (Muatan), KVL (Energi), Charging.</div>
+          </aside>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SUBBAB 2.6 -->
+        <!-- ============================================================== -->
+        <section class="subbab-row" id="subbab-6" data-subbab="2.6 Energi Listrik (Hukum Joule) &amp; Daya Listrik">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">2.6</span>
+              <h2>Energi Listrik (Hukum Joule) &amp; Daya Listrik</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <p>
+                Bagaimana setrika atau pemanas air bisa menghasilkan panas dari listrik? Bayangkan elektron seperti bola <em>pinball</em> yang terus dipercepat oleh medan listrik, lalu berulang kali menabrak atom-atom kisi kawat. Setiap tabrakan mentransfer energi gerak elektron menjadi getaran kisi atom—dan getaran atom itulah yang kita rasakan sebagai <strong>kalor (Hukum Joule)</strong>!
+              </p>
+              <p>
+                Sementara energi listrik \(W\) adalah total kerja yang dilepas selama waktu \(t\) (diubah menjadi panas di <em>toaster</em>, cahaya di lampu, mekanik di mesin cuci, atau energi kimia saat mengecas), <strong>daya listrik \(P\)</strong> adalah <em>kecepatan</em> pengubahan energi itu setiap detik (\(P = dW/dt\)).
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow"><span>📌 Rumus Dasar (Hukum Joule &amp; Daya)</span><span class="card-tag">Energi &amp; Laju</span></div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ W = V\,I\,t = I^2\,R\,t = \frac{V^2}{R}\,t \quad (\text{Joule}) \]</div>
+                  <p class="formula-caption">Konversi kalor: \(1\text{ kal} = 4{,}2\text{ J} \iff 1\text{ J} \approx 0{,}24\text{ kal}\) (\(W_{\text{kal}} = 0{,}24\,V I t\)).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ P = \frac{dW}{dt} = V\,I = I^2\,R = \frac{V^2}{R}, \qquad \frac{P_2}{P_1} = \left(\frac{V_2}{V_1}\right)^2 \]</div>
+                  <p class="formula-caption">Daya listrik (\(\text{Watt} = \text{J/s}\)); skala kuadratik berlaku pada alat berhambatan \(R\) tetap.</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span class="visual-title">🔥 Tumbukan Kisi (Hukum Joule) &amp; Hukum Kuadrat Daya vs Tegangan</span>
+                <span class="visual-badge">Diagram SVG</span>
+              </div>
+              <svg class="svg-diagram" viewBox="0 0 580 215" role="img" aria-label="Ilustrasi elektron menumbuk kisi atom menghasilkan kalor dan grafik kuadratik daya terhadap tegangan">
+                <defs>
+                  <marker id="m-26-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+                  </marker>
+                </defs>
+                <!-- Panel kiri: Tumbukan elektron dengan kisi -->
+                <rect x="12" y="10" width="295" height="195" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2" />
+                <text x="159" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#881337">Asal Kalor (Hukum Joule): Tumbukan Elektron</text>
+                <!-- Kisi ion -->
+                <circle cx="72" cy="82" r="11" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4" /><text x="72" y="86" font-size="11" font-weight="700" text-anchor="middle" fill="#7f1d1d">+</text>
+                <circle cx="152" cy="75" r="11" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4" /><text x="152" y="79" font-size="11" font-weight="700" text-anchor="middle" fill="#7f1d1d">+</text>
+                <circle cx="232" cy="86" r="11" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4" /><text x="232" y="90" font-size="11" font-weight="700" text-anchor="middle" fill="#7f1d1d">+</text>
+                <circle cx="112" cy="134" r="11" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4" /><text x="112" y="138" font-size="11" font-weight="700" text-anchor="middle" fill="#7f1d1d">+</text>
+                <circle cx="195" cy="136" r="11" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4" /><text x="195" y="140" font-size="11" font-weight="700" text-anchor="middle" fill="#7f1d1d">+</text>
+                <!-- Jalur zig-zag elektron -->
+                <polyline points="265,112 222,95 162,126 144,86 102,124 62,92 34,112" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#m-26-red)" />
+                <circle cx="162" cy="126" r="6" fill="#38bdf8" stroke="#0369a1" /><text x="162" y="129" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff">e⁻</text>
+                <text x="159" y="168" font-size="9.8" font-weight="700" text-anchor="middle" fill="#9f1239">Elektron menumbuk ion → ion bergetar (Kalor!)</text>
+                <text x="159" y="185" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f172a">W = I² R t = 0,24 I² R t kal</text>
+
+                <!-- Panel kanan: Kurva P = V^2/R -->
+                <rect x="317" y="10" width="251" height="195" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="442" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Daya Tungku (R = 100 Ω tetap)</text>
+                <line x1="356" y1="170" x2="356" y2="48" stroke="#334155" stroke-width="1.4" />
+                <line x1="356" y1="170" x2="544" y2="170" stroke="#334155" stroke-width="1.4" />
+                <text x="344" y="54" font-size="10" font-weight="700" fill="#334155">P (W)</text>
+                <text x="536" y="184" font-size="10" font-weight="700" fill="#334155">V (V)</text>
+                <!-- Kurva parabola P = V^2/100 -->
+                <path d="M 356 170 Q 445 162 518 66" fill="none" stroke="#0f766e" stroke-width="2.4" />
+                <!-- Titik 100V -> 100W & 120V -> 144W -->
+                <circle cx="480" cy="108" r="4" fill="#e11d48" />
+                <line x1="356" y1="108" x2="480" y2="108" stroke="#94a3b8" stroke-dasharray="3 2" />
+                <line x1="480" y1="108" x2="480" y2="170" stroke="#94a3b8" stroke-dasharray="3 2" />
+                <text x="334" y="111" font-size="9" font-weight="700" fill="#e11d48">100</text>
+                <text x="480" y="183" font-size="9" font-weight="700" text-anchor="middle" fill="#e11d48">100</text>
+
+                <circle cx="512" cy="74" r="4" fill="#0f766e" />
+                <line x1="356" y1="74" x2="512" y2="74" stroke="#94a3b8" stroke-dasharray="3 2" />
+                <line x1="512" y1="74" x2="512" y2="170" stroke="#94a3b8" stroke-dasharray="3 2" />
+                <text x="334" y="77" font-size="9" font-weight="700" fill="#0f766e">144</text>
+                <text x="512" y="183" font-size="9" font-weight="700" text-anchor="middle" fill="#0f766e">120</text>
+                <text x="450" y="198" font-size="9.5" font-weight="700" text-anchor="middle" fill="#6d28d9">P ∝ V² (tegangan turun 17% → daya turun 31%)</text>
+              </svg>
+              <figcaption>Gambar 2.6: Mekanisme mikroskopis panas Joule dan hubungan kuadratik daya tungku terhadap perubahan tegangan PLN.</figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow"><span>🌳 Peta Turunan: Rantai Energi ↔ Daya &amp; Cabang Rumus</span><span class="card-tag">Induk → Bawahnya</span></div>
+              <div class="deriv-chain">
+                <div class="chain-node"><span class="chain-label">Energi Listrik</span><span class="chain-sym">\(W(t) = q\,V\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ turunkan \(d/dt\)</span>
+                  <span class="chain-op is-int">← integralkan \(\int dt\)</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Daya Listrik</span><span class="chain-sym">\(P(t) = V\,I\)</span></div>
+              </div>
+
+              <div class="formula-tree">
+                <div class="tree-root"><span class="tree-badge">🌱 Rumus Induk (Berlaku untuk Semua Piranti)</span><span class="tree-root-math">\( P = \frac{dW}{dt} = \frac{V\,dq}{dt} = V\,I \)</span></div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head"><span class="branch-title">1. Untuk Resistor (\(V = IR\) Konstan Seri)</span><span class="branch-cond">Pakai bila \(I\) diketahui / sama</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(P = I^2 R \implies W = I^2 R t\)</span><span class="child-note">Pada rangkaian seri, resistor terbesar paling panas karena \(I\) sama.</span></div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head"><span class="branch-title">2. Untuk Tegangan Diketahui / Paralel</span><span class="branch-cond">Pakai bila \(V\) tetap &amp; \(R\) tetap</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(P = \frac{V^2}{R} \implies \frac{P_2}{P_1} = \left(\frac{V_2}{V_1}\right)^2\)</span><span class="child-note">Pada rangkaian paralel, resistor terkecil menyedot daya paling besar!</span></div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head"><span class="branch-title">3. Kesetaraan Kalor Pemanas Air</span><span class="branch-cond">Syarat: Efisiensi 100%</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(W_{\text{listrik}} = Q_{\text{kalor}} \implies P\,t = m\,c\,\Delta T\)</span><span class="child-note">Gunakan \(c_{\text{air}} = 4{,}2\text{ J/g}^\circ\text{C}\) jika \(m\) dalam gram, atau \(4200\text{ J/kg}^\circ\text{C}\) jika kg.</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Rumus \(P = I^2 R\) dan \(P = V^2/R\) <em>hanya</em> untuk energi yang terdisipasi menjadi panas pada resistor; untuk baterai atau motor listrik, gunakan rumus induk \(P = V I\)!</div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow"><span>📝 Contoh Soal 2.6 — Tungku Listrik Saat Tegangan Rumah Turun</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 51–52</span></div>
+              <div class="example-problem">
+                Sebuah tungku listrik bertuliskan spesifikasi \(144\text{ W},\ 120\text{ V}\) digunakan untuk memasak \(m = 500\text{ g}\) air dari suhu \(30^\circ\text{C}\) hingga mendidih (\(100^\circ\text{C}\)). Pada saat itu tegangan listrik rumah turun menjadi \(100\text{ V}\) (<em>catatan perbaikan typo slide hal. 51 yang tertulis "100 watt" → maksudnya tegangan \(100\text{ volt}\)</em>). Berapa detik waktu yang dibutuhkan?
+              </div>
+              <div class="solution-steps">
+                <p><strong>1. Hitung daya aktual tungku pada tegangan \(100\text{ V}\):</strong> Karena hambatan elemen tungku \(R\) tetap:</p>
+                <div class="math-block">\[ \frac{P_1}{P_2} = \frac{V_1^2}{V_2^2} \implies \frac{144}{P_2} = \frac{120^2}{100^2} \implies P_2 = \frac{144 \times 10.000}{14.400} = 100\text{ W} \]</div>
+                <p><strong>2. Samakan energi listrik dengan kalor pemanasan air (\(c = 4{,}2\text{ J/g}^\circ\text{C}\)):</strong></p>
+                <div class="math-block">\[ P_2\,t = m\,c\,\Delta T \implies 100\,t = 500 \times 4{,}2 \times (100 - 30) = 147.000\text{ J} \]</div>
+                <div class="math-block">\[ t = \frac{147.000}{100} = 1470\text{ detik} = 24{,}5\text{ menit} \]</div>
+                <span class="sanity-check">✓ Sanity Check: Jika tegangan normal \(120\text{ V}\) (\(144\text{ W}\)), waktu masak hanya \(147.000/144 \approx 1021\text{ s} \approx 17\text{ menit}\). Karena tegangan turun \(16{,}7\%\), daya jatuh \(30{,}6\%\) menjadi \(100\text{ W}\), sehingga wajar waktu mendidihnya molor jadi \(24{,}5\text{ menit}\)!</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell">
+            <div class="cornell-header"><span>📌 Pemantik Cornell</span><span>Klik untuk uji diri</span></div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Mengapa rumus \(P = I^2 R\) bilang daya sebanding dengan \(R\), tapi \(P = V^2/R\) bilang berbanding terbalik dengan \(R\)?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Keduanya tidak kontradiksi—tergantung <strong>apa yang dijaga konstan</strong>! Jika <strong>arus \(I\) sama</strong> (rangkaian seri), \(P = I^2 R\) (R besar lebih panas). Jika <strong>tegangan \(V\) sama</strong> (rangkaian paralel), \(P = V^2/R\) (R kecil lebih panas).</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Mengapa saat tegangan turun menjadi setengahnya, alat pemanas menjadi empat kali lebih lambat, bukan dua kali?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Karena tegangan turun \(\frac{1}{2}\) membuat arus ikut turun \(\frac{1}{2}\) (\(I = V/R\)). Akibatnya \(P = V\cdot I\) menjadi \(\frac{1}{2}\times\frac{1}{2} = \frac{1}{4}\) kali lipat!</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Mengapa PLN menaikkan tegangan saluran transmisi antarkota (SUTET) hingga ratusan ribu volt?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Untuk menyalurkan daya tetap \(P = VI\) dengan tegangan \(V\) sangat tinggi, arus \(I\) bisa dibuat sangat kecil—sehingga rugi-rugi panas kabel \(P_{\text{rugi}} = I^2 R_{\text{kabel}}\) turun drastis secara kuadratis!</p></div>
+            </article>
+            <div class="cornell-keywords"><strong>Kata Kunci 2.6:</strong> Hukum Joule, Kalori (\(0{,}24\text{ kal/J}\)), Daya \(VI\), \(I^2R\) vs \(V^2/R\), Pemanasan Air.</div>
+          </aside>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SUBBAB 2.7 -->
+        <!-- ============================================================== -->
+        <section class="subbab-row" id="subbab-7" data-subbab="2.7 Alat Ukur Listrik: Amperemeter (Shunt) &amp; Voltmeter (Multiplier)">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">2.7</span>
+              <h2>Alat Ukur Listrik: Amperemeter (Shunt) &amp; Voltmeter (Multiplier)</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <p>
+                Bayangkan <strong>galvanometer</strong> sebagai kincir air sensitif dengan jarum penunjuk yang langsung patah jika dialiri arus melebihi batas kecil \(I_{\text{maks}}\):
+                <br>• Untuk menjadi <strong>Amperemeter</strong> (mengukur arus sungai), kincir harus dipasang <strong>SERI</strong> memotong aliran agar seluruh arus melewatinya, dengan hambatan dalam nyaris nol agar tidak menyumbat sungai. Jika kita ingin mengukur arus banjir \(n\) kali lebih besar, bangunlah sebuah <strong>saluran <em>by-pass</em> sejajar (paralel)</strong> bernama <strong>tahanan Shunt (\(R_s\))</strong> yang sangat lebar (hambatannya super kecil) untuk membuang sisa arus \((n-1)I_{\text{maks}}\)!
+                <br>• Untuk menjadi <strong>Voltmeter</strong> (mengukur beda ketinggian dua titik), alat dipasang <strong>PARALEL</strong> mengintip kedua titik dengan hambatan dalam super besar agar nyaris tidak mencuri air rangkaian. Jika tegangan melebihi batas \(n\) kali lipat, pasanglah <strong>peredam seri di depan</strong> bernama <strong>tahanan Multiplier / Tahanan Depan (\(R_m\))</strong> yang sangat besar agar tegangan ekstra \((n-1)V_{\text{maks}}\) tertahan di resistor tersebut!
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow"><span>📌 Rumus Dasar (Shunt &amp; Multiplier)</span><span class="card-tag">Ekspansi Batas Ukur</span></div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ R_s = \frac{1}{n - 1}\,R_d \qquad \left(n = \frac{I_{\text{ukur}}}{I_{\text{maks}}}\right) \]</div>
+                  <p class="formula-caption"><strong>Amperemeter + Shunt (Paralel):</strong> Memperkecil hambatan total; \(R_d\) = hambatan dalam galvanometer.</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ R_m = (n - 1)\,R_d \qquad \left(n = \frac{V_{\text{ukur}}}{V_{\text{maks}}}\right) \]</div>
+                  <p class="formula-caption"><strong>Voltmeter + Multiplier (Seri):</strong> Memperbesar hambatan total; menahan \((n-1)\) bagian tegangan.</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span class="visual-title">🎛️ Skema Paralel Shunt (Ammeter) vs Seri Multiplier (Voltmeter)</span>
+                <span class="visual-badge">Diagram SVG</span>
+              </div>
+              <svg class="svg-diagram" viewBox="0 0 580 205" role="img" aria-label="Skema tahanan shunt paralel pada amperemeter dan tahanan multiplier seri pada voltmeter">
+                <defs>
+                  <marker id="m-27-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Panel kiri: Amperemeter + Shunt -->
+                <rect x="12" y="10" width="272" height="185" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="148" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Amperemeter (Shunt Paralel)</text>
+                <line x1="28" y1="100" x2="78" y2="100" stroke="#334155" stroke-width="1.8" marker-end="url(#m-27-arrow)" />
+                <text x="52" y="92" font-size="10" font-weight="700" fill="#0f766e">I = n·I_d</text>
+                <!-- Cabang atas: Shunt Rs -->
+                <polyline points="78,100 78,62 218,62 218,100" fill="none" stroke="#334155" stroke-width="1.6" />
+                <rect x="120" y="53" width="56" height="18" rx="3" fill="#ffe4e6" stroke="#e11d48" />
+                <text x="148" y="66" font-size="10.5" font-weight="700" text-anchor="middle" fill="#9f1239">R_shunt</text>
+                <text x="148" y="47" font-size="9.5" font-weight="700" text-anchor="middle" fill="#be123c">I_s = (n−1) I_d</text>
+                <!-- Cabang bawah: Galvanometer Rd -->
+                <polyline points="78,100 78,132 218,132 218,100" fill="none" stroke="#334155" stroke-width="1.6" />
+                <circle cx="148" cy="132" r="15" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8" />
+                <text x="148" y="136" font-size="11" font-weight="700" text-anchor="middle" fill="#854d0e">A</text>
+                <text x="148" y="158" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">R_d, arus maks I_d</text>
+                <line x1="218" y1="100" x2="268" y2="100" stroke="#334155" stroke-width="1.8" />
+                <text x="148" y="180" font-size="10" font-weight="700" text-anchor="middle" fill="#6d28d9">R_s = R_d / (n − 1)</text>
+
+                <!-- Panel kanan: Voltmeter + Multiplier -->
+                <rect x="296" y="10" width="272" height="185" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="432" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Voltmeter (Multiplier Seri)</text>
+                <line x1="318" y1="98" x2="546" y2="98" stroke="#334155" stroke-width="1.8" />
+                <rect x="352" y="88" width="66" height="20" rx="3" fill="#e0f2fe" stroke="#0284c7" />
+                <text x="385" y="102" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0369a1">R_depan</text>
+                <text x="385" y="79" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0369a1">V_m = (n−1) V_d</text>
+                <circle cx="482" cy="98" r="16" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8" />
+                <text x="482" y="102" font-size="11" font-weight="700" text-anchor="middle" fill="#854d0e">V</text>
+                <text x="482" y="75" font-size="9.5" font-weight="700" text-anchor="middle" fill="#854d0e">V_d, R_d</text>
+                <line x1="340" y1="138" x2="520" y2="138" stroke="#0f766e" stroke-width="1.4" />
+                <text x="430" y="133" font-size="9.8" font-weight="700" text-anchor="middle" fill="#0f766e">V_ukur = n · V_d (arus tetap I_d)</text>
+                <text x="432" y="180" font-size="10" font-weight="700" text-anchor="middle" fill="#6d28d9">R_m = (n − 1) R_d</text>
+              </svg>
+              <figcaption>Gambar 2.7: Cara memodifikasi galvanometer dasar (\(R_d\)) menjadi Ammeter berkapasitas besar (Shunt paralel) dan Voltmeter batas tinggi (Multiplier seri).</figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow"><span>🌳 Peta Turunan: Hukum Pembagi Arus &amp; Pembagi Tegangan</span><span class="card-tag">Induk → Bawahnya</span></div>
+              <div class="deriv-chain">
+                <div class="chain-node"><span class="chain-label">Galvanometer</span><span class="chain-sym">\(V_d = I_d R_d\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ paralel (Ammeter)</span>
+                  <span class="chain-op is-int">→ seri (Voltmeter)</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Ekspansi \(n\times\)</span><span class="chain-sym">\(R_s\ \&amp;\ R_m\)</span></div>
+              </div>
+
+              <div class="formula-tree">
+                <div class="tree-root"><span class="tree-badge">🌱 Akar Penurunan</span><span class="tree-root-math">\( \text{Jarum mentok saat arus kumparan} = I_d \ (\text{tegangan} = V_d) \)</span></div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head"><span class="branch-title">1. Penurunan Shunt (\(R_s\) Paralel)</span><span class="branch-cond">\(V_{\text{shunt}} = V_{\text{galvanometer}}\)</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(I_s R_s = I_d R_d \implies (n-1)I_d\,R_s = I_d R_d \implies R_s = \frac{R_d}{n-1}\)</span><span class="child-note">Sisa arus \((n-1)I_d\) dibuang lewat shunt.</span></div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head"><span class="branch-title">2. Penurunan Multiplier (\(R_m\) Seri)</span><span class="branch-cond">\(I_{\text{depan}} = I_{\text{voltmeter}} = I_d\)</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(V_{\text{ukur}} = I_d (R_m + R_d) = n\,(I_d R_d) \implies R_m = (n-1) R_d\)</span><span class="child-note">Hambatan total menjadi \(n R_d\).</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Faktor pengali \(n\) wajib bernilai <strong>\(\gt 1\)</strong> (\(n = \text{batas baru} / \text{batas lama}\)). Pastikan \(V_{\text{maks}}\) dan \(I_{\text{maks}}\) memakai satuan yang sama (ubah \(\text{mV} \to \text{V}\) atau \(\text{mA} \to \text{A}\) sebelum membagi!).</div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow"><span>📝 Contoh Soal 2.7a &amp; 2.7b — Menghitung Shunt &amp; Multiplier</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 44–45 &amp; Hal. 47–48</span></div>
+              <div class="example-problem">
+                <p><strong>(a) Amperemeter / Shunt (Hal. 44–45):</strong> Sebuah galvanometer berhambatan dalam \(R_d = 5\ \Omega\) mencapai skala maksimum pada tegangan \(100\text{ mV}\). Agar alat ini dapat mengukur kuat arus hingga \(50\text{ A}\), berapa besar hambatan shunt \(R_s\) yang harus dipasang paralel?</p>
+                <p><strong>(b) Voltmeter / Multiplier (Hal. 47–48):</strong> Sebuah voltmeter berhambatan \(R_d = 1000\ \Omega\) dengan batas ukur maksimum \(6\text{ V}\) hendak dipakai mengukur tegangan hingga \(120\text{ V}\). Berapa besar hambatan multiplier (tahanan depan) \(R_m\) yang harus dipasang seri?</p>
+              </div>
+              <div class="solution-steps">
+                <p><strong>Penyelesaian (a):</strong></p>
+                <div class="math-block">\[ I_{\text{maks}} = \frac{V_{\text{maks}}}{R_d} = \frac{0{,}1\text{ V}}{5\ \Omega} = 0{,}02\text{ A} \implies n = \frac{I_{\text{ukur}}}{I_{\text{maks}}} = \frac{50}{0{,}02} = 2500 \]</div>
+                <div class="math-block">\[ R_{\text{shunt}} = \frac{1}{n-1}\,R_d = \frac{1}{2500 - 1}\times 5\ \Omega \approx 0{,}002\ \Omega \]</div>
+                <p><strong>Penyelesaian (b):</strong></p>
+                <div class="math-block">\[ n = \frac{V_{\text{ukur}}}{V_{\text{maks}}} = \frac{120\text{ V}}{6\text{ V}} = 20 \implies R_{\text{multiplier}} = (20 - 1)\times 1000\ \Omega = 19.000\ \Omega \]</div>
+                <span class="sanity-check">✓ Sanity Check: Pada (a), arus \(50\text{ A}\) jauh lebih besar dari \(0{,}02\text{ A}\), sehingga \(R_s\) harus super kecil (\(2\text{ m}\Omega\)) agar \(99{,}96\%\) arus lewat shunt. Pada (b), total hambatan menjadi \(19.000 + 1000 = 20.000\ \Omega\); saat \(120\text{ V}\) dipasang, arusnya \(120/20.000 = 6\text{ mA}\), sehingga jatuh tegangan di meter tepat \(6\text{ mA}\times 1000\ \Omega = 6\text{ V}\)!</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell">
+            <div class="cornell-header"><span>📌 Pemantik Cornell</span><span>Klik untuk uji diri</span></div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Apa yang terjadi jika Amperemeter dipasang paralel langsung ke kedua kutub baterai?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Terjadi <strong>hubungan pendek (korsleting)</strong>! Karena hambatan amperemeter sangat kecil, arus raksasa akan langsung menerjang kumparan dan merusak/membakar sekring alat seketika.</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Mengapa faktor \((n-1)\) berada di penyebut untuk Shunt, tetapi di pembilang untuk Multiplier?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Shunt dipasang <strong>paralel</strong> agar lebih mudah dilalui arus dibanding meter (\(R_s \lt R_d\), sehingga membagi dengan \(n-1\)). Multiplier dipasang <strong>seri</strong> untuk memblokir sebagian besar tegangan agar tak merusak meter (\(R_m \gt R_d\), sehingga mengalikan dengan \(n-1\)).</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Berapakah nilai hambatan dalam ideal sebuah Amperemeter dan sebuah Voltmeter?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Amperemeter ideal punya \(R_{\text{dalam}} \to 0\) (agar tidak mengurangi arus yang diukur); Voltmeter ideal punya \(R_{\text{dalam}} \to \infty\) (agar tidak mencuri arus dari komponen yang diukur).</p></div>
+            </article>
+            <div class="cornell-keywords"><strong>Kata Kunci 2.7:</strong> Galvanometer, Amperemeter (Seri), Shunt (Paralel), Voltmeter (Paralel), Multiplier (Seri), Faktor \(n\).</div>
+          </aside>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SUBBAB 2.8 -->
+        <!-- ============================================================== -->
+        <section class="subbab-row" id="subbab-8" data-subbab="2.8 Arus Bolak-Balik (AC), Nilai RMS &amp; Keselamatan Listrik (Grounding)">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">2.8</span>
+              <h2>Arus Bolak-Balik (AC), Nilai RMS &amp; Keselamatan Listrik (Grounding)</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">AC &amp; Keselamatan</span></div>
+              <p>
+                Di stopkontak rumah (PLN), tegangan tidak diam di satu nilai seperti baterai, melainkan berayun sinus bergantian positif-negatif sehingga elektron maju-mundur seperti <strong>mata gergaji kayu</strong>: itulah <strong>Arus Bolak-Balik (AC)</strong>! Walau posisi rata-rata mata gergaji tidak berpindah (rata-rata arus nol), apakah gergajinya tetap memotong dan menjadi panas? <strong>Ya!</strong> Karena panas bergantung pada \(I^2\) (kuadratnya selalu positif). Nilai <strong>RMS (<em>Root-Mean-Square</em> / efektif)</strong> adalah nilai tegangan atau arus DC yang menghasilkan efek panas rata-rata persis sama.
+              </p>
+              <p>
+                Bagaimana soal keselamatan listrik? Prinsip emasnya: <strong>tegangan tidak membunuh, arus yang menembus jantung yang membunuh</strong> (\(I = V/R_{\text{tubuh}}\)). Memakai sepatu karet dan menjaga tangan tetap kering meningkatkan \(R_{\text{tubuh}}\). Sementara kabel <strong>pembumian (<em>grounding</em>)</strong> bertindak sebagai penyelamat paralel berhambatan super kecil: jika kabel listrik bocor ke bodi logam kulkas/mesin cuci, arus langsung mengalir aman ke tanah lewat kabel arde, bukan lewat tubuh Anda! <em>(Sebagai pengantar pertemuan selanjutnya: sel saraf, jantung [pola <strong>EKG PQRST</strong>], dan otak [<strong>EEG</strong>] juga bekerja menggunakan sinyal listrik mikrovolt–milivolt di dalam tubuh!)</em>
+              </p>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow"><span>📌 Rumus AC (RMS) &amp; Skala Bahaya Arus Tubuh</span><span class="card-tag">Standar PLN &amp; Safety</span></div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ V(t) = V_0\sin(\omega t),\quad I(t) = I_0\sin(\omega t),\quad I_0 = \frac{V_0}{R_{\text{eq}}} \]</div>
+                  <p class="formula-caption">Tegangan &amp; arus puncak (\(V_0, I_0\)) pada beban resistif murni (\(\omega = 2\pi f\)).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ V_{\text{rms}} = \frac{V_0}{\sqrt{2}},\quad I_{\text{rms}} = \frac{I_0}{\sqrt{2}},\quad P_{\text{rata}} = I_{\text{rms}}^2 R = \frac{V_{\text{rms}}^2}{R} \]</div>
+                  <p class="formula-caption">Nilai efektif (RMS) setara DC (\(1/\sqrt{2} \approx 0{,}707\)); daya rata-rata adalah \(\frac{1}{2} V_0 I_0\).</p>
+                </div>
+              </div>
+              <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:0.88rem;">
+                <thead>
+                  <tr style="background:rgba(15,118,110,0.09);text-align:left;">
+                    <th style="padding:6px 10px;border-bottom:1px solid #99f6e4;">Besar Arus Melalui Tubuh (Slide Hal. 15)</th>
+                    <th style="padding:6px 10px;border-bottom:1px solid #99f6e4;">Efek Biologis</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td style="padding:5px 10px;border-bottom:1px solid #f1f5f9;">\(1\text{ mA}\)</td><td style="padding:5px 10px;border-bottom:1px solid #f1f5f9;">Mulai terasa menyengat ringan</td></tr>
+                  <tr><td style="padding:5px 10px;border-bottom:1px solid #f1f5f9;">\(10\text{ mA}\)</td><td style="padding:5px 10px;border-bottom:1px solid #f1f5f9;">Kontraksi otot kuat (tangan sulit dilepas)</td></tr>
+                  <tr><td style="padding:5px 10px;border-bottom:1px solid #f1f5f9;">\(70\text{ mA}\)</td><td style="padding:5px 10px;border-bottom:1px solid #f1f5f9;"><strong>Ventricular fibrillation</strong> (detak jantung kacau, fatal!)</td></tr>
+                  <tr><td style="padding:5px 10px;border-bottom:1px solid #f1f5f9;">\(\sim 1\text{ A}\)</td><td style="padding:5px 10px;border-bottom:1px solid #f1f5f9;">Jantung berhenti berdetak</td></tr>
+                  <tr><td style="padding:5px 10px;">\(\gt 10\text{ A}\)</td><td style="padding:5px 10px;">Luka bakar parah pada jaringan tubuh ("gosong")</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span class="visual-title">〰️ Gelombang AC vs Nilai RMS &amp; Mekanisme Penyelamatan Grounding</span>
+                <span class="visual-badge">Diagram SVG</span>
+              </div>
+              <svg class="svg-diagram" viewBox="0 0 580 220" role="img" aria-label="Grafik gelombang sinus AC dengan nilai RMS dan skema proteksi pembumian grounding">
+                <defs>
+                  <marker id="m-28-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+                  </marker>
+                  <marker id="m-28-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Panel kiri: Gelombang V(t) & V_rms -->
+                <rect x="12" y="10" width="286" height="200" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="155" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Tegangan AC: V(t) = V₀ sin(ωt)</text>
+                <line x1="42" y1="115" x2="280" y2="115" stroke="#334155" stroke-width="1.4" />
+                <line x1="48" y1="48" x2="48" y2="178" stroke="#334155" stroke-width="1.4" />
+                <text x="43" y="45" font-size="9.5" font-weight="700" fill="#334155">V</text>
+                <text x="275" y="128" font-size="9.5" font-weight="700" fill="#334155">t</text>
+                <!-- Sinusoid -->
+                <path d="M 48 115 Q 76 52 104 115 T 160 115 T 216 115 T 272 115" fill="none" stroke="#e11d48" stroke-width="2.3" />
+                <!-- Garis V0 dan Vrms -->
+                <line x1="48" y1="62" x2="268" y2="62" stroke="#94a3b8" stroke-dasharray="3 2" />
+                <text x="20" y="65" font-size="9.5" font-weight="700" fill="#be123c">+V₀</text>
+                <line x1="48" y1="80" x2="268" y2="80" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5 3" />
+                <text x="18" y="84" font-size="9.5" font-weight="700" fill="#0f766e">V_rms</text>
+                <text x="155" y="178" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">V_rms = V₀ / √2 ≈ 0,707 V₀</text>
+                <text x="155" y="193" font-size="9" text-anchor="middle" fill="#475569">Rata-rata V = 0, tetapi P = V_rms² / R &gt; 0!</text>
+
+                <!-- Panel kanan: Grounding vs Tanpa Grounding -->
+                <rect x="308" y="10" width="260" height="200" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" />
+                <text x="438" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="#134e4a">Cara Kerja Grounding (Slide Hal. 15)</text>
+                <!-- Tanpa grounding (kiri kecil) -->
+                <rect x="324" y="44" width="106" height="145" rx="6" fill="#fff1f2" stroke="#fecdd3" />
+                <text x="377" y="60" font-size="9.5" font-weight="700" text-anchor="middle" fill="#9f1239">Tanpa Ground</text>
+                <rect x="342" y="72" width="70" height="40" rx="4" fill="#e2e8f0" stroke="#475569" />
+                <text x="377" y="90" font-size="9" font-weight="700" text-anchor="middle" fill="#0f172a">Bodi Alat</text>
+                <text x="377" y="102" font-size="8.5" text-anchor="middle" fill="#dc2626">(bocor 120V)</text>
+                <line x1="377" y1="112" x2="377" y2="152" stroke="#e11d48" stroke-width="2" marker-end="url(#m-28-red)" />
+                <text x="377" y="166" font-size="9" font-weight="700" text-anchor="middle" fill="#be123c">I lewat TUBUH</text>
+                <text x="377" y="178" font-size="8.5" text-anchor="middle" fill="#be123c">→ Tersengat!</text>
+
+                <!-- Dengan grounding (kanan kecil) -->
+                <rect x="442" y="44" width="112" height="145" rx="6" fill="#ecfdf5" stroke="#a7f3d0" />
+                <text x="498" y="60" font-size="9.5" font-weight="700" text-anchor="middle" fill="#065f46">Pakai Ground</text>
+                <rect x="463" y="72" width="70" height="40" rx="4" fill="#e2e8f0" stroke="#475569" />
+                <text x="498" y="90" font-size="9" font-weight="700" text-anchor="middle" fill="#0f172a">Bodi Alat</text>
+                <text x="498" y="102" font-size="8.5" text-anchor="middle" fill="#047857">(V ≈ 0 V)</text>
+                <polyline points="533,94 544,94 544,148" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#m-28-teal)" />
+                <!-- Simbol ground -->
+                <line x1="534" y1="154" x2="554" y2="154" stroke="#0f766e" stroke-width="1.8" />
+                <line x1="538" y1="159" x2="550" y2="159" stroke="#0f766e" stroke-width="1.8" />
+                <line x1="541" y1="164" x2="547" y2="164" stroke="#0f766e" stroke-width="1.8" />
+                <text x="488" y="138" font-size="8.8" font-weight="700" text-anchor="middle" fill="#047857">I dibuang ke</text>
+                <text x="488" y="150" font-size="8.8" font-weight="700" text-anchor="middle" fill="#047857">Bumi (R ≈ 0)</text>
+                <text x="498" y="179" font-size="8.5" font-weight="700" text-anchor="middle" fill="#065f46">Pengguna AMAN</text>
+              </svg>
+              <figcaption>Gambar 2.8: Perbandingan tegangan puncak \(V_0\) dengan \(V_{\text{rms}}\) pada AC serta prinsip kabel pembumian (grounding) melindungi pengguna.</figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow"><span>🌳 Peta Turunan: Integral Kuadrat Sinus → Nilai RMS</span><span class="card-tag">Jembatan Kalkulus</span></div>
+              <div class="deriv-chain">
+                <div class="chain-node"><span class="chain-label">Sinyal AC</span><span class="chain-sym">\(V_0\sin(\omega t)\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ kuadrat &amp; rata-rata</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Mean Square</span><span class="chain-sym">\(\langle V^2\rangle = \frac{V_0^2}{2}\)</span></div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">→ akarkan \(\sqrt{\cdot}\)</span>
+                </div>
+                <div class="chain-node"><span class="chain-label">Nilai RMS</span><span class="chain-sym">\(V_{\text{rms}} = \frac{V_0}{\sqrt{2}}\)</span></div>
+              </div>
+
+              <div class="formula-tree">
+                <div class="tree-root"><span class="tree-badge">🌱 Rumus Induk Daya Rata-Rata</span><span class="tree-root-math">\( P_{\text{rata}} = \frac{1}{T}\int_0^T \frac{V_0^2\sin^2(\omega t)}{R}\,dt \)</span></div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head"><span class="branch-title">1. Efek Pemanasan AC Setara DC</span><span class="branch-cond">Syarat: Gelombang sinus murni</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(P_{\text{rata}} = \frac{V_0^2}{2R} = \frac{(V_0/\sqrt{2})^2}{R} = \frac{V_{\text{rms}}^2}{R} = I_{\text{rms}}^2 R\)</span><span class="child-note">Diambil dari rata-rata \(\langle\sin^2(\omega t)\rangle = \frac{1}{2}\) dalam satu siklus penuh.</span></div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head"><span class="branch-title">2. Arus Sengatan &amp; Proteksi Grounding</span><span class="branch-cond">Paralel pembagi arus</span></div>
+                    <div class="branch-children">
+                      <div class="child-formula"><span class="child-math">\(I_{\text{tubuh}} = \frac{V}{R_{\text{kulit}} + R_{\text{dalam}} + R_{\text{sepatu}}}\)</span><span class="child-note">Dengan grounding (\(R_{\text{arde}} \ll R_{\text{tubuh}}\)), arus bocor lari hampir 100% ke bumi.</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body"><strong>Asal Angka \(\sqrt{2}\):</strong> Menggunakan identitas \(\sin^2(\omega t) = \frac{1}{2}[1 - \cos(2\omega t)]\), integral suku \(\cos(2\omega t)\) selama satu periode penuh \(T\) persis sama dengan nol:
+                    <div class="math-block">\[ V_{\text{rms}} = \sqrt{\frac{1}{T}\int_0^T V_0^2\sin^2(\omega t)\,dt} = \sqrt{\frac{V_0^2}{2}} = \frac{V_0}{\sqrt{2}} \]</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Faktor \(\frac{1}{\sqrt{2}}\) khusus untuk gelombang <em>sinusoidal</em> (listrik PLN). Angka \(220\text{ V}\) yang tertera di stopkontak maupun perangkat elektronik rumah tangga selalu menyatakan <strong>\(V_{\text{rms}}\)</strong>, bukan tegangan puncak \(V_0\)!</div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow"><span>📝 Contoh Soal 2.8 — Daya AC PLN &amp; Arus Sengatan Kulit Kering vs Basah</span><span class="ref-badge">📚 Ref: Adaptasi Slide Hal. 15–16 &amp; Giancoli Bab 18</span></div>
+              <div class="example-problem">
+                Stopkontak PLN di rumah menyuplai tegangan efektif \(V_{\text{rms}} = 220\text{ V}\).
+                <br>(a) Sebuah pemanas air berhambatan \(R = 44\ \Omega\) dicolokkan ke stopkontak tersebut. Hitung tegangan puncak \(V_0\), arus efektif \(I_{\text{rms}}\), dan daya rata-ratanya \(P\).
+                <br>(b) Bandingkan arus listrik yang menembus tubuh jika seseorang tanpa alas kaki menyentuh kawat fasa \(220\text{ V}\) saat kulitnya <strong>kering</strong> (\(R_{\text{kering}} = 100\text{ k}\Omega\)) vs saat kulitnya <strong>basah</strong> (\(R_{\text{basah}} = 1\text{ k}\Omega\)), lalu tentukan tingkat bahayanya!
+              </div>
+              <div class="solution-steps">
+                <p><strong>Penyelesaian (a):</strong></p>
+                <div class="math-block">\[ V_0 = V_{\text{rms}}\,\sqrt{2} = 220\sqrt{2} \approx 311\text{ V}, \qquad I_{\text{rms}} = \frac{V_{\text{rms}}}{R} = \frac{220}{44} = 5\text{ A} \]</div>
+                <div class="math-block">\[ P = I_{\text{rms}}^2\,R = 5^2 \times 44 = 1100\text{ W} \quad \left(\text{atau } \frac{V_{\text{rms}}^2}{R} = \frac{220^2}{44} = 1100\text{ W}\right) \]</div>
+                <p><strong>Penyelesaian (b):</strong></p>
+                <div class="math-block">\[ I_{\text{kering}} = \frac{220\text{ V}}{100.000\ \Omega} = 2{,}2\text{ mA} \quad \text{(terasa menyengat ringan)} \]</div>
+                <div class="math-block">\[ I_{\text{basah}} = \frac{220\text{ V}}{1000\ \Omega} = 220\text{ mA} = 0{,}22\text{ A} \quad (\gt 70\text{ mA} \implies \textbf{fibrilasi ventrikel, sangat fatal!}) \]</div>
+                <span class="sanity-check">✓ Sanity Check: Tegangannya sama persis (\(220\text{ V}\)), tetapi turunnya hambatan kulit \(100\times\) akibat basah langsung melipatgandakan arus bahaya \(100\times\) melewati ambang mematikan \(70\text{ mA}\)!</span>
+              </div>
+            </div>
+
+            <!-- Pojok Diskusi & Q&A Saya -->
+            <div class="card-qa">
+              <div class="card-eyebrow"><span>💬 Pojok Diskusi &amp; Q&amp;A Saya</span><span class="card-tag">Living Q&amp;A</span></div>
+              <div class="qa-list">
+                <div class="qa-item">
+                  <p class="qa-question">🙋 Status Catatan Diskusi: Siap diisi hasil tanya-jawab belajarmu!</p>
+                  <div class="qa-answer">💡 Setelah membaca catatan ini di web, tanyakan di chat bagian mana pun yang masih bikin penasaran atau terasa menjebak (misalnya tanda loop Kirchhoff, transformasi \(\Delta \to Y\), atau cara kerja shunt/multiplier). Jika sudah disepakati, hasil diskusi akan ditambahkan langsung ke blok Q&amp;A ini.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell">
+            <div class="cornell-header"><span>📌 Pemantik Cornell</span><span>Klik untuk uji diri</span></div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Apakah tegangan puncak di stopkontak rumah Indonesia adalah 220 V?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> <strong>Bukan!</strong> \(220\text{ V}\) adalah tegangan efektif (\(V_{\text{rms}}\)). Tegangan puncak sesaatnya lebih tinggi, yakni \(V_0 = 220\sqrt{2} \approx 311\text{ V}\) (ayunan dari \(+311\text{ V}\) ke \(-311\text{ V}\)).</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Jika arus AC bergerak bolak-balik sehingga nilai rata-ratanya nol, mengapa setrika AC tetap panas?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Karena laju panas bergantung pada <strong>\(I^2 R\)</strong>. Baik arus mengalir ke kanan (\(+\)) maupun ke kiri (\(-\)), hasil kuadratnya tetap positif—persis seperti gergaji yang tetap memanaskan kayu saat didorong maupun ditarik!</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Mengapa menyentuh alat listrik dengan tangan basah jauh lebih berbahaya daripada saat tangan kering?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Lapisan kulit luar yang kering punya hambatan tinggi (\(\sim 100\text{ k}\Omega\)), sedangkan air bercampur garam keringat menurunkan hambatan kulit hingga ratusan ohm saja—sehingga untuk tegangan sama, arus \(I = V/R\) langsung melonjak melewati batas fatal jantung (\(70\text{ mA}\)).</p></div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Bagaimana kabel grounding melindungi tubuh memakai prinsip pembagi arus paralel?</p></div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Tubuh manusia dan kabel grounding terhubung <strong>paralel</strong> dari bodi alat ke bumi. Karena \(R_{\text{ground}} \approx 0 \ll R_{\text{tubuh}}\), hukum pembagi arus memaksa hampir 100% arus bocor lewat kabel arde sehingga \(I_{\text{tubuh}} \approx 0\).</p></div>
+            </article>
+            <div class="cornell-keywords"><strong>Kata Kunci 2.8:</strong> AC Sinusoidal, \(V_{\text{rms}} = V_0/\sqrt{2}\), Grounding, Ambang \(70\text{ mA}\), Jembatan ke EKG/EEG.</div>
+          </aside>
+        </section>
+      </div>
+
+      <footer class="note-summary">
+        <div class="summary-title-row">
+          <span class="summary-pill">⚡ Kesimpulan Cornell — Intisari 30 Detik Bab 02</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card is-teal">
+            <h3>1. Akar Arus, Ohm &amp; Daya</h3>
+            <p>
+              Arus \(I = dq/dt = n e v_d A\) hanya mengalir pada sirkuit tertutup yang punya beda potensial (\(\Delta V \neq 0\)). Hukum Ohm (\(V=IR\)) dan geometri \(R = \rho L/A\) menjelaskan seberapa kuat bahan menghambat arus, sedangkan Hukum Joule mengubahnya menjadi laju panas \(P = VI = I^2R = V^2/R\).
+            </p>
+          </div>
+          <div class="summary-card is-violet">
+            <h3>2. Strategi Menyelesaikan Rangkaian</h3>
+            <p>
+              Seri menyamakan arus (\(R_s = \sum R\)); Paralel menyamakan beda potensial tiap cabang (\(R_p^{-1} = \sum R^{-1}\)). Jika menemui jembatan, cek perkalian silang Wheatstone terlebih dahulu sebelum memutuskan mencabut resistor tengah atau mengubah \(\Delta \to Y\). Untuk multi-baterai, andalkan Hukum I (muatan) &amp; II Kirchhoff (energi).
+            </p>
+          </div>
+          <div class="summary-card is-rose">
+            <h3>3. Alat Ukur, AC (RMS) &amp; Keselamatan</h3>
+            <p>
+              Amperemeter dipasang seri dan diperbesar batas ukurnya lewat Shunt paralel \(R_s = R_d/(n-1)\); Voltmeter dipasang paralel dengan Multiplier seri \(R_m = (n-1)R_d\). Pada listrik AC rumah tangga, pakai nilai efektif \(V_{\text{rms}} = V_0/\sqrt{2}\) dan jaga keselamatan dengan isolasi kering serta pembumian (<em>grounding</em>).
+            </p>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

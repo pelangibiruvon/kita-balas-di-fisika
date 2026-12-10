@@ -26,6 +26,26 @@ window.STUDY_CATALOG = [
     isTemplate: false
   },
   {
+    id: "fisika-02-listrik-dinamis",
+    subject: "fisika",
+    subjectLabel: "Fisika Dasar",
+    chapter: "Bab 02",
+    title: "Listrik Dinamis: Arus, Hukum Ohm, Rangkaian DC, Kirchhoff, Alat Ukur & AC",
+    subtitle:
+      "Dari aliran muatan mikroskopis & Hukum Ohm, rangkaian seri-paralel, jembatan Wheatstone/Delta-Y, Hukum Kirchhoff, Hukum Joule, shunt/multiplier, hingga AC (RMS) dan grounding.",
+    path: "fisika/02-listrik-dinamis.html",
+    references: [
+      "PPT Kuliah Listrik Dinamis",
+      "Halliday Ed.10 Bab 26-27",
+      "Halliday Ed.7 Jilid 2",
+      "Mikrajuddin ITB & Giancoli"
+    ],
+    tags: ["Listrik Dinamis", "Hukum Ohm", "Kirchhoff", "Wheatstone & AC"],
+    qaCount: 0,
+    updatedAt: "2026-12-10",
+    isTemplate: false
+  },
+  {
     id: "template-catatan-feynman-cornell",
     subject: "template",
     subjectLabel: "Template & Demo",
