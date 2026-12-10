@@ -1,0 +1,1107 @@
+/* ==========================================================================
+   KITA BALAS DI FISIKA — Shared Study Note Theme (Clean Pastel Semantik)
+   Feynman Technique + Right-Column Cornell Cues + Print-Ready PDF (A4/B5)
+   ========================================================================== */
+
+:root {
+  --bg-page: #f1f5f9;
+  --bg-sheet: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --text-soft: #64748b;
+  --border-subtle: #e2e8f0;
+
+  /* 6 Semantic Memory Colors */
+  --teal-accent: #14b8a6;
+  --teal-dark: #0f766e;
+  --teal-bg: #f0fdfa;
+  --teal-border: #99f6e4;
+
+  --rose-accent: #f43f5e;
+  --rose-dark: #be123c;
+  --rose-bg: #fff1f2;
+  --rose-border: #fecdd3;
+
+  --violet-accent: #8b5cf6;
+  --violet-dark: #6d28d9;
+  --violet-bg: #f5f3ff;
+  --violet-border: #ddd6fe;
+
+  --amber-accent: #f59e0b;
+  --amber-dark: #b45309;
+  --amber-bg: #fffbeb;
+  --amber-border: #fde68a;
+
+  --emerald-accent: #10b981;
+  --emerald-dark: #047857;
+  --emerald-bg: #ecfdf5;
+  --emerald-border: #a7f3d0;
+
+  --sky-accent: #0ea5e9;
+  --sky-dark: #0369a1;
+  --sky-bg: #f0f9ff;
+  --sky-border: #bae6fd;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   1. Sticky Top Interactive Toolbar (Hidden when printing PDF)
+   -------------------------------------------------------------------------- */
+.note-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 16px;
+}
+
+.toolbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-btn,
+.toolbar-select {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-main);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.toolbar-btn:hover,
+.toolbar-select:hover {
+  border-color: var(--teal-accent);
+  background: #f8fafc;
+}
+
+.toolbar-btn:active {
+  transform: translateY(1px);
+}
+
+.toolbar-btn.is-active {
+  background: var(--amber-bg);
+  border-color: var(--amber-accent);
+  color: var(--amber-dark);
+}
+
+.toolbar-btn.is-primary {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+  color: #ffffff;
+}
+
+.toolbar-btn.is-primary:hover {
+  background: #115e59;
+  border-color: #115e59;
+}
+
+.toolbar-select {
+  max-width: 240px;
+  padding-right: 26px;
+  background-image: linear-gradient(45deg, transparent 50%, #64748b 50%),
+    linear-gradient(135deg, #64748b 50%, transparent 50%);
+  background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.offline-math-banner {
+  display: none;
+  max-width: 1140px;
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-accent);
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.offline-math-banner.is-visible {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   2. Main Paper Sheet Container
+   -------------------------------------------------------------------------- */
+.note-shell {
+  max-width: 1140px;
+  margin: 18px auto 52px;
+  padding: 0 16px;
+}
+
+.note-sheet {
+  background-color: var(--bg-sheet);
+  border: 1px solid #cbd5e1;
+  border-radius: 18px;
+  box-shadow: 0 14px 36px -12px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+.note-sheet.has-dot-grid {
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Note Header & Color Memory Legend
+   -------------------------------------------------------------------------- */
+.note-header {
+  padding: 26px 30px 20px;
+  border-bottom: 2px solid var(--border-subtle);
+  background: linear-gradient(
+    100deg,
+    rgba(240, 253, 250, 0.94) 0%,
+    rgba(255, 255, 255, 0.96) 55%,
+    rgba(255, 241, 242, 0.9) 100%
+  );
+}
+
+.header-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.subject-badge,
+.chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.subject-badge.is-fisika {
+  background: var(--teal-dark);
+  color: #ffffff;
+}
+
+.subject-badge.is-matematika {
+  background: var(--violet-dark);
+  color: #ffffff;
+}
+
+.subject-badge.is-lainnya {
+  background: var(--sky-dark);
+  color: #ffffff;
+}
+
+.subject-badge.is-template {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.chapter-badge {
+  background: #f1f5f9;
+  color: var(--text-muted);
+  border: 1px solid #cbd5e1;
+}
+
+.header-refs {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.note-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  line-height: 1.25;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+}
+
+.note-subtitle {
+  margin: 8px 0 0;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  max-width: 78ch;
+}
+
+.highlighter-teal {
+  background: linear-gradient(180deg, transparent 58%, #99f6e4 58%);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.highlighter-rose {
+  background: linear-gradient(180deg, transparent 58%, #fecdd3 58%);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+.color-legend {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(203, 213, 225, 0.75);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+}
+
+.legend-title {
+  font-weight: 700;
+  color: var(--text-soft);
+  margin-right: 4px;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.legend-pill.is-teal {
+  background: var(--teal-bg);
+  color: var(--teal-dark);
+  border-color: var(--teal-border);
+}
+.legend-pill.is-teal .legend-dot { background: var(--teal-accent); }
+
+.legend-pill.is-rose {
+  background: var(--rose-bg);
+  color: var(--rose-dark);
+  border-color: var(--rose-border);
+}
+.legend-pill.is-rose .legend-dot { background: var(--rose-accent); }
+
+.legend-pill.is-violet {
+  background: var(--violet-bg);
+  color: var(--violet-dark);
+  border-color: var(--violet-border);
+}
+.legend-pill.is-violet .legend-dot { background: var(--violet-accent); }
+
+.legend-pill.is-amber {
+  background: var(--amber-bg);
+  color: var(--amber-dark);
+  border-color: var(--amber-accent);
+}
+.legend-pill.is-amber .legend-dot { background: var(--amber-accent); }
+
+.legend-pill.is-emerald {
+  background: var(--emerald-bg);
+  color: var(--emerald-dark);
+  border-color: var(--emerald-border);
+}
+.legend-pill.is-emerald .legend-dot { background: var(--emerald-accent); }
+
+.legend-pill.is-sky {
+  background: var(--sky-bg);
+  color: var(--sky-dark);
+  border-color: var(--sky-border);
+}
+.legend-pill.is-sky .legend-dot { background: var(--sky-accent); }
+
+/* --------------------------------------------------------------------------
+   4. Subbab 2-Column Layout (Left ~67% Content | Right ~33% Cornell Cues)
+   -------------------------------------------------------------------------- */
+.subbab-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.subbab-row {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.subbab-row + .subbab-row {
+  border-top: 2px dashed #cbd5e1;
+}
+
+.col-content {
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.col-cornell {
+  padding: 20px;
+  background-color: rgba(255, 251, 235, 0.72);
+  border-top: 2px solid var(--amber-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 860px) {
+  .subbab-row {
+    grid-template-columns: minmax(0, 2fr) minmax(275px, 1fr);
+  }
+
+  .col-content {
+    padding: 26px 28px;
+    border-right: 2px solid #fda4af;
+  }
+
+  .col-cornell {
+    padding: 24px 22px;
+    border-top: none;
+  }
+}
+
+.subbab-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.subbab-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 8px;
+  background: var(--teal-dark);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.subbab-num.is-emerald {
+  background: var(--emerald-dark);
+}
+
+.subbab-heading h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* --------------------------------------------------------------------------
+   5. Semantic Cards (Left Column)
+   -------------------------------------------------------------------------- */
+.card-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* TEAL: Intuisi Feynman */
+.card-feynman {
+  background: rgba(240, 253, 250, 0.92);
+  border: 1px solid var(--teal-border);
+  border-left: 4px solid var(--teal-accent);
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+
+.card-feynman .card-eyebrow {
+  color: var(--teal-dark);
+}
+
+.card-feynman p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-main);
+}
+
+.card-feynman p + p {
+  margin-top: 8px;
+}
+
+/* CORAL/ROSE: Rumus Dasar */
+.card-formula {
+  background: rgba(255, 241, 242, 0.85);
+  border: 2px solid #fda4af;
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+
+.card-formula .card-eyebrow {
+  color: var(--rose-dark);
+}
+
+.card-formula .card-tag {
+  background: #ffe4e6;
+  color: var(--rose-dark);
+}
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .formula-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.formula-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
+.formula-item {
+  background: #ffffff;
+  border: 1px solid var(--rose-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.formula-math {
+  font-size: 1.06rem;
+  color: #881337;
+  overflow-x: auto;
+}
+
+.formula-caption {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* WHITE: Diagram Visual (SVG / Gambar Lokal) */
+.card-visual {
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.visual-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.visual-type {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.svg-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.local-figure-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.card-visual figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+/* VIOLET: Elaborasi Logika -> Turunan */
+.card-derivation {
+  background: rgba(245, 243, 255, 0.85);
+  border: 1px solid var(--violet-border);
+  border-left: 4px solid var(--violet-accent);
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+
+.card-derivation .card-eyebrow {
+  color: var(--violet-dark);
+}
+
+.card-derivation .card-tag {
+  background: #ede9fe;
+  color: var(--violet-dark);
+}
+
+.step-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.91rem;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--violet-dark);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.math-block {
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid var(--violet-border);
+  border-radius: 8px;
+  color: #2e1065;
+  overflow-x: auto;
+}
+
+.math-block .katex-display {
+  margin: 0.25em 0;
+}
+
+.condition-box {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  font-size: 0.85rem;
+  color: #9a3412;
+}
+
+/* EMERALD: Contoh Soal Referensi (1-3 soal efisien) */
+.card-example {
+  background: rgba(236, 253, 245, 0.86);
+  border: 1.5px solid #6ee7b7;
+  border-radius: 12px;
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-example .card-eyebrow {
+  margin-bottom: 0;
+  color: var(--emerald-dark);
+}
+
+.ref-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #6ee7b7;
+  color: var(--emerald-dark);
+}
+
+.example-problem {
+  background: #ffffff;
+  border: 1px solid var(--emerald-border);
+  border-radius: 9px;
+  padding: 11px 14px;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.example-problem p {
+  margin: 0;
+}
+
+.solution-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.solution-steps p {
+  margin: 0;
+}
+
+.sanity-check {
+  font-weight: 600;
+  color: var(--emerald-dark);
+}
+
+/* SKY: Pojok Diskusi & Q&A Saya (Living Q&A) */
+.card-qa {
+  background: rgba(240, 249, 255, 0.9);
+  border: 2px solid #7dd3fc;
+  border-radius: 12px;
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-qa .card-eyebrow {
+  margin-bottom: 0;
+  color: var(--sky-dark);
+}
+
+.card-qa .card-tag {
+  background: #e0f2fe;
+  color: var(--sky-dark);
+}
+
+.qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qa-item {
+  background: #ffffff;
+  border: 1px solid var(--sky-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.qa-question {
+  margin: 0 0 6px;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+
+.qa-answer {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.qa-answer p {
+  margin: 0;
+}
+
+.qa-empty {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   6. Right Column: Cornell Cue Questions (Click-to-Reveal)
+   -------------------------------------------------------------------------- */
+.cornell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #fcd34d;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #92400e;
+}
+
+.cornell-hint {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--amber-dark);
+}
+
+.cornell-cue {
+  background: #ffffff;
+  border: 1.5px solid #fcd34d;
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(180, 83, 9, 0.06);
+}
+
+.cue-trigger {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 12px 13px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.cue-trigger:hover {
+  background: rgba(254, 243, 199, 0.45);
+}
+
+.cue-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.cue-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+
+.cue-badge.is-logika {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cue-badge.is-jebakan {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.cue-badge.is-intuisi {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.cue-badge.is-aplikasi {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.cue-badge.is-qa {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.cue-question {
+  margin: 0;
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.cue-chevron {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber-dark);
+  margin-top: 3px;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.cornell-cue.is-open .cue-chevron {
+  transform: rotate(180deg);
+}
+
+.cue-answer {
+  display: none;
+  padding: 10px 13px 12px;
+  border-top: 1px solid var(--amber-border);
+  background: rgba(255, 251, 235, 0.58);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.cue-answer p {
+  margin: 0;
+}
+
+.cornell-cue.is-open .cue-answer {
+  display: block;
+}
+
+.cornell-keywords {
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1.5px dashed #fbbf24;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cornell-keywords strong {
+  color: #92400e;
+}
+
+/* --------------------------------------------------------------------------
+   7. Footer: Cornell 30-Second Summary
+   -------------------------------------------------------------------------- */
+.note-summary {
+  background: #f8fafc;
+  border-top: 2px solid var(--border-subtle);
+  padding: 22px 28px 26px;
+}
+
+.summary-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.summary-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.summary-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid #94a3b8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.84rem;
+  color: var(--text-main);
+}
+
+.summary-card.is-teal { border-top-color: var(--teal-accent); }
+.summary-card.is-violet { border-top-color: var(--violet-accent); }
+.summary-card.is-rose { border-top-color: var(--rose-accent); }
+
+.summary-card strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+}
+
+.summary-card.is-teal strong { color: var(--teal-dark); }
+.summary-card.is-violet strong { color: var(--violet-dark); }
+.summary-card.is-rose strong { color: var(--rose-dark); }
+
+/* --------------------------------------------------------------------------
+   8. Print / Save to PDF Stylesheet (A4 / B5 Ready)
+   -------------------------------------------------------------------------- */
+@page {
+  size: A4 portrait;
+  margin: 10mm 11mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    font-size: 10pt;
+    line-height: 1.48;
+  }
+
+  .note-toolbar,
+  .no-print,
+  .cue-chevron,
+  .cornell-hint,
+  .offline-math-banner {
+    display: none !important;
+  }
+
+  .note-shell {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .note-sheet {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .note-header {
+    padding: 12pt 14pt 10pt !important;
+  }
+
+  /* Critical: A4 print width is often < 860px, so force 2 columns explicitly */
+  .subbab-row {
+    display: grid !important;
+    grid-template-columns: 65% 35% !important;
+  }
+
+  .col-content {
+    padding: 12pt 14pt !important;
+    border-right: 1.5pt solid #fda4af !important;
+    gap: 10pt !important;
+  }
+
+  .col-cornell {
+    padding: 12pt 11pt !important;
+    border-top: none !important;
+    gap: 8pt !important;
+  }
+
+  .card-feynman,
+  .card-formula,
+  .card-visual,
+  .card-derivation,
+  .card-example,
+  .card-qa,
+  .qa-item,
+  .cornell-cue,
+  .cornell-keywords,
+  .summary-card,
+  .note-summary {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cue-trigger {
+    padding: 8pt 10pt;
+  }
+
+  .cue-answer {
+    padding: 7pt 10pt 9pt;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .note-summary {
+    padding: 12pt 14pt !important;
+  }
+}

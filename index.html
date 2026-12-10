@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kita Balas di Fisika — Perpustakaan Rangkuman Feynman &amp; Cornell</title>
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <script defer src="data/catalog.js"></script>
+  <script defer src="assets/js/dashboard.js"></script>
+</head>
+<body>
+  <main class="dash-shell">
+
+    <!-- HERO SECTION -->
+    <section class="dash-hero">
+      <div class="hero-top">
+        <div>
+          <span class="hero-eyebrow">Workspace Belajar · Multi-Mapel</span>
+          <h1 class="hero-title">📚 Kita Balas di Fisika</h1>
+          <p class="hero-desc">
+            Perpustakaan rangkuman <strong>Fisika, Matematika, dan pelajaran lainnya</strong> dengan
+            <strong>Teknik Feynman</strong>, jembatan kalkulus, <strong>Pemantik Cornell (kanan)</strong>,
+            dan catatan <strong>Q&amp;A pribadimu</strong>. Bisa dibuka langsung tanpa server lokal dan dicetak ke PDF A4.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="action-link is-primary" href="templates/template-catatan.html">
+            🧪 Coba Template &amp; Demo Layout
+          </a>
+          <a class="action-link" href="#daftar-referensi">
+            📖 6 Buku Referensi
+          </a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="stat-notes" class="stat-value">0</div>
+          <div class="stat-label">Bab Rangkuman Selesai</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-qa" class="stat-value">1</div>
+          <div class="stat-label">Poin Q&amp;A Tersimpan</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-refs" class="stat-value">6</div>
+          <div class="stat-label">Buku Referensi Fisika</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER & SEARCH -->
+    <section class="controls-bar" aria-label="Filter dan Pencarian Rangkuman">
+      <div class="filter-pills" role="group" aria-label="Filter Mata Pelajaran">
+        <button type="button" class="filter-pill is-active" data-filter="all">Semua</button>
+        <button type="button" class="filter-pill" data-filter="fisika">⚛️ Fisika</button>
+        <button type="button" class="filter-pill" data-filter="matematika">∑ Matematika</button>
+        <button type="button" class="filter-pill" data-filter="lainnya">📘 Lainnya</button>
+        <button type="button" class="filter-pill" data-filter="template">🧪 Template</button>
+      </div>
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="🔍 Cari judul bab, konsep, rumus, atau buku..."
+          aria-label="Cari catatan"
+        />
+      </div>
+    </section>
+
+    <!-- CATALOG CARDS -->
+    <section id="catalog-grid" class="catalog-grid" aria-live="polite"></section>
+
+    <!-- HOW TO USE & REFERENCES -->
+    <section class="info-grid">
+      <article class="info-panel">
+        <h2>🧭 Cara Memakai Workspace Ini Setiap Belajar</h2>
+        <ol class="guide-list">
+          <li>
+            <strong>Minta Bab Baru di Chat:</strong> Cukup ketik misalnya
+            <em>"Buatin rangkuman Dinamika Hukum Newton"</em> — agen otomatis mengikuti aturan di
+            <code>GEMINI.md</code> dan menyimpannya ke folder <code>fisika/</code> (atau <code>matematika/</code> / <code>lainnya/</code>).
+          </li>
+          <li>
+            <strong>Tanya-Jawab (Living Q&amp;A):</strong> Setiap kamu bertanya atau klarifikasi konsep saat belajar,
+            pencerahannya otomatis dicatat ke blok biru <strong>Pojok Diskusi &amp; Q&amp;A Saya</strong> di file bab terkait
+            dan menambah kartu pemantik Cornell baru.
+          </li>
+          <li>
+            <strong>Uji Ingatan &amp; Cetak PDF:</strong> Buka catatan, tutup semua jawaban Cornell lalu klik satu per satu untuk tes
+            <em>active recall</em>. Tekan tombol <strong>🖨️ Cetak / Save PDF</strong> (atau <code>Ctrl+P</code>) untuk mencetak versi latihan atau versi berjawaban.
+          </li>
+        </ol>
+      </article>
+
+      <article id="daftar-referensi" class="info-panel">
+        <h2>📚 6 Buku Referensi Utama Fisika Dasar</h2>
+        <ul id="reference-list" class="ref-list"></ul>
+      </article>
+    </section>
+
+  </main>
+</body>
+</html>

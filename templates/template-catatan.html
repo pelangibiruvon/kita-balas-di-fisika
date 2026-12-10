@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Template &amp; Demo Catatan — Kita Balas di Fisika</title>
+
+  <!-- Shared Theme (Clean Pastel Semantik + Print-Ready A4) -->
+  <link rel="stylesheet" href="../assets/css/note-theme.css" />
+
+  <!-- KaTeX Online CDN (Ringan, tajam untuk rumus matematika/fisika) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Shared Interactivity (Cornell Click-to-Reveal, Dot-Grid, Print, TOC) -->
+  <script defer src="../assets/js/note-interactive.js"></script>
+</head>
+<body>
+
+  <!-- =======================================================================
+       TOP STICKY TOOLBAR (Otomatis hilang saat Save to PDF / Ctrl+P)
+       ======================================================================= -->
+  <nav class="note-toolbar" aria-label="Navigasi dan Kontrol Catatan">
+    <div class="toolbar-inner">
+      <div class="toolbar-group">
+        <a class="toolbar-btn" href="../index.html">← Rak Buku</a>
+        <select id="toc-jump" class="toolbar-select" aria-label="Lompat ke Subbab">
+          <option value="">📑 Lompat ke Subbab...</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-toggle-all-cues" type="button" class="toolbar-btn" aria-pressed="false">
+          👁️ Buka Semua Jawaban Cornell
+        </button>
+        <button id="btn-toggle-grid" type="button" class="toolbar-btn" aria-pressed="true">
+          ⠿ Kertas: Dot-Grid
+        </button>
+        <button id="btn-print-pdf" type="button" class="toolbar-btn is-primary">
+          🖨️ Cetak / Save PDF
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Fallback notice if user opens without internet -->
+  <div id="offline-math-banner" class="offline-math-banner" role="status">
+    ⚠️ Mode offline terdeteksi: CDN KaTeX tidak dapat dimuat sehingga rumus tampil dalam notasi teks LaTeX mentah. Sambungkan internet lalu muat ulang halaman untuk rendering rumus tajam.
+  </div>
+
+  <!-- =======================================================================
+       MAIN NOTE PAPER SHEET
+       ======================================================================= -->
+  <main class="note-shell">
+    <article class="note-sheet has-dot-grid">
+
+      <!-- 1. HEADER BAB & LEGENDA 6 WARNA SEMANTIK -->
+      <header class="note-header">
+        <div class="header-top-row">
+          <div class="badge-group">
+            <!-- Pilihan kelas: is-fisika | is-matematika | is-lainnya | is-template -->
+            <span class="subject-badge is-template">TEMPLATE &amp; CONTOH DEMO</span>
+            <span class="chapter-badge">Fisika Dasar 1 · Contoh Bab 01</span>
+          </div>
+          <span class="header-refs">Ref: Halliday Ed. 10 · Mikrajuddin ITB · Giancoli</span>
+        </div>
+
+        <h1 class="note-title">
+          Kinematika 1D: <span class="highlighter-teal">Dari Grafik ke Rumus GLBB</span>
+        </h1>
+        <p class="note-subtitle">
+          Halaman ini adalah <strong>master template &amp; demo siap uji coba</strong>. Pelajari bagaimana tiap blok warna bekerja, uji klik pertanyaan Cornell di kanan, lalu coba tekan <strong>Cetak / Save PDF (Ctrl+P)</strong>!
+        </p>
+
+        <!-- Legenda Kode Warna untuk Ingatan -->
+        <div class="color-legend" aria-label="Kode Warna Semantik">
+          <span class="legend-title">Kode Warna:</span>
+          <span class="legend-pill is-teal"><span class="legend-dot"></span> Intuisi Feynman</span>
+          <span class="legend-pill is-rose"><span class="legend-dot"></span> Rumus Dasar</span>
+          <span class="legend-pill is-violet"><span class="legend-dot"></span> Elaborasi → Turunan</span>
+          <span class="legend-pill is-amber"><span class="legend-dot"></span> Pemantik Cornell (Kanan)</span>
+          <span class="legend-pill is-emerald"><span class="legend-dot"></span> Contoh Soal Ref</span>
+          <span class="legend-pill is-sky"><span class="legend-dot"></span> Pojok Q&amp;A Saya</span>
+        </div>
+      </header>
+
+      <!-- =====================================================================
+           2. BODY: BARIS SUBBAB 2-KOLOM (KIRI ~67% MATERI | KANAN ~33% CORNELL)
+           ===================================================================== -->
+      <div class="subbab-list">
+
+        <!-- SUBBAB 0.1 -->
+        <section class="subbab-row" id="subbab-1" data-subbab="0.1 Kenapa Rumus Jarak Ada Angka 1/2?">
+          <!-- KOLOM KIRI: FEYNMAN + RUMUS DASAR + VISUAL + ELABORASI -->
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">0.1</span>
+              <h2>Kenapa Rumus Jarak Ada Angka <span class="highlighter-rose">½</span>-nya?</h2>
+            </div>
+
+            <!-- BLOK TEAL: INTUISI FEYNMAN -->
+            <div class="card-feynman">
+              <div class="card-eyebrow">
+                <span>🧠 Intuisi Feynman (Bayangkan Dulu!)</span>
+              </div>
+              <p>
+                Bayangkan kamu naik motor dari lampu merah: di detik awal kecepatanmu \(v_0\), lalu kamu tarik gas secara konstan sehingga tiap detik kecepatan bertambah sebesar \(a\).
+              </p>
+              <p>
+                Jika kamu <em>tidak menambah gas</em>, jarak tempuhmu hanya \(v_0 t\) (berbentuk <strong>persegi panjang</strong>). Karena kamu mengegas rata, ada <strong>tambahan jarak berbentuk segitiga</strong> — dan luas segitiga selalu membawa faktor <strong>\(\frac{1}{2} \times \text{alas} \times \text{tinggi}\)</strong>!
+              </p>
+            </div>
+
+            <!-- BLOK CORAL/ROSE: RUMUS DASAR (AKAR KONSEP) -->
+            <div class="card-formula">
+              <div class="card-eyebrow">
+                <span>🔑 Rumus Dasar (Cukup Pegang 2 Definisi Ini)</span>
+                <span class="card-tag">Akar Konsep</span>
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[ v = \frac{dx}{dt} \]</div>
+                  <p class="formula-caption">Kecepatan = laju perubahan posisi tiap detik</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[ a = \frac{dv}{dt} \]</div>
+                  <p class="formula-caption">Percepatan = laju perubahan kecepatan tiap detik</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- BLOK PUTIH: VISUAL DIAGRAM SVG PRESISI -->
+            <figure class="card-visual">
+              <div class="visual-header">
+                <span>📐 Visual Fisika (SVG Presisi): Luas di Bawah Grafik \(v\text{--}t\) = Perpindahan \(\Delta x\)</span>
+                <span class="visual-type">Diagram Teknis</span>
+              </div>
+              <svg viewBox="0 0 580 225" class="svg-diagram" role="img" aria-label="Grafik kecepatan terhadap waktu dengan luas persegi panjang v0 kali t dan segitiga setengah a t kuadrat">
+                <defs>
+                  <marker id="arrow-demo-01" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                  </marker>
+                </defs>
+
+                <!-- Shaded areas -->
+                <rect x="74" y="118" width="266" height="66" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.5" />
+                <polygon points="74,118 340,118 340,42" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5" />
+
+                <!-- Coordinate axes -->
+                <line x1="74" y1="184" x2="395" y2="184" stroke="#334155" stroke-width="2" marker-end="url(#arrow-demo-01)" />
+                <line x1="74" y1="184" x2="74" y2="18" stroke="#334155" stroke-width="2" marker-end="url(#arrow-demo-01)" />
+
+                <!-- Velocity line -->
+                <line x1="74" y1="118" x2="340" y2="42" stroke="#e11d48" stroke-width="3" />
+                <circle cx="74" cy="118" r="4.5" fill="#e11d48" />
+                <circle cx="340" cy="42" r="4.5" fill="#e11d48" />
+
+                <!-- Dashed projection -->
+                <line x1="74" y1="42" x2="340" y2="42" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
+
+                <!-- Axis & value labels -->
+                <text x="403" y="188" font-size="12.5" font-weight="700" fill="#334155">t (waktu)</text>
+                <text x="61" y="15" font-size="13" font-weight="700" fill="#334155">v</text>
+                <text x="48" y="122" font-size="12.5" font-weight="700" fill="#0f766e">v₀</text>
+                <text x="24" y="46" font-size="12" font-weight="700" fill="#be123c">v₀ + at</text>
+                <text x="336" y="203" font-size="12.5" font-weight="700" fill="#334155">t</text>
+                <text x="66" y="203" font-size="12" fill="#64748b">0</text>
+
+                <!-- Area annotations -->
+                <text x="207" y="155" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Luas 1 = v₀ · t</text>
+                <text x="255" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">Luas 2 = ½ · t · (at)</text>
+                <text x="172" y="69" font-size="11.5" font-weight="700" fill="#be123c" transform="rotate(-16 172 69)">kemiringan = a (konstan)</text>
+
+                <!-- Delta v bracket -->
+                <line x1="352" y1="42" x2="352" y2="118" stroke="#7c3aed" stroke-width="1.5" />
+                <line x1="347" y1="42" x2="357" y2="42" stroke="#7c3aed" stroke-width="1.5" />
+                <line x1="347" y1="118" x2="357" y2="118" stroke="#7c3aed" stroke-width="1.5" />
+                <text x="364" y="84" font-size="12" font-weight="700" fill="#6d28d9">Δv = at</text>
+
+                <!-- Summary box inside SVG -->
+                <rect x="424" y="34" width="144" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="435" y="54" font-size="11.5" font-weight="700" fill="#334155">Total Perpindahan:</text>
+                <text x="435" y="76" font-size="12" font-weight="700" fill="#0f766e">■ Luas 1 = v₀t</text>
+                <text x="435" y="96" font-size="12" font-weight="700" fill="#6d28d9">▲ Luas 2 = ½at²</text>
+                <line x1="435" y1="108" x2="555" y2="108" stroke="#cbd5e1" />
+                <text x="435" y="130" font-size="12.5" font-weight="800" fill="#0f172a">Δx = v₀t + ½at²</text>
+              </svg>
+              <figcaption>
+                Faktor \(\frac{1}{2}\) bukan angka hafalan ajaib — ia lahir langsung dari bentuk <strong>segitiga</strong> tambahan kecepatan pada grafik \(v\text{--}t\).
+              </figcaption>
+            </figure>
+
+            <!-- BLOK VIOLET: ELABORASI LOGIKA -> RUMUS TURUNAN (JEMBATAN KALKULUS) -->
+            <div class="card-derivation">
+              <div class="card-eyebrow">
+                <span>🔗 Elaborasi: Dari Rumus Dasar → Rumus Turunan</span>
+                <span class="card-tag">Jembatan Kalkulus</span>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <strong>Cari kecepatan saat waktu \(t\)</strong> dengan membalik definisi \(a = \frac{dv}{dt}\) (untuk \(a\) konstan):
+                    <div class="math-block">\[ \int_{v_0}^{v} dv = \int_{0}^{t} a\,dt \implies v(t) = v_0 + at \]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    <strong>Jumlahkan seluruh irisan jarak kecil \(dx = v(t)\,dt\)</strong> — secara visual sama persis dengan menghitung <em>luas persegi panjang + segitiga</em> pada grafik di atas:
+                    <div class="math-block">\[ \Delta x = \int_{0}^{t} (v_0 + at)\,dt = v_0 t + \frac{1}{2}at^2 \]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">3</span>
+                  <div class="step-body">
+                    <strong>Hilangkan waktu \(t\) bila tidak diketahui di soal:</strong> substitusikan \(t = \frac{v - v_0}{a}\) ke persamaan \(\Delta x\) sehingga diperoleh:
+                    <div class="math-block">\[ v^2 = v_0^2 + 2a\Delta x \]</div>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="condition-box">
+                <strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Ketiga rumus turunan GLBB di atas <strong>hanya berlaku jika percepatan \(a\) konstan</strong>. Jika \(a(t)\) berubah terhadap waktu, tinggalkan rumus instan dan kembali ke integral dasar!
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: PERTANYAAN PEMANTIK CORNELL -->
+          <aside class="col-cornell" aria-label="Pertanyaan Pemantik Cornell Subbab 0.1">
+            <div class="cornell-header">
+              <span>❓ Pemantik Cornell (0.1)</span>
+              <span class="cornell-hint">Klik untuk cek</span>
+            </div>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA RUMUS</span>
+                  <p class="cue-question">Tanpa melihat rumus, jelaskan dalam 1 kalimat dari mana asal faktor \(\frac{1}{2}\) pada \(\frac{1}{2}at^2\)!</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Inti Jawaban:</strong> Karena kecepatan naik linear dari \(v_0\) ke \(v_0 + at\), tambahan jaraknya membentuk <strong>segitiga</strong> di grafik \(v\text{--}t\) (luas \(= \frac{1}{2} \cdot t \cdot at\)), setara dengan hasil integral \(\int t\,dt = \frac{1}{2}t^2\).</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN UJIAN</span>
+                  <p class="cue-question">Bolehkah memakai \(\Delta x = v_0 t + \frac{1}{2}at^2\) bila mobil mengalami percepatan \(a(t) = 3t\text{ m/s}^2\)?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Tidak boleh!</strong> Percepatan \(a(t) = 3t\) tidak konstan (grafik \(v\text{--}t\) melengkung, bukan segitiga). Wajib kembali ke rumus dasar dan mengintegralkan \(a(t)\) dua kali.</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">CEK INTUISI</span>
+                  <p class="cue-question">Jika \(v_0 = 0\) dan \(a\) konstan, apakah jarak tempuh dalam \(4\text{ s}\) sama dengan \(2\times\) jarak dalam \(2\text{ s}\)?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>Bukan \(2\times\), melainkan \(4\times\)!</strong> Karena \(\Delta x \propto t^2\): di 2 detik terakhir, kecepatan rata-rata benda jauh lebih besar daripada di 2 detik pertama.</p>
+              </div>
+            </article>
+
+            <div class="cornell-keywords">
+              <strong>🏷️ Kata Kunci Ingatan:</strong><br />
+              kemiringan \(v\text{--}t\) = \(a\), luas \(v\text{--}t\) = \(\Delta x\), syarat mutlak: \(a\) konstan.
+            </div>
+          </aside>
+        </section>
+
+        <!-- SUBBAB 0.2 -->
+        <section class="subbab-row" id="subbab-2" data-subbab="0.2 Contoh Soal Referensi &amp; Pojok Q&amp;A">
+          <!-- KOLOM KIRI: CONTOH SOAL REFERENSI + LIVING Q&A -->
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num is-emerald">0.2</span>
+              <h2>Contoh Soal Terpilih (1–3 Soal Efisien) &amp; Pojok Q&amp;A Saya</h2>
+            </div>
+
+            <!-- BLOK EMERALD: CONTOH SOAL DARI 6 REFERENSI -->
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>✅ Contoh Soal 1 — Menguji Logika Pengereman</span>
+                <span class="ref-badge">📚 Ref: Halliday, Resnick &amp; Walker (Ed. 10, Bab 2)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah kereta melaju dengan kecepatan awal \(v_0 = 20\text{ m/s}\), lalu direm dengan perlambatan konstan \(4\text{ m/s}^2\) hingga berhenti total. Berapa jarak pengereman kereta tersebut?
+                </p>
+              </div>
+              <div class="solution-steps">
+                <p><strong>1. Cek Arah &amp; Syarat:</strong> Perlambatan konstan berarti \(a = -4\text{ m/s}^2\) (berlawanan arah gerak), dan berhenti artinya \(v_{\text{akhir}} = 0\).</p>
+                <p><strong>2. Logika Waktu Berhenti:</strong> Tiap detik kecepatan berkurang \(4\text{ m/s}\), sehingga dari \(20\text{ m/s}\) menuju \(0\) butuh waktu \(t = \frac{20}{4} = 5\text{ s}\).</p>
+                <p><strong>3. Luas Segitiga \(v\text{--}t\):</strong> Jarak pengereman adalah luas segitiga dari \(20\text{ m/s}\) ke \(0\) selama \(5\text{ s}\): \(\Delta x = \frac{1}{2}(5)(20) = \mathbf{50\text{ m}}\). <span class="sanity-check">(Cek rumus: \(v_0 t + \frac{1}{2}at^2 = 20(5) + \frac{1}{2}(-4)(5^2) = 100 - 50 = 50\text{ m}\) ✓)</span></p>
+              </div>
+            </div>
+
+            <!-- BLOK SKY BLUE: POJOK DISKUSI & Q&A SAYA -->
+            <div class="card-qa">
+              <div class="card-eyebrow">
+                <span>💬 Pojok Diskusi &amp; Q&amp;A Saya (Otomatis Terisi Saat Kamu Bertanya)</span>
+                <span class="card-tag">Living Feynman Note</span>
+              </div>
+              <div class="qa-list">
+                <div class="qa-item">
+                  <p class="qa-question">🙋 Pertanyaanku: "Kalau bola dilempar lurus ke atas, di titik puncak kecepatannya nol. Berarti percepatannya di puncak juga nol dong?"</p>
+                  <div class="qa-answer">
+                    <p><strong>💡 Pencerahan Feynman:</strong> <strong>Tidak!</strong> Percepatannya tetap \(a = -g \approx -9{,}8\text{ m/s}^2\) ke bawah. Bayangkan kalau di puncak \(v = 0\) <em>sekaligus</em> \(a = 0\), bola itu tidak akan pernah berubah kecepatannya dan bakal melayang diam selamanya di udara! Justru karena gravitasi tetap menariknya, nilai \(v\) melintas mulus dari positif \(\to 0\) (sesaat) \(\to\) negatif (mulai jatuh).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: CORNELL CUES SUBBAB 0.2 -->
+          <aside class="col-cornell" aria-label="Pertanyaan Pemantik Cornell Subbab 0.2">
+            <div class="cornell-header">
+              <span>❓ Pemantik Cornell (0.2)</span>
+              <span class="cornell-hint">Klik untuk cek</span>
+            </div>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">APLIKASI</span>
+                  <p class="cue-question">Pada Contoh Soal 1, jika kecepatan awal kereta \(2\times\) lipat (\(40\text{ m/s}\)) dengan rem sama, jarak rem jadi berapa kali lipat?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p><strong>\(4\times\) lipat (\(200\text{ m}\))!</strong> Waktu rem jadi \(2\times\) lipat (\(10\text{ s}\)) <em>dan</em> tinggi segitiga \(v_0\) juga \(2\times\) lipat, sehingga luasnya menjadi \(2 \times 2 = 4\times\) lipat (selaras dengan \(v^2 = v_0^2 + 2a\Delta x\)).</p>
+              </div>
+            </article>
+
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-qa">DARI Q&amp;A</span>
+                  <p class="cue-question">Kenapa benda bisa memiliki \(v = 0\) tetapi \(a \neq 0\) pada saat yang bersamaan?</p>
+                </div>
+                <span class="cue-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena \(v\) adalah <strong>nilai sesaat</strong>, sedangkan \(a = dv/dt\) adalah <strong>laju perubahan</strong> nilai tersebut. Saat berbalik arah, kecepatan melewati angka nol sesaat tetapi tarikan gravitasi tetap mengubah kecepatannya.</p>
+              </div>
+            </article>
+
+            <div class="cornell-keywords">
+              <strong>🏷️ Kata Kunci Ingatan:</strong><br />
+              perlambatan = tanda berlawanan arah gerak, jarak rem \(\propto v_0^2\), puncak lintasan: \(v = 0\) tapi \(a = -g\).
+            </div>
+          </aside>
+        </section>
+
+      </div>
+
+      <!-- =====================================================================
+           3. FOOTER: KESIMPULAN CORNELL (INTISARI 30 DETIK)
+           ===================================================================== -->
+      <footer class="note-summary">
+        <div class="summary-title-row">
+          <span class="summary-pill">📌 Kesimpulan Cornell (Intisari 30 Detik)</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card is-teal">
+            <strong>1. Akar Konsep</strong>
+            Cukup pegang \(v = dx/dt\) dan \(a = dv/dt\). Di grafik, turunan artinya kemiringan garis dan integral artinya luas di bawah kurva.
+          </div>
+          <div class="summary-card is-violet">
+            <strong>2. Alur Logika</strong>
+            Rumus GLBB bukan hafalan terpisah — semuanya muncul langsung dari menghitung luas trapesium/segitiga ketika \(a\) konstan.
+          </div>
+          <div class="summary-card is-rose">
+            <strong>3. Batas Pakai &amp; Jebakan</strong>
+            Begitu \(a\) berubah terhadap waktu, tinggalkan rumus instan GLBB! Dan ingat: \(v = 0\) di titik balik tidak berarti \(a = 0\).
+          </div>
+        </div>
+      </footer>
+
+    </article>
+  </main>
+</body>
+</html>

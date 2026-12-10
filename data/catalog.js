@@ -1,0 +1,50 @@
+/* ==========================================================================
+   KITA BALAS DI FISIKA — Workspace Catalog & Physics Book References
+   Loaded via <script src="data/catalog.js"> so index.html works directly
+   from file:/// in Windows Explorer without CORS issues.
+   ========================================================================== */
+
+window.STUDY_CATALOG = [
+  {
+    id: "template-catatan-feynman-cornell",
+    subject: "template",
+    subjectLabel: "Template & Demo",
+    chapter: "Panduan Utama",
+    title: "Master Template: Catatan Feynman + Cornell Kanan",
+    subtitle:
+      "Contoh demo siap uji coba: 6 warna semantik, rumus KaTeX, diagram SVG presisi, click-to-reveal Cornell, Pojok Q&A, dan siap cetak PDF A4.",
+    path: "templates/template-catatan.html",
+    references: ["Halliday Ed.10", "Mikrajuddin ITB"],
+    tags: ["Demo Interaktif", "Feynman", "Cornell", "Print PDF"],
+    qaCount: 1,
+    updatedAt: "2026-12-10",
+    isTemplate: true
+  }
+];
+
+window.STUDY_REFERENCES = [
+  {
+    citation: "Halliday, D., Resnick, R., & Walker, J. (2013). Fundamentals of Physics (10th ed.). John Wiley & Sons.",
+    role: "Utama: Checkpoint intuisi, penurunan kalkulus jernih, dan soal konseptual bertingkat."
+  },
+  {
+    citation: "Mikrajuddin, A. (2016). Fisika Dasar 1. Bandung: Institut Teknologi Bandung.",
+    role: "Utama (ID): Jembatan kalkulus runtut & gaya kuliah TPB/S1 Indonesia."
+  },
+  {
+    citation: "Giancoli, D. C. (2005). Physics: Principles with Applications (Vol. 1). Pearson Educación.",
+    role: "Intuisi Feynman: Analogi fenomena sehari-hari & pertanyaan konseptual."
+  },
+  {
+    citation: "Jewett, J. W., & Serway, R. (2008). Physics for Scientists and Engineers with Modern Physics.",
+    role: "Vektor & Diagram: Diagram Benda Bebas (FBD) tajam & analisis soal sistematis."
+  },
+  {
+    citation: "Satriawan, M. (2012). Fisika Dasar. Departemen Fisika, UGM.",
+    role: "Ringkas (ID): Pengecekan definisi inti dan notasi kuliah lokal."
+  },
+  {
+    citation: "Halliday, D., Resnick, R., & Walker, J. (2010). Fisika Dasar Edisi 7 Jilid 2. Jakarta: Erlangga.",
+    role: "Fisika Dasar 2 (ID): Rujukan istilah & soal lanjutan berbahasa Indonesia."
+  }
+];
