@@ -22,7 +22,7 @@ window.STUDY_CATALOG = [
     ],
     tags: ["Listrik Statis", "Hukum Coulomb", "Medan & Potensial", "Kapasitor"],
     qaCount: 0,
-    updatedAt: "2026-12-10",
+    updatedAt: "2026-12-13",
     isTemplate: false
   },
   {
@@ -42,7 +42,7 @@ window.STUDY_CATALOG = [
     ],
     tags: ["Listrik Dinamis", "Hukum Ohm", "Kirchhoff", "Wheatstone & AC"],
     qaCount: 0,
-    updatedAt: "2026-12-10",
+    updatedAt: "2026-12-13",
     isTemplate: false
   },
   {
@@ -56,8 +56,8 @@ window.STUDY_CATALOG = [
     path: "templates/template-catatan.html",
     references: ["Halliday Ed.10", "Mikrajuddin ITB"],
     tags: ["Demo Interaktif", "Feynman", "Cornell", "Print PDF"],
-    qaCount: 1,
-    updatedAt: "2026-12-10",
+    qaCount: 2,
+    updatedAt: "2026-12-13",
     isTemplate: true
   }
 ];

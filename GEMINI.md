@@ -18,7 +18,7 @@ Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran 
    - Setelah user belajar dari catatan di GitHub Pages, user berdiskusi atau menanyakan bagian yang belum dipahami di chat. Jawablah dengan Teknik Feynman yang jernih dan tetap mengacu pada buku sumber referensi.
 3. **Tahap 3 — Upload Hasil Diskusi ke GitHub Sesuai Persetujuan User (`GATE UPDATE DISKUSI`)**
    - **DILARANG meng-upload (`git push`) hasil diskusi ke GitHub Pages secara otomatis tanpa persetujuan user.**
-   - Setelah diskusi selesai atau saat user memberi persetujuan eksplisit untuk memperbarui catatan, integrasikan poin diskusi ke blok `.card-qa` (**Pojok Diskusi & Q&A Saya**) + kartu `.cornell-cue` (`DARI Q&A`) bila relevan + perbarui `qaCount` & `updatedAt` di `data/catalog.js`, baru jalankan `git add`, `git commit`, dan `git push origin main`.
+   - Setelah diskusi selesai atau saat user memberi persetujuan eksplisit untuk memperbarui catatan, integrasikan poin diskusi ke sub-bagian `.card-qa` yang sesuai (`.qa-group.is-konsep` atau `.qa-group.is-kasus`) + kartu `.cornell-cue` (`DARI Q&A`) bila relevan + perbarui `qaCount` & `updatedAt` di `data/catalog.js`, baru jalankan `git add`, `git commit`, dan `git push origin main`.
 
 ---
 
@@ -48,14 +48,14 @@ Workspace ini adalah sistem perpustakaan rangkuman belajar multi-mata pelajaran 
    - **Violet (`.card-derivation`)**: Peta Turunan — `.deriv-chain`, `.formula-tree`, `.step-list`, `.condition-box`.
    - **Amber (`.cornell-cue`)**: Pertanyaan Pemantik Cornell (Kolom Kanan).
    - **Emerald (`.card-example`)**: Contoh Soal langsung di akhir subbab berumus (dari PPT materi atau referensi).
-   - **Sky (`.card-qa`)**: Pojok Diskusi & Q&A Saya (*Living Q&A*).
+   - **Sky (`.card-qa`)**: Pojok Diskusi & Q&A Saya (*Living Q&A*) 2 bagian (Pengertian & Konsep vs Soal Hitungan & Kasus Nyata).
 5. **Contoh Soal Bergambar per Subbab Berumus (1–2 Soal Efisien)**
    - **Setiap subbab yang memperkenalkan rumus baru wajib langsung diikuti minimal 1 contoh soal (`.card-example`) di dalam subbab itu juga sebelum lanjut ke subbab berikutnya** (tetap efisien: 1–2 soal strategis per subbab berumus untuk melatih logika dan *sanity check*, bukan tumpukan latihan soal massal, kecuali user meminta khusus).
    - **Prioritas Soal Fisika Bergambar (Tipe Ujian)**: untuk Fisika, **utamakan soal yang memiliki gambar skematis khas soal ujian** (misal muatan & titik uji dengan jarak, balok/katrol/bidang miring, rangkaian, vektor, lintasan) di dalam `<figure class="example-visual">` pada `.example-problem`. **Utamakan screenshot/gambar langsung dari PPT/materi user atau sumber lain yang sesuai kurikulum** (disimpan ke `<mapel>/images/` + wajib disertai penjelasan) untuk menghemat token; buat SVG inline ringkas hanya jika gambar soal belum tersedia. Pengecualian: boleh tanpa gambar jika soalnya sangat dasar/fundamental dan memang tidak memerlukan gambar.
    - Sumber soal boleh diambil dari **PPT / file materi yang dikirim user** ATAU dari **6 buku referensi Fisika** di bawah (maupun buku teks standar untuk mapel lain), dengan sumber wajib dicantumkan pada `.ref-badge`.
-6. **Protokol *Living Q&A* (Sesuai Persetujuan User)**
-   - Jawab pertanyaan diskusi user di chat dengan Teknik Feynman + buku referensi.
-   - Tunggu persetujuan user sebelum meng-upload ke GitHub Pages. Setelah disetujui: tambahkan `.qa-item` ke blok `.card-qa`, tambahkan kartu `.cornell-cue` bertag `DARI Q&A` di `.col-cornell` subbab terkait bila mengungkap jebakan penting, perbarui `qaCount` & `updatedAt` di `data/catalog.js`, lalu push ke `origin main`.
+6. **Protokol *Living Q&A* 2-Bagian (Sesuai Persetujuan User)**
+   - Blok `.card-qa` **wajib dibagi dua** dalam `.qa-split`: (1) `.qa-group.is-konsep` untuk pertanyaan **Pengertian & Konsep** (mengapa ada/asal-usul hukum & makna fisis), dan (2) `.qa-group.is-kasus` untuk **Soal Hitungan & Kasus Nyata** (kasus kehidupan nyata, aplikasi & jebakan hitungan).
+   - Jawab pertanyaan diskusi user di chat dengan Teknik Feynman + buku referensi, lalu tunggu persetujuan user sebelum upload. Setelah disetujui: masukkan `.qa-item` ke `.qa-group` yang sesuai, tambahkan kartu `.cornell-cue` bertag `DARI Q&A` bila perlu, perbarui `qaCount` & `updatedAt` di `data/catalog.js`, lalu push ke `origin main`.
    - Jika bab yang ditanyakan belum ada file HTML-nya, tawarkan membuatkan rangkuman bab baru atau menyimpannya ke bab pilihan user.
 7. **Keterangan Lambang & Satuan (Sekali Saja per Bab, Tanpa Pengulangan)**
    - Setiap bab wajib mencantumkan keterangan lambang beserta satuannya di dalam `.symbol-legend` (contoh: `\(q\) = muatan (\(\text{C}\))`, `\(E\) = medan listrik (\(\text{N/C}\))`) saat lambang tersebut **pertama kali muncul** pada bab itu.
@@ -143,7 +143,22 @@ Format tag `.ref-badge`: `📚 Ref: PPT Materi Kuliah`, `📚 Ref: Halliday, Res
       </div>
       ```
     - `.card-example`: `.card-eyebrow` (judul + `span.ref-badge`) + `.example-problem` (`<p>` soal + `<figure class="example-visual">` berisi `<img class="local-figure-img" ...>` dari screenshot/sumber lain atau SVG ringkas bila gambar tidak tersedia, wajib ada `<figcaption>` penjelasan) + `.solution-steps` (akhiri dengan `span.sanity-check`) — **wajib langsung diletakkan di akhir setiap subbab berumus sebelum masuk subbab berikutnya**; lambang yang sudah dijelaskan sebelumnya di bab yang sama **tidak diulang**.
-    - `.card-qa`: `.card-eyebrow` + `.qa-list` berisi `.qa-item` (`p.qa-question` "🙋 Pertanyaanku: ..." + `div.qa-answer` "💡 Pencerahan Feynman: ...").
+    - `.card-qa` (wajib 2 bagian):
+      ```html
+      <div class="card-qa">
+        <div class="card-eyebrow"><span>💬 Pojok Diskusi &amp; Q&amp;A Saya</span><span class="card-tag">Living Q&amp;A · 2 Bagian</span></div>
+        <div class="qa-split">
+          <div class="qa-group is-konsep">
+            <div class="qa-group-head"><span class="qa-group-title">💡 Pengertian &amp; Konsep</span><span class="qa-group-badge">Kenapa &amp; Makna</span></div>
+            <div class="qa-list"><div class="qa-item"><p class="qa-question">🙋 ...</p><div class="qa-answer"><p><strong>💡 ...</strong></p></div></div></div>
+          </div>
+          <div class="qa-group is-kasus">
+            <div class="qa-group-head"><span class="qa-group-title">🧮 Soal Hitungan &amp; Kasus Nyata</span><span class="qa-group-badge">Kasus &amp; Hitungan</span></div>
+            <div class="qa-list"><p class="qa-empty">Belum ada Q&amp;A kasus/hitungan.</p></div>
+          </div>
+        </div>
+      </div>
+      ```
   - **Kolom Kanan (`aside.col-cornell`)**:
     - `.cornell-header` + 2–4 `article.cornell-cue`:
       ```html

@@ -1110,10 +1110,17 @@ body {
   font-size: 0.85rem;
   color: var(--text-main);
   line-height: 1.55;
+  overflow-wrap: break-word;
 }
 
 .qa-answer p {
   margin: 0;
+}
+
+.qa-answer .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0.35em 0;
 }
 
 .qa-empty {
@@ -1121,6 +1128,112 @@ body {
   font-size: 0.84rem;
   color: var(--text-soft);
   font-style: italic;
+}
+
+/* Split Layout Q&A: Pengertian/Konsep vs Soal Hitungan/Kasus Nyata */
+.qa-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .qa-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.qa-group {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid var(--sky-border);
+  border-top-width: 3px;
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.qa-group.is-konsep {
+  border-color: var(--teal-border);
+  border-top-color: var(--teal-accent);
+  background: rgba(240, 253, 250, 0.58);
+}
+
+.qa-group.is-kasus {
+  border-color: var(--emerald-border);
+  border-top-color: var(--emerald-accent);
+  background: rgba(236, 253, 245, 0.58);
+}
+
+.qa-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--sky-border);
+}
+
+.qa-group.is-konsep .qa-group-head {
+  border-bottom-color: var(--teal-border);
+}
+
+.qa-group.is-kasus .qa-group-head {
+  border-bottom-color: var(--emerald-border);
+}
+
+.qa-group-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--sky-dark);
+}
+
+.qa-group.is-konsep .qa-group-title {
+  color: var(--teal-dark);
+}
+
+.qa-group.is-kasus .qa-group-title {
+  color: var(--emerald-dark);
+}
+
+.qa-group-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: var(--sky-dark);
+}
+
+.qa-group.is-konsep .qa-group-badge {
+  background: #ccfbf1;
+  color: var(--teal-dark);
+}
+
+.qa-group.is-kasus .qa-group-badge {
+  background: #d1fae5;
+  color: var(--emerald-dark);
+}
+
+.qa-group.is-konsep .qa-item {
+  border-color: var(--teal-border);
+}
+
+.qa-group.is-konsep .qa-question {
+  color: #115e59;
+}
+
+.qa-group.is-kasus .qa-item {
+  border-color: var(--emerald-border);
+}
+
+.qa-group.is-kasus .qa-question {
+  color: #065f46;
 }
 
 /* --------------------------------------------------------------------------
@@ -1406,7 +1519,7 @@ body {
   .tree-branch,
   .card-example,
   .example-visual,
-  .card-qa,
+  .qa-group,
   .qa-item,
   .cornell-cue,
   .cornell-keywords,
@@ -1414,6 +1527,10 @@ body {
   .note-summary {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .qa-split {
+    grid-template-columns: 1fr !important;
   }
 
   .cue-trigger {
