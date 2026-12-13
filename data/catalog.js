@@ -76,8 +76,9 @@ window.STUDY_CATALOG = [
     path: "fisika/04-cahaya-dan-optik.html",
     references: [
       "PPT Kuliah Unpad (Cahaya & Optik)",
-      "Halliday Ed.10",
-      "Giancoli Ed.7"
+      "Halliday Ed.10 Bab 33-36",
+      "Giancoli Ed.7",
+      "Mikrajuddin ITB"
     ],
     tags: ["Optik Geometris", "Lensa & Cermin", "Interferensi & Difraksi", "Aplikasi Pertanian"],
     qaCount: 0,
