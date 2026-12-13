@@ -46,6 +46,26 @@ window.STUDY_CATALOG = [
     isTemplate: false
   },
   {
+    id: "fisika-03-osilasi-dan-gelombang",
+    subject: "fisika",
+    subjectLabel: "Fisika Dasar",
+    chapter: "Bab 03",
+    title: "Osilasi dan Gelombang: SHM, Bandul, Resonansi & Gelombang Berjalan",
+    subtitle:
+      "Dari gaya pemulih pegas & bandul sederhana, kekekalan energi & redaman/resonansi, hingga intensitas gelombang, superposisi, gelombang berdiri, refraksi, difraksi, dan persamaan gelombang berjalan.",
+    path: "fisika/03-osilasi-dan-gelombang.html",
+    references: [
+      "PPT Kuliah Unpad (Osilasi & Gelombang)",
+      "Giancoli Vol. 1 Bab 11",
+      "Halliday Ed.10 Bab 15-16",
+      "Mikrajuddin ITB"
+    ],
+    tags: ["SHM & Pegas", "Bandul & Resonansi", "Gelombang Berdiri", "Gelombang Berjalan"],
+    qaCount: 0,
+    updatedAt: "2026-12-13",
+    isTemplate: false
+  },
+  {
     id: "template-catatan-feynman-cornell",
     subject: "template",
     subjectLabel: "Template & Demo",

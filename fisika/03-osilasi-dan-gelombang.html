@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bab 03: Osilasi dan Gelombang — Kita Balas di Fisika</title>
+  <link rel="stylesheet" href="../assets/css/note-theme.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/note-interactive.js"></script>
+</head>
+<body>
+  <nav class="note-toolbar" aria-label="Navigasi Catatan">
+    <div class="toolbar-inner">
+      <div class="toolbar-group">
+        <a href="../index.html" class="toolbar-btn">← Rak Buku</a>
+        <select id="toc-jump" class="toolbar-select" aria-label="Lompat ke Subbab">
+          <option value="">Lompat ke Subbab...</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-toggle-all-cues" type="button" class="toolbar-btn">Buka Semua Cue</button>
+        <button id="btn-toggle-grid" type="button" class="toolbar-btn">Grid Titik</button>
+        <button id="btn-print-pdf" type="button" class="toolbar-btn is-primary">Cetak PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="offline-math-banner" class="offline-math-banner">
+    Mode offline terdeteksi: KaTeX CDN belum termuat, rumus ditampilkan sebagai teks LaTeX mentah.
+  </div>
+
+  <main class="note-shell">
+    <article class="note-sheet has-dot-grid">
+      <header class="note-header">
+        <div class="header-top-row">
+          <div class="badge-group">
+            <span class="subject-badge is-fisika">Fisika Dasar</span>
+            <span class="chapter-badge">Bab 03</span>
+          </div>
+          <span class="header-refs">📚 Ref: PPT Kuliah Unpad • Giancoli Bab 11 • Halliday Ed.10 Bab 15–16 • Mikrajuddin ITB</span>
+        </div>
+        <h1 class="note-title">Osilasi dan Gelombang</h1>
+        <p class="note-subtitle">
+          Dari gaya pemulih pegas &amp; bandul sederhana, kekekalan energi &amp; resonansi, hingga perambatan gelombang mekanik, superposisi, gelombang berdiri, dan persamaan gelombang berjalan.
+        </p>
+        <div class="color-legend" aria-label="Legenda Kode Warna">
+          <span class="legend-pill is-teal">Intuisi Feynman &amp; Aturan ★</span>
+          <span class="legend-pill is-rose">Rumus Dasar &amp; Batas Pakai</span>
+          <span class="legend-pill is-violet">Peta Turunan &amp; Kalkulus</span>
+          <span class="legend-pill is-amber">Checkpoint &amp; Cornell Cue</span>
+          <span class="legend-pill is-emerald">Contoh Soal 4-Tahap</span>
+          <span class="legend-pill is-sky">Living Q&amp;A</span>
+        </div>
+      </header>
+
+      <section class="chapter-opener" aria-label="Target Belajar dan Inti Cepat">
+        <div class="opener-grid">
+          <div class="opener-col">
+            <div class="opener-head">🎯 Target Belajar (Learning Objectives)</div>
+            <ol class="opener-list">
+              <li>Memahami syarat lahirnya Gerak Harmonik Sederhana (SHM) dari gaya pemulih linier \(F = -kx\) baik pada pegas horizontal maupun vertikal.</li>
+              <li>Menganalisis pertukaran energi potensial–kinetik serta menurunkan \(x(t), v(t), a(t)\), periode \(T\), dan frekuensi \(f\) pada pegas maupun bandul sudut kecil.</li>
+              <li>Membedakan jenis redaman (*underdamped, critically damped, overdamped*) dan memahami fenomena resonansi pada osilasi paksa.</li>
+              <li>Menghubungkan osilasi lokal dengan perambatan gelombang (\(v = \lambda f\)), intensitas (\(I \propto A^2/r^2\)), pemantulan, superposisi, gelombang berdiri, refraksi, difraksi, dan persamaan gelombang berjalan \(y(x,t)\).</li>
+            </ol>
+          </div>
+          <div class="opener-col is-key-ideas">
+            <div class="opener-head">💡 Inti Cepat (Key Ideas)</div>
+            <ul class="opener-list">
+              <li><strong>Osilasi vs Gelombang:</strong> Osilasi adalah gerak bolak-balik di satu lokasi; gelombang adalah <em>osilasi yang merambat</em> membawa energi tanpa memindahkan medium secara permanen.</li>
+              <li><strong>Periode Bebas Amplitudo:</strong> Pada SHM ideal, \(T = 2\pi\sqrt{m/k}\) (pegas) dan \(T = 2\pi\sqrt{\ell/g}\) (bandul sudut kecil) <em>tidak bergantung pada amplitudo \(A\)</em>.</li>
+              <li><strong>Arah Tanda Fase Berjalan:</strong> Dalam \(y = A\sin\!\left[\frac{2\pi}{\lambda}(x - vt)\right]\), tanda <code>−</code> berarti gelombang merambat ke arah \(+x\), sedangkan tanda <code>+</code> merambat ke arah \(-x\).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="subbab-list">
+        <!-- ================================================================
+             SUBBAB 3.1
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-1" data-subbab="3.1 Osilasi, SHM &amp; Pegas Vertikal">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">3.1</span>
+              <h2>Osilasi, Gerak Harmonik Sederhana (SHM) &amp; Pegas Vertikal</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🌊 Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Bayangkan tetes air jatuh ke permukaan kolam yang tenang, atau senar gitar bass yang dipetik. Partikel air dan titik pada senar hanya bergerak naik-turun di tempatnya (<strong>osilasi</strong>), namun pola usikannya menyebar ke seluruh permukaan kolam (<strong>gelombang</strong>). Di alam semesta, pengulangan periodik terjadi di mana-mana—dari getaran elektron di dalam atom hingga Komet Halley yang kembali setiap 75 tahun.
+              </p>
+              <p>
+                Mengapa benda bisa berosilasi? Karena setiap kali sistem diganggu menjauhi <strong>posisi setimbang</strong> (\(x=0\)), muncul <strong>gaya pemulih</strong> (*restoring force*) yang selalu menariknya kembali ke titik setimbang. Saat benda tiba di \(x=0\), ia sudah terlanjur punya kecepatan sehingga "kebablasan" ke sisi berlawanan, lalu ditarik balik lagi—terus berulang secara periodik.
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif SHM:</strong> Suatu sistem disebut mengalami <em>Gerak Harmonik Sederhana (SHM)</em> jika dan hanya jika gaya pemulihnya berbanding lurus dengan simpangan dari titik setimbang dan selalu berlawanan arah dengan simpangan tersebut.
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Hukum Hooke, Besaran Dasar &amp; Pegas Vertikal</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Hukum Hooke \(F = -kx\) hanya berlaku dalam <em>daerah elastis</em> pegas (tidak ditarik sampai melar permanen) dan mengasumsikan permukaan tanpa gesekan serta pegas bermassa dapat diabaikan.
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[F = -kx\]</div>
+                  <p class="formula-caption">Gaya pemulih pegas (Hukum Hooke). Tanda minus menjamin arah gaya selalu menuju \(x=0\).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[f = \frac{1}{T}, \qquad x_0 = \frac{mg}{k}\]</div>
+                  <p class="formula-caption">Hubungan frekuensi–periode, dan pergeseran titik setimbang \(x_0\) pada pegas vertikal.</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang &amp; Satuan SI (Kemunculan Pertama)</div>
+                <span class="symbol-chip">\(F\) = gaya pemulih (\(\text{N}\))</span>
+                <span class="symbol-chip">\(k\) = konstanta pegas (\(\text{N/m}\))</span>
+                <span class="symbol-chip">\(x\) = simpangan dari setimbang (\(\text{m}\))</span>
+                <span class="symbol-chip">\(A\) = amplitudo / simpangan maks (\(\text{m}\))</span>
+                <span class="symbol-chip">\(T\) = periode, waktu 1 siklus (\(\text{s}\))</span>
+                <span class="symbol-chip">\(f\) = frekuensi, siklus per detik (\(\text{Hz}\))</span>
+                <span class="symbol-chip">\(m\) = massa beban (\(\text{kg}\))</span>
+                <span class="symbol-chip">\(g\) = percepatan gravitasi (\(9{,}8\text{ m/s}^2\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Uji Tanda &amp; Arah:</strong> Jika pegas ditarik ke kanan (\(x \gt 0\)), maka \(F = -kx \lt 0\) (gaya menarik ke kiri). Jika ditekan ke kiri (\(x \lt 0\)), maka \(F \gt 0\) (mendorong ke kanan). Karena \(F\) berubah terus mengikuti \(x\), maka percepatan \(a = F/m\) <strong>tidak konstan</strong>—jangan pernah pakai rumus GLBB!
+              </div>
+              <div class="aside-box">
+                <strong>An Aside — Pegas Vertikal &amp; Gravitasi:</strong> Saat beban \(m\) digantung vertikal, gravitasi \(mg\) hanya menggeser titik setimbang baru ke bawah sejauh \(x_0 = mg/k\) (di mana \(kx_0 = mg\)). Jika simpangan \(x\) diukur dari titik setimbang baru ini, gaya totalnya tetap \(F_{\text{net}} = -kx\)! Artinya, gravitasi <em>tidak mengubah</em> frekuensi maupun periode osilasi pegas.
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Pegas Horizontal vs Pegas Vertikal</div>
+              <svg class="svg-diagram" viewBox="0 0 640 230" role="img" aria-label="Perbandingan osilasi pegas horizontal dan pergeseran titik setimbang pegas vertikal">
+                <defs>
+                  <marker id="arrow-rose-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+                  </marker>
+                  <marker id="arrow-teal-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Left panel: Horizontal SHM -->
+                <rect x="12" y="12" width="340" height="206" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="26" y="34" font-size="12" font-weight="700" fill="#0f172a">A. Siklus Pegas Horizontal (Tanpa Gesekan)</text>
+                <!-- Wall & Floor -->
+                <line x1="40" y1="55" x2="40" y2="170" stroke="#475569" stroke-width="3" />
+                <line x1="40" y1="170" x2="330" y2="170" stroke="#94a3b8" stroke-width="2" />
+                <!-- Equilibrium line -->
+                <line x1="175" y1="52" x2="175" y2="185" stroke="#64748b" stroke-dasharray="4 3" />
+                <text x="163" y="200" font-size="11" font-weight="600" fill="#475569">x = 0</text>
+                <line x1="100" y1="170" x2="100" y2="185" stroke="#94a3b8" stroke-dasharray="3 3" />
+                <text x="86" y="200" font-size="11" fill="#64748b">x = -A</text>
+                <line x1="260" y1="170" x2="260" y2="185" stroke="#94a3b8" stroke-dasharray="3 3" />
+                <text x="247" y="200" font-size="11" fill="#64748b">x = +A</text>
+                <!-- Spring stretched to +A -->
+                <polyline points="40,145 60,145 72,135 88,155 104,135 120,155 136,135 152,155 168,135 184,155 200,135 216,145 238,145" fill="none" stroke="#475569" stroke-width="2.2" />
+                <rect x="238" y="122" width="44" height="46" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="1.8" />
+                <text x="255" y="150" font-size="13" font-weight="700" fill="#78350f">m</text>
+                <!-- Restoring force arrow -->
+                <line x1="238" y1="106" x2="188" y2="106" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow-rose-1)" />
+                <text x="190" y="96" font-size="11" font-weight="700" fill="#e11d48">F = -kx (ke kiri)</text>
+                <!-- Velocity note at x=+A -->
+                <rect x="195" y="48" width="142" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" />
+                <text x="203" y="63" font-size="10.5" font-weight="600" fill="#92400e">Di titik balik (x = ±A):</text>
+                <text x="203" y="76" font-size="10.5" fill="#78350f">v = 0, tapi |F| &amp; |a| maks!</text>
+
+                <!-- Right panel: Vertical Spring -->
+                <rect x="366" y="12" width="262" height="206" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="380" y="34" font-size="12" font-weight="700" fill="#0f172a">B. Pegas Vertikal (Setimbang Baru)</text>
+                <!-- Ceiling -->
+                <line x1="395" y1="52" x2="595" y2="52" stroke="#475569" stroke-width="4" />
+                <!-- Unloaded spring -->
+                <polyline points="435,52 435,64 427,70 443,78 427,86 443,94 435,100 435,108" fill="none" stroke="#64748b" stroke-width="2" />
+                <line x1="435" y1="108" x2="530" y2="108" stroke="#94a3b8" stroke-dasharray="4 3" />
+                <text x="382" y="104" font-size="10" fill="#64748b">Tanpa beban</text>
+                <!-- Loaded spring -->
+                <polyline points="535,52 535,66 527,74 543,84 527,94 543,104 527,114 543,124 535,132 535,142" fill="none" stroke="#0f766e" stroke-width="2.2" />
+                <rect x="515" y="142" width="40" height="36" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="1.8" />
+                <text x="530" y="165" font-size="12" font-weight="700" fill="#78350f">m</text>
+                <!-- x0 marker -->
+                <line x1="470" y1="108" x2="470" y2="142" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal-1)" />
+                <text x="450" y="129" font-size="11" font-weight="700" fill="#0f766e">x₀</text>
+                <line x1="462" y1="142" x2="515" y2="142" stroke="#0f766e" stroke-dasharray="3 3" />
+                <!-- Forces at equilibrium -->
+                <line x1="535" y1="142" x2="535" y2="114" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow-rose-1)" />
+                <text x="550" y="124" font-size="10.5" font-weight="700" fill="#e11d48">kx₀</text>
+                <line x1="535" y1="178" x2="535" y2="205" stroke="#0f172a" stroke-width="2" marker-end="url(#arrow-rose-1)" />
+                <text x="546" y="198" font-size="10.5" font-weight="700" fill="#0f172a">mg</text>
+              </svg>
+              <figcaption>
+                (A) Pada osilasi horizontal, kecepatan bernilai nol di ujung \(x = \pm A\) dan maksimum di \(x = 0\). (B) Pada pegas vertikal, titik setimbang baru bergeser sejauh \(x_0 = mg/k\) tempat gaya pegas tepat mengimbangi berat beban.
+              </figcaption>
+            </figure>
+
+            <div class="card-checkpoint">
+              <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 1</span></div>
+              <div class="checkpoint-body">
+                <p>Sebuah balok pada pegas horizontal dilepaskan dari \(x = +A\). Ketika balok tepat melewati titik setimbang \(x = 0\), apakah percepatan \(a\) dan gaya pemulihnya maksimum, minimum, atau nol? Jelaskan tanpa menghitung!</p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Jawaban:</strong> Gaya pemulih dan percepatan bernilai <strong>nol</strong> (\(F = -k(0) = 0 \implies a = 0\)). Namun, karena massa memiliki inersia dan kecepatannya justru mencapai nilai <em>maksimum</em> di \(x = 0\), balok terus meluncur melewati titik setimbang menuju sisi negatif.</p>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 1: Kesetimbangan Pegas Vertikal</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 13)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah pegas vertikal memiliki konstanta \(k = 100\text{ N/m}\). Pada ujungnya digantungkan beban bermassa \(m = 0{,}25\text{ kg}\). Setelah diam, pegas bertambah panjang sejauh \(x_0\) dari posisi tanpa beban. Tentukan pertambahan panjang \(x_0\) saat berada pada posisi kesetimbangan! (Gunakan \(g = 9{,}8\text{ m/s}^2\)).
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Ketika beban berhenti berosilasi dan diam di posisi kesetimbangan vertikal, gaya total pada beban sama dengan nol (\(\Sigma F_y = 0\)): gaya tarik pegas ke atas tepat mengimbangi gaya berat ke bawah.</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa FBD</span>
+                  <p>Pada diagram benda bebas beban: arah ke atas ada gaya pegas \(F_{\text{pegas}} = k x_0\), arah ke bawah ada gaya gravitasi \(W = mg\). Syarat setimbang statis: \(k x_0 - mg = 0 \implies x_0 = \frac{mg}{k}\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    \[x_0 = \frac{m g}{k} = \frac{(0{,}25\text{ kg})(9{,}8\text{ m/s}^2)}{100\text{ N/m}} = \frac{2{,}45\text{ N}}{100\text{ N/m}} = 0{,}0245\text{ m} = 2{,}45\text{ cm}.\]
+                    <em>Cek jebakan:</em> Jangan lupa satuan panjang standar adalah meter; jika dikonversi ke sentimeter kalikan \(100\). (Jika memakai \(g = 10\text{ m/s}^2\), hasilnya \(2{,}5\text{ cm}\)).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Konstanta \(k = 100\text{ N/m}\) berarti butuh gaya \(100\text{ N}\) untuk menarik pegas \(1\text{ m}\) (atau \(1\text{ N}\) per \(1\text{ cm}\)). Karena berat beban \(2{,}45\text{ N}\), masuk akal pegas hanya memanjang \(2{,}45\text{ cm}\). ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Pengertian &amp; Konsep</span>
+                    <span class="qa-group-badge">Konsep</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini. Ajukan pertanyaan di chat untuk ditambahkan setelah disetujui.</p>
+                  </div>
+                </div>
+                <div class="qa-group is-kasus">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span>
+                    <span class="qa-group-badge">Kasus</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 3.1">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Mengapa tanda minus pada \(F = -kx\) wajib ada?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Tanpa tanda minus, gaya akan searah dengan simpangan—artinya benda justru terdorong semakin menjauh dari titik setimbang dan tidak pernah berosilasi (sistem tak stabil).</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">Bolehkah memakai rumus GLBB (\(v = v_0 + at\)) untuk osilasi pegas?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Tidak boleh! GLBB mensyaratkan percepatan \(a\) konstan. Pada SHM, \(a(x) = -(k/m)x\) berubah setiap saat mengikuti posisi \(x\).</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">INTUISI</span>
+                  <p class="cue-question">Apakah 1 siklus penuh hanya gerak dari kiri ke kanan?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Bukan! Dari \(x = -A\) ke \(x = +A\) baru <strong>setengah siklus</strong>. Satu siklus penuh harus bolak-balik kembali ke titik awal dengan arah gerak yang sama (misal \(-A \to +A \to -A\)).</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Gaya Pemulih</span>
+              <span class="kw-pill">Hukum Hooke</span>
+              <span class="kw-pill">Titik Setimbang</span>
+              <span class="kw-pill">Amplitudo</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 3.2
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-2" data-subbab="3.2 Energi dalam Gerak Harmonik Sederhana">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num is-emerald">3.2</span>
+              <h2>Energi dalam Gerak Harmonik Sederhana</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">⚡ Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Karena gaya pegas berubah sepanjang lintasan, menghitung gerak pegas dengan Hukum Newton langsung sering merepotkan. Jalan pintas paling elegan dalam fisika adalah mengikuti aliran uangnya—maksudnya, <strong>aliran energinya</strong>!
+              </p>
+              <p>
+                Anggap sistem pegas tanpa gesekan memiliki dua "rekening bank" energi yang total saldonya selalu tetap: rekening <strong>Energi Kinetik</strong> (\(\text{KE}\), energi gerak) dan rekening <strong>Energi Potensial Pegas</strong> (\(\text{PE}\), energi regangan). Di ujung lintasan (\(x = \pm A\)), balok berhenti sesaat sehingga seluruh saldo masuk ke \(\text{PE}\). Saat melewati tengah (\(x = 0\)), pegas tidak teregang sehingga seluruh saldo berpindah ke \(\text{KE}\).
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Pertukaran Energi:</strong> Di titik balik (\(x = \pm A\)), energi \(100\%\) potensial dan \(v = 0\). Di titik setimbang (\(x = 0\)), energi \(100\%\) kinetik dan kelajuan mencapai maksimum \(v_{\max}\).
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Kekekalan Energi Mekanik &amp; Kecepatan Fungsi Posisi</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Kekekalan energi mekanik \(E = \text{konstan}\) hanya berlaku jika <em>tidak ada gesekan atau gaya luar non-konservatif</em>. Jika ada redaman, \(E\) berkurang seiring waktu.
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[E = \frac{1}{2}mv^2 + \frac{1}{2}kx^2 = \frac{1}{2}kA^2 = \frac{1}{2}mv_{\max}^2\]</div>
+                  <p class="formula-caption">Energi mekanik total konstan sepanjang siklus osilasi.</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[v = \pm v_{\max}\sqrt{1 - \frac{x^2}{A^2}}, \qquad v_{\max} = \sqrt{\frac{k}{m}}\,A\]</div>
+                  <p class="formula-caption">Kelajuan sesaat sebagai fungsi posisi \(x\) dan kelajuan maksimum di \(x = 0\).</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(E\) = energi mekanik total (\(\text{J}\))</span>
+                <span class="symbol-chip">\(v\) = kecepatan sesaat (\(\text{m/s}\))</span>
+                <span class="symbol-chip">\(v_{\max}\) = kelajuan maksimum di \(x=0\) (\(\text{m/s}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Uji Kasus Ekstrem:</strong> Masukkan \(x = \pm A\) ke rumus kecepatan: \(v = \pm v_{\max}\sqrt{1 - 1} = 0\). Masukkan \(x = 0\): \(v = \pm v_{\max}\). Tanda \(\pm\) menunjukkan benda bisa melewati posisi \(x\) ke arah kanan (\(+\)) maupun ke kiri (\(-\)).
+              </div>
+            </div>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">🧬 Peta Turunan: Dari Kekekalan Energi ke \(v(x)\)</div>
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    Samakan energi mekanik di posisi sembarang \(x\) dengan energi di titik balik (\(v=0, x=A\)):
+                    <div class="math-block">\[\frac{1}{2}mv^2 + \frac{1}{2}kx^2 = \frac{1}{2}kA^2\]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    Kalikan kedua ruas dengan \(\frac{2}{m}\) dan pindahkan suku posisi ke kanan:
+                    <div class="math-block">\[v^2 = \frac{k}{m}\left(A^2 - x^2\right) = \frac{k}{m}A^2\left(1 - \frac{x^2}{A^2}\right)\]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">3</span>
+                  <div class="step-body">
+                    Akar kuadratkan kedua ruas dan kenali \(v_{\max} = \sqrt{k/m}\,A\):
+                    <div class="math-block">\[v = \pm \sqrt{\frac{k}{m}}\,A \sqrt{1 - \frac{x^2}{A^2}} = \pm v_{\max}\sqrt{1 - \frac{x^2}{A^2}}\]</div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="card-checkpoint">
+              <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 2</span></div>
+              <div class="checkpoint-body">
+                <p>Pada simpangan berapakah dari titik setimbang (dinyatakan dalam \(A\)) energi kinetik dan energi potensial pegas bernilai tepat sama besar (\(\text{KE} = \text{PE}\))? Apakah di \(x = \frac{1}{2}A\)?</p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Jawaban:</strong> Bukan di \(\frac{1}{2}A\)! Karena \(\text{PE} \propto x^2\), maka \(\text{PE} = \frac{1}{2}E_{\text{total}}\) terjadi saat \(\frac{1}{2}kx^2 = \frac{1}{2}\left(\frac{1}{2}kA^2\right) \implies x = \pm \frac{A}{\sqrt{2}} \approx \pm 0{,}707\,A\). Di \(x = 0{,}5 A\), \(\text{PE}\) baru \(25\%\) dari energi total.</p>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 2: Energi Mekanik &amp; Kelajuan Maksimum</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 20)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah benda bermassa \(m = 0{,}5\text{ kg}\) terhubung pada pegas dengan konstanta \(k = 200\text{ N/m}\). Benda berosilasi tanpa gesekan dengan amplitudo \(A = 0{,}1\text{ m}\). Tentukan: (a) energi mekanik total sistem, dan (b) kelajuan maksimum benda saat melewati titik setimbang!
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Tanpa gesekan, energi mekanik total tetap sepanjang gerak dan besarnya dapat dihitung langsung di titik balik (\(v=0, x=A\)) sebagai \(E = \frac{1}{2}kA^2\), lalu disamakan dengan \(\frac{1}{2}mv_{\max}^2\) di titik setimbang.</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa</span>
+                  <p>Massa \(m\) tidak memengaruhi energi total \(E\) (asalkan \(A\) sudah ditentukan), tetapi menentukan seberapa cepat \(v_{\max}\) yang dihasilkan dari energi tersebut.</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(a) Energi mekanik total:</strong>
+                    \[E = \frac{1}{2}kA^2 = \frac{1}{2}(200\text{ N/m})(0{,}1\text{ m})^2 = 100 \times 0{,}01 = 1{,}0\text{ J}.\]
+                    <strong>(b) Kelajuan maksimum:</strong>
+                    \[E = \frac{1}{2}mv_{\max}^2 \implies v_{\max} = \sqrt{\frac{2E}{m}} = \sqrt{\frac{2(1{,}0\text{ J})}{0{,}5\text{ kg}}} = \sqrt{4} = 2{,}0\text{ m/s}.\]
+                    <em>Cek konsistensi:</em> \(v_{\max} = \sqrt{k/m}\,A = \sqrt{200/0{,}5}\,(0{,}1) = 20 \times 0{,}1 = 2{,}0\text{ m/s}\).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Energi \(1{,}0\text{ J}\) terus berputar antara pegas dan benda; kelajuan \(2{,}0\text{ m/s}\) wajar untuk pegas kaku (\(200\text{ N/m}\)) yang bergetar dengan simpangan \(10\text{ cm}\). ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep">
+                  <div class="qa-group-head"><span class="qa-group-title">Pengertian &amp; Konsep</span><span class="qa-group-badge">Konsep</span></div>
+                  <div class="qa-list"><p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini.</p></div>
+                </div>
+                <div class="qa-group is-kasus">
+                  <div class="qa-group-head"><span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span><span class="qa-group-badge">Kasus</span></div>
+                  <div class="qa-list"><p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 3.2">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Jika amplitudo digandakan menjadi \(2A\), bagaimana energi totalnya?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena \(E = \frac{1}{2}kA^2\), menggandakan amplitudo membuat energi total meningkat menjadi \(2^2 = 4\) kali lipat!</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-checkpoint">✓ CHECKPOINT</span>
+                  <p class="cue-question">Di mana letak posisi benda saat energi kinetiknya nol?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Di kedua titik balik \(x = +A\) dan \(x = -A\), tempat kecepatan berbalik arah sehingga bernilai nol sesaat.</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Energi Mekanik</span>
+              <span class="kw-pill">\(v_{\max} = \sqrt{k/m}\,A\)</span>
+              <span class="kw-pill">Titik Balik</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 3.3
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-3" data-subbab="3.3 Periode &amp; Persamaan Sinusoidal SHM">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">3.3</span>
+              <h2>Periode, Frekuensi &amp; Persamaan Sinusoidal SHM</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🎡 Hook Fenomena &amp; Intuisi Lingkaran Referensi</div>
+              <p>
+                Apa hubungan antara roda bianglala yang berputar rata dengan pegas yang bergerak naik-turun? Bayangkan sebuah titik menempel di tepi piringan berjari-jari \(A\) yang berputar dengan kelajuan konstan \(v_{\max}\), lalu sorotkan lampu dari atas sehingga bayangannya jatuh di lantai. Bayangan itu bergerak bolak-balik mengikuti persamaan kecepatan yang <strong>identik persis</strong> dengan SHM: \(v = \pm v_{\max}\sqrt{1 - x^2/A^2}\)!
+              </p>
+              <p>
+                Karena bayangan gerak melingkar beraturan tepat sama dengan SHM, waktu yang dibutuhkan pegas untuk menyelesaikan satu siklus penuh sama persis dengan waktu piringan berputar satu keliling lingkaran (\(2\pi A\) dibagi \(v_{\max}\)). Inilah alasan mengapa bentuk grafik \(x(t)\) selalu berupa kurva <strong>sinusoidal</strong> (cosinus atau sinus).
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Periode Pegas:</strong> Periode \(T\) hanya ditentukan oleh <em>inersia</em> (\(m\)) dan <em>kekakuan</em> (\(k\))—bukan oleh seberapa jauh pegas ditarik (\(A\)). Massa lebih berat membuat osilasi lebih lambat (\(T\) besar); pegas lebih kaku membuat osilasi lebih cepat (\(T\) kecil).
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Periode, Frekuensi &amp; Persamaan Posisi \(x(t)\)</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Argumen di dalam fungsi \(\cos(\omega t)\) dan \(\sin(\omega t)\) wajib dalam satuan <strong>radian</strong> (bukan derajat) saat memakai \(\omega = 2\pi f = 2\pi/T\).
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[T = 2\pi\sqrt{\frac{m}{k}}, \qquad f = \frac{1}{T} = \frac{1}{2\pi}\sqrt{\frac{k}{m}}\]</div>
+                  <p class="formula-caption">Periode dan frekuensi alami sistem massa–pegas (independen terhadap \(A\)).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[x(t) = A\cos(\omega t) = A\cos(2\pi f t) = A\cos\!\left(\frac{2\pi t}{T}\right)\]</div>
+                  <p class="formula-caption">Posisi fungsi waktu jika pada \(t = 0\) benda dilepaskan dari \(x = +A\). (Pakai \(\sin\) jika mulai dari \(x = 0\)).</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(\omega\) = frekuensi sudut, \(\omega = 2\pi f = \sqrt{k/m}\) (\(\text{rad/s}\))</span>
+                <span class="symbol-chip">\(t\) = waktu (\(\text{s}\))</span>
+                <span class="symbol-chip">\(a\) = percepatan sesaat (\(\text{m/s}^2\))</span>
+              </div>
+            </div>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">🧬 Peta Turunan Kalkulus: Posisi → Kecepatan → Percepatan</div>
+              <div class="deriv-chain" aria-label="Rantai Turunan Kinematika SHM">
+                <div class="chain-node">
+                  <span class="chain-label">Posisi</span>
+                  <span class="chain-sym">\(x(t) = A\cos(\omega t)\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">\(d/dt\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Kecepatan</span>
+                  <span class="chain-sym">\(v(t) = -v_{\max}\sin(\omega t)\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">\(d/dt\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Percepatan</span>
+                  <span class="chain-sym">\(a(t) = -a_{\max}\cos(\omega t)\)</span>
+                </div>
+              </div>
+
+              <div class="formula-tree">
+                <div class="tree-root">
+                  <span class="tree-badge">Hubungan Amplitudo Maksimum</span>
+                  <div class="tree-root-math">\[\omega = 2\pi f = \frac{2\pi}{T} = \sqrt{\frac{k}{m}}\]</div>
+                </div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">Kecepatan Maksimum</span>
+                      <span class="branch-cond">terjadi di \(x = 0\)</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[v_{\max} = \omega A = 2\pi f A\]</div>
+                        <p class="child-note">Bergeser fase \(\frac{1}{4}T\) (\(90^\circ\)) terhadap \(x(t)\).</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head">
+                      <span class="branch-title">Percepatan Maksimum</span>
+                      <span class="branch-cond">terjadi di \(x = \pm A\)</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[a_{\max} = \omega^2 A = \frac{k}{m}A\]</div>
+                        <p class="child-note">Selalu berlawanan fase (\(180^\circ\)) dengan posisi: \(a = -\omega^2 x\).</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="condition-box">
+                <strong>Catatan Pergeseran Fase (Slide 24):</strong> Fungsi \(\sin(\omega t)\) dan \(\cos(\omega t)\) memiliki bentuk gelombang yang identik, hanya bergeser sejauh \(\frac{1}{4}T\). Jika pada \(t=0\) benda mulai dari \(x=0\) menuju \(+A\), pakai \(x(t) = A\sin(\omega t)\).
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 3: Osilasi pada Jaring Laba-Laba</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 22) &amp; Giancoli</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Seekor laba-laba bermassa \(m_1 = 0{,}30\text{ g} = 3{,}0 \times 10^{-4}\text{ kg}\) menunggu di jaringnya yang massanya dapat diabaikan. Gerakan kecil menyebabkan jaring bergetar dengan frekuensi \(f_1 = 15\text{ Hz}\).<br />
+                  (a) Perkirakan nilai konstanta kekakuan pegas \(k\) untuk jaring laba-laba tersebut.<br />
+                  (b) Berapa frekuensi getaran \(f_2\) yang diharapkan jika seekor serangga bermassa \(m_{\text{serangga}} = 0{,}10\text{ g} = 1{,}0 \times 10^{-4}\text{ kg}\) terperangkap di samping laba-laba?
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Jaring elastis bertindak seperti pegas bermassa nol dengan konstanta \(k\) tetap. Menambah serangga di samping laba-laba menambah massa total yang berosilasi tanpa mengubah kekakuan \(k\) jaring.</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning</span>
+                  <p>Dari \(f = \frac{1}{2\pi}\sqrt{\frac{k}{m}}\), kita bisa membalik rumus untuk mencari \(k = 4\pi^2 f_1^2 m_1\). Untuk bagian (b), massa total menjadi \(m_2 = m_1 + m_{\text{serangga}}\), dan karena \(f \propto 1/\sqrt{m}\), frekuensi akan turun.</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(a) Konstanta pegas \(k\):</strong>
+                    \[k = 4\pi^2 f_1^2 m_1 = 4\pi^2 (15\text{ Hz})^2 (3{,}0 \times 10^{-4}\text{ kg}) \approx 2{,}66\text{ N/m}.\]
+                    <strong>(b) Frekuensi saat serangga terperangkap:</strong>
+                    \[m_2 = 0{,}30\text{ g} + 0{,}10\text{ g} = 0{,}40\text{ g} = 4{,}0 \times 10^{-4}\text{ kg}.\]
+                    \[f_2 = \frac{1}{2\pi}\sqrt{\frac{k}{m_2}} = f_1\sqrt{\frac{m_1}{m_2}} = 15\text{ Hz}\sqrt{\frac{0{,}30}{0{,}40}} \approx 13\text{ Hz}.\]
+                    <em>Cek jebakan:</em> Wajib ubah gram ke \(\text{kg}\) saat menghitung \(k\) dalam \(\text{N/m}\)!
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Penurunan frekuensi dari \(15\text{ Hz}\) ke \(13\text{ Hz}\) akibat beban bertambah inilah yang menjadi "sinyal radar" alami bagi laba-laba untuk mendeteksi adanya mangsa tanpa perlu melihatnya. ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 4 (Bertingkat): Membaca Persamaan Gerak SHM</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 26)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Diketahui persamaan gerak suatu benda yang berosilasi: \(x = (0{,}30\text{ m})\cos(8{,}0\,t)\). Tentukan:<br />
+                  (a) Amplitudo gerak, (b) Frekuensi osilasi, (c) Periode osilasi, (d) Kecepatan maksimum, dan (e) Percepatan maksimum benda.
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Cocokkan langsung persamaan soal dengan bentuk baku \(x(t) = A\cos(\omega t)\) untuk mengekstrak \(A\) dan \(\omega\), lalu turunkan seluruh besaran lain darinya.</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning</span>
+                  <p>Dari \(x = (0{,}30\text{ m})\cos(8{,}0\,t)\), terbaca \(A = 0{,}30\text{ m}\) dan frekuensi sudut \(\omega = 8{,}0\text{ rad/s}\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan Bertingkat (a → b → c → d → e)</span>
+                  <p>
+                    <strong>a.</strong> Amplitudo: \(A = 0{,}30\text{ m}\).<br />
+                    <strong>b.</strong> Frekuensi: \(f = \frac{\omega}{2\pi} = \frac{8{,}0}{2\pi} \approx 1{,}27\text{ Hz}\).<br />
+                    <strong>c.</strong> Periode: \(T = \frac{1}{f} = \frac{2\pi}{8{,}0} \approx 0{,}785\text{ s}\).<br />
+                    <strong>d.</strong> Kecepatan maksimum: \(v_{\max} = \omega A = (8{,}0\text{ rad/s})(0{,}30\text{ m}) = 2{,}4\text{ m/s}\).<br />
+                    <strong>e.</strong> Percepatan maksimum: \(a_{\max} = \omega^2 A = (8{,}0\text{ rad/s})^2(0{,}30\text{ m}) = 19{,}2\text{ m/s}^2\).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Semua besaran terikat oleh \(\omega = 8{,}0\text{ rad/s}\): percepatan puncak hampir \(2g\) (\(19{,}2\text{ m/s}^2\)) karena getaran berlangsung cepat dalam waktu kurang dari \(0{,}8\text{ s}\) per siklus. ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep"><div class="qa-group-head"><span class="qa-group-title">Pengertian &amp; Konsep</span><span class="qa-group-badge">Konsep</span></div><div class="qa-list"><p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini.</p></div></div>
+                <div class="qa-group is-kasus"><div class="qa-group-head"><span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span><span class="qa-group-badge">Kasus</span></div><div class="qa-list"><p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 3.3">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">Jika pegas ditarik 2× lebih jauh, apakah periodenya ikut 2× lebih lama?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Tidak! Amplitudo \(A\) tidak muncul di dalam rumus \(T = 2\pi\sqrt{m/k}\). Jarak tempuh memang 2× lebih jauh, tetapi gaya pemulih dan kecepatannya juga 2× lebih besar sehingga waktunya tetap sama.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-checkpoint">✓ CHECKPOINT</span>
+                  <p class="cue-question">Latihan 1 (Slide 19): Massa berosilasi dengan \(f = 1{,}25\text{ Hz}\). Berapa waktu untuk 100 getaran?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>\(t = \frac{N}{f} = \frac{100}{1{,}25\text{ Hz}} = 80\text{ detik}\) (pilihan c).</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">\(T = 2\pi\sqrt{m/k}\)</span>
+              <span class="kw-pill">Sinusoidal</span>
+              <span class="kw-pill">Frekuensi Sudut \(\omega\)</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 3.4
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-4" data-subbab="3.4 Bandul Sederhana, Redaman &amp; Resonansi">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num is-emerald">3.4</span>
+              <h2>Bandul Sederhana, Osilasi Teredam &amp; Resonansi</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🕰️ Hook Fenomena &amp; Kisah Galileo</div>
+              <p>
+                Konon pada tahun 1583, Galileo Galilei mengamati lampu gantung besar di Katedral Pisa yang berayun tertiup angin. Dengan menghitung denyut nadinya sendiri, ia menemukan keajaiban: entah ayunannya lebar atau sempit, waktu satu ayunan hampir selalu sama! Dari sinilah jam bandul lahir.
+              </p>
+              <p>
+                Namun di dunia nyata, ayunan akhirnya berhenti karena adanya gesekan udara/poros—ini disebut <strong>osilasi teredam</strong> (*damped harmonic motion*). Sebaliknya, jika kita mendorong ayunan secara periodik tepat mengikuti irama alaminya, amplitudonya melonjak drastis—fenomena inilah yang disebut <strong>resonansi</strong>.
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Bandul:</strong> Untuk sudut ayunan kecil (\(\theta \lesssim 15^\circ\)), periode bandul sederhana <em>tidak bergantung pada massa beban \(m\)</em>, melainkan hanya bergantung pada panjang tali \(\ell\) dan gravitasi \(g\).
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Periode Bandul Sudut Kecil</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Gaya pemulih bandul sejatinya \(F = -mg\sin\theta\), yang bukan SHM murni. Rumus di bawah hanya akurat jika <strong>sudut \(\theta\) kecil</strong> (sehingga \(\sin\theta \approx \theta\) dalam radian; pada \(\theta = 15^\circ\) galatnya hanya \(1{,}1\%\)), tali ringan tak mulur, dan beban dianggap titik massa.
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[T = 2\pi\sqrt{\frac{\ell}{g}}\]</div>
+                  <p class="formula-caption">Periode bandul sederhana (\(\theta\) kecil). Semakin panjang tali, semakin lambat ayunannya.</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[f = \frac{1}{2\pi}\sqrt{\frac{g}{\ell}}\]</div>
+                  <p class="formula-caption">Frekuensi alami bandul sederhana. Independen terhadap massa \(m\).</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(\ell\) = panjang tali bandul (\(\text{m}\))</span>
+                <span class="symbol-chip">\(\theta\) = sudut simpangan dari vertikal (\(\text{rad}\))</span>
+                <span class="symbol-chip">\(f_0\) = frekuensi alami / natural (\(\text{Hz}\))</span>
+              </div>
+              <div class="aside-box">
+                <strong>An Aside — Koneksi dengan Pegas:</strong> Karena \(F \approx -mg\theta = -\left(\frac{mg}{\ell}\right)s\) (dengan panjang busur \(s = \ell\theta\)), bandul memiliki "konstanta pegas efektif" \(k_{\text{ef}} = \frac{mg}{\ell}\). Substitusi ke \(T = 2\pi\sqrt{m/k_{\text{ef}}}\) langsung mencoret massa \(m\) dan menghasilkan \(T = 2\pi\sqrt{\ell/g}\)!
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Tiga Jenis Redaman &amp; Kurva Resonansi</div>
+              <svg class="svg-diagram" viewBox="0 0 640 220" role="img" aria-label="Grafik perbandingan underdamping, critical damping, overdamping serta kurva resonansi">
+                <!-- Left: Damping -->
+                <rect x="12" y="12" width="300" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="26" y="34" font-size="12" font-weight="700" fill="#0f172a">A. Tiga Rezim Redaman</text>
+                <line x1="42" y1="50" x2="42" y2="182" stroke="#475569" stroke-width="1.8" />
+                <line x1="42" y1="150" x2="295" y2="150" stroke="#475569" stroke-width="1.5" />
+                <text x="28" y="60" font-size="11" font-style="italic" fill="#0f172a">x</text>
+                <text x="288" y="165" font-size="11" font-style="italic" fill="#0f172a">t</text>
+                <!-- Underdamping A -->
+                <path d="M 42 70 Q 75 70, 95 150 T 145 150 T 195 150 T 245 150" fill="none" stroke="#e11d48" stroke-width="2.2" />
+                <text x="115" y="180" font-size="10.5" font-weight="700" fill="#e11d48">A: Underdamped (masih berosilasi)</text>
+                <!-- Critical damping B -->
+                <path d="M 42 70 Q 82 72, 118 148 L 245 149" fill="none" stroke="#0f766e" stroke-width="2.4" />
+                <text x="112" y="110" font-size="10.5" font-weight="700" fill="#0f766e">B: Critical (tercepat diam!)</text>
+                <!-- Overdamping C -->
+                <path d="M 42 70 Q 130 78, 250 138" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3" />
+                <text x="165" y="88" font-size="10.5" font-weight="700" fill="#7c3aed">C: Overdamped</text>
+
+                <!-- Right: Resonance -->
+                <rect x="328" y="12" width="300" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="342" y="34" font-size="12" font-weight="700" fill="#0f172a">B. Kurva Resonansi (\(f_{\text{luar}} \approx f_0\))</text>
+                <line x1="362" y1="50" x2="362" y2="178" stroke="#475569" stroke-width="1.8" />
+                <line x1="362" y1="178" x2="610" y2="178" stroke="#475569" stroke-width="1.5" />
+                <text x="344" y="60" font-size="11" font-weight="600" fill="#0f172a">A</text>
+                <text x="598" y="193" font-size="11" font-style="italic" fill="#0f172a">f</text>
+                <line x1="482" y1="58" x2="482" y2="182" stroke="#94a3b8" stroke-dasharray="4 3" />
+                <text x="476" y="194" font-size="11" font-weight="700" fill="#0f172a">f₀</text>
+                <!-- Sharp peak A (low damping) -->
+                <path d="M 380 164 Q 445 160, 464 105 Q 482 50, 500 105 Q 519 160, 585 164" fill="none" stroke="#e11d48" stroke-width="2.4" />
+                <text x="494" y="66" font-size="10.5" font-weight="700" fill="#e11d48">Redaman kecil (tajam)</text>
+                <!-- Broad peak B (high damping) -->
+                <path d="M 380 170 Q 445 166, 482 135 Q 519 166, 585 170" fill="none" stroke="#0f766e" stroke-width="2.2" />
+                <text x="496" y="138" font-size="10.5" font-weight="700" fill="#0f766e">Redaman besar</text>
+              </svg>
+              <figcaption>
+                (A) <em>Critical damping</em> mengembalikan sistem ke setimbang paling cepat tanpa berosilasi—ideal untuk peredam kejut mobil dan proteksi gempa bangunan. (B) Resonansi terjadi saat frekuensi gaya penggerak menyamai frekuensi alami \(f_0\).
+              </figcaption>
+            </figure>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 5: Desain Bandul Jam &amp; Efek Gravitasi</span>
+                <span class="ref-badge">📚 Ref: Halliday Ed.10 Bab 15 &amp; Giancoli</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah bandul jam dirancang agar berayun dengan periode tepat \(T = 2{,}0\text{ s}\) di permukaan Bumi (\(g = 9{,}8\text{ m/s}^2\)). Tentukan panjang tali \(\ell\) yang diperlukan!
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Untuk ayunan sudut kecil, periode bandul hanya ditentukan oleh panjang tali \(\ell\) dan \(g\) lewat \(T = 2\pi\sqrt{\ell/g}\), tanpa mempedulikan massa bandulnya.</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning</span>
+                  <p>Kuadratkan kedua ruas rumus periode untuk mengisolasi \(\ell\): \(T^2 = 4\pi^2 \frac{\ell}{g} \implies \ell = \frac{g T^2}{4\pi^2}\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    \[\ell = \frac{(9{,}8\text{ m/s}^2)(2{,}0\text{ s})^2}{4\pi^2} = \frac{39{,}2}{39{,}48} \approx 0{,}993\text{ m} \approx 1{,}0\text{ m}.\]
+                    <em>Cek jebakan:</em> Jangan salah mengira periode \(2{,}0\text{ s}\) berarti waktu satu ayunan satu arah; \(1\) detik ke kanan + \(1\) detik balik ke kiri \(= 2{,}0\text{ s}\).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Inilah alasan jam dinding kuno (jam kakek) memiliki panjang bandul sekitar \(1\text{ meter}\): setiap "tik" atau "tok" setengah siklusnya memakan waktu tepat \(1\text{ detik}\). ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep"><div class="qa-group-head"><span class="qa-group-title">Pengertian &amp; Konsep</span><span class="qa-group-badge">Konsep</span></div><div class="qa-list"><p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini.</p></div></div>
+                <div class="qa-group is-kasus"><div class="qa-group-head"><span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span><span class="qa-group-badge">Kasus</span></div><div class="qa-list"><p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 3.4">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">APLIKASI</span>
+                  <p class="cue-question">Mengapa mobil yang shock absorber-nya rusak terasa memantul terus?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena peredam kejutnya tidak lagi berada pada kondisi <em>critical damping</em> melainkan jatuh ke <em>underdamping</em>, sehingga pegas mobil masih berosilasi naik-turun setelah melewati polisi tidur.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">INTUISI</span>
+                  <p class="cue-question">Sebutkan contoh resonansi yang diinginkan dan yang berbahaya!</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Diinginkan: tuning penerima radio/TV dan kotak suara alat musik. Berbahaya: getaran jembatan akibat angin/barisan tentara atau bangunan saat gempa yang cocok dengan frekuensi alaminya.</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Bandul Sederhana</span>
+              <span class="kw-pill">Critical Damping</span>
+              <span class="kw-pill">Resonansi</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 3.5
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-5" data-subbab="3.5 Gerak Gelombang, Jenis &amp; Intensitas">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">3.5</span>
+              <h2>Gerak Gelombang, Jenis Gelombang, Energi &amp; Intensitas</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🌊 Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Saat penonton stadion sepak bola melakukan *Mexican wave*, setiap orang hanya berdiri dan duduk kembali di kursinya masing-masing. Tidak ada satu pun penonton yang berlari mengelilingi stadion—namun "gelombang" manusia itu melesat cepat mengitari tribun! Itulah hakikat gelombang mekanik: <strong>energi dan informasi merambat, sedangkan partikel mediumnya hanya berosilasi di tempat</strong>.
+              </p>
+              <p>
+                Berdasarkan arah getar partikel terhadap arah rambatnya, gelombang terbagi menjadi: (1) <strong>Transversal</strong> (tegak lurus, misal tali), (2) <strong>Longitudinal</strong> (sejajar lewat rapatan–renggangan, misal suara), dan (3) <strong>Campuran/Permukaan</strong> (gerak melingkar partikel air laut). Gelombang gempa membawa keduanya, namun hanya gelombang longitudinal yang bisa menembus fluida karena fluida tidak punya gaya pemulih geser (melintang).
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Cepat Rambat:</strong> Dalam satu siklus waktu \(T\), gelombang menempuh jarak tepat satu panjang gelombang \(\lambda\). Cepat rambat gelombang \(v\) ditentukan oleh <em>sifat medium</em>, bukan oleh seberapa keras sumbernya digetarkan.
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Kecepatan Gelombang, Energi &amp; Intensitas</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Rumus \(E = 2\pi^2\rho S v t f^2 A^2\) dan \(I = 2\pi^2\rho v f^2 A^2\) berlaku untuk gelombang harmonik sinusoidal dalam medium seragam dengan kerapatan \(\rho\) konstan tanpa penyerapan energi.
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[v = \lambda f = \frac{\lambda}{T}, \qquad I = \frac{E/t}{S} = \frac{P}{S}\]</div>
+                  <p class="formula-caption">Persamaan dasar gelombang &amp; definisi intensitas (daya per satuan luas penampang).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[E = 2\pi^2 \rho S v t f^2 A^2, \qquad I = 2\pi^2 \rho v f^2 A^2\]</div>
+                  <p class="formula-caption">Energi yang diangkut selama \(t\) dan intensitas gelombang (\(I \propto f^2 A^2\)). Untuk gelombang bola 3D: \(I \propto \frac{1}{r^2}\).</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(\lambda\) = panjang gelombang (\(\text{m}\))</span>
+                <span class="symbol-chip">\(v\) = cepat rambat gelombang (\(\text{m/s}\))</span>
+                <span class="symbol-chip">\(I\) = intensitas gelombang (\(\text{W/m}^2\))</span>
+                <span class="symbol-chip">\(P\) = daya gelombang (\(\text{W}\))</span>
+                <span class="symbol-chip">\(S\) = luas penampang tegak lurus rambat (\(\text{m}^2\))</span>
+                <span class="symbol-chip">\(\rho\) = massa jenis medium (\(\text{kg/m}^3\))</span>
+                <span class="symbol-chip">\(r\) = jarak dari sumber gelombang bola (\(\text{m}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Cek Geometri 3D:</strong> Jika daya sumber \(P\) konstan dan menyebar merata ke permukaan bola seluas \(S = 4\pi r^2\), maka \(I = \frac{P}{4\pi r^2} \propto \frac{1}{r^2}\). Menjauh \(2\times\) membuat intensitas turun menjadi \(\frac{1}{4}\)-nya, dan karena \(I \propto A^2\), amplitudo turun menjadi \(\frac{1}{2}\)-nya!
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 6 (Resitasi): Gelombang pada Saluran Irigasi Sawah</span>
+                <span class="ref-badge">📚 Ref: Soal Resitasi Kuliah Unpad (Slide 51)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Pada sistem irigasi sawah, air di dalam saluran utama mengalami getaran akibat putaran kincir air otomatis sehingga membentuk gelombang permukaan yang merambat sepanjang saluran. Diketahui: \(\rho = 1000\text{ kg/m}^3\), \(v = 1{,}5\text{ m/s}\), \(f = 3\text{ Hz}\), \(A = 0{,}01\text{ m}\), \(S = 0{,}4\text{ m}^2\), dan waktu pengamatan \(t = 10\text{ s}\).<br />
+                  1. Hitung <strong>energi total (\(E\))</strong> yang ditransfer gelombang selama \(10\text{ s}\).<br />
+                  2. Hitung <strong>intensitas (\(I\))</strong> gelombang tersebut pada saluran irigasi.
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Setiap elemen air dalam volume silinder penampang \(S\) dan panjang \(\ell = vt\) berosilasi secara harmonik dengan energi sebanding \(f^2 A^2\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning</span>
+                  <p>Semua data sudah dalam satuan SI (\(\text{kg, m, s, Hz}\)). Kita hitung \(E\) terlebih dahulu menggunakan \(E = 2\pi^2 \rho S v t f^2 A^2\), lalu intensitas dapat langsung dicari lewat \(I = \frac{E}{S \cdot t}\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>1. Energi total \(E\):</strong>
+                    \[E = 2\pi^2 (1000)(0{,}4)(1{,}5)(10)(3)^2(0{,}01)^2\]
+                    \[E = 2\pi^2 (6000)(9)(10^{-4}) = 2(9{,}8696)(5{,}4) \approx 106{,}6\text{ J}.\]
+                    <strong>2. Intensitas \(I\):</strong>
+                    \[I = \frac{E}{S \cdot t} = \frac{106{,}6\text{ J}}{(0{,}4\text{ m}^2)(10\text{ s})} = \frac{106{,}6}{4{,}0} \approx 26{,}6\text{ W/m}^2.\]
+                    <em>Cek konsistensi:</em> \(I = 2\pi^2 \rho v f^2 A^2 = 2\pi^2(1000)(1{,}5)(9)(10^{-4}) \approx 26{,}6\text{ W/m}^2\).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Dalam \(10\) detik, kincir mentransfer sekitar \(107\text{ J}\) energi gelombang ke air irigasi (daya rata-rata \(10{,}7\text{ W}\) melintasi penampang \(0{,}4\text{ m}^2\)). ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep"><div class="qa-group-head"><span class="qa-group-title">Pengertian &amp; Konsep</span><span class="qa-group-badge">Konsep</span></div><div class="qa-list"><p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini.</p></div></div>
+                <div class="qa-group is-kasus"><div class="qa-group-head"><span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span><span class="qa-group-badge">Kasus</span></div><div class="qa-list"><p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 3.5">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-checkpoint">✓ CHECKPOINT</span>
+                  <p class="cue-question">Latihan (Slide 40 &amp; 41): Jika \(f = 50\text{ Hz}\) dan \(v = 10\text{ m/s}\), berapa \(\lambda\)? Jika \(f = 100\text{ Hz}\) dan \(\lambda = 0{,}5\text{ m}\), berapa \(v\)?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>(1) \(\lambda = \frac{v}{f} = \frac{10}{50} = 0{,}2\text{ m}\).<br />(2) \(v = \lambda f = 0{,}5 \times 100 = 50\text{ m/s}\).</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Mengapa gelombang gempa transversal (S-wave) tidak bisa menembus inti luar Bumi yang cair?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena fluida (cairan/gas) tidak memiliki gaya pemulih terhadap geseran melintang. Hanya gelombang longitudinal (kompresi/rapatan) yang bisa merambat di dalam fluida.</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Transversal vs Longitudinal</span>
+              <span class="kw-pill">\(v = \lambda f\)</span>
+              <span class="kw-pill">\(I \propto 1/r^2\)</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 3.6
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-6" data-subbab="3.6 Pemantulan, Superposisi, Gelombang Berdiri, Refraksi &amp; Difraksi">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num is-emerald">3.6</span>
+              <h2>Pemantulan, Superposisi, Gelombang Berdiri, Refraksi &amp; Difraksi</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🎸 Hook Fenomena &amp; Perilaku Gelombang</div>
+              <p>
+                Berbeda dengan dua bola biliar yang bertabrakan lalu terpental, dua pulsa gelombang yang bertemu di titik yang sama cukup <strong>saling menjumlahkan simpangannya</strong> (<em>Prinsip Superposisi</em>), lalu melanjutkan perjalanan masing-masing seolah tidak pernah bertemu! Ketika dua gelombang identik merambat berlawanan arah pada tali yang terikat di kedua ujungnya, interferensi keduanya menciptakan pola yang tampak diam di tempat: <strong>gelombang berdiri</strong> (*standing wave*), rahasia di balik nada gitar dan biola.
+              </p>
+              <p>
+                Selain memantul dan berinterferensi, gelombang juga dapat <strong>membelok saat memasuki medium baru</strong> yang kecepatannya berbeda (<strong>refraksi / pembiasan</strong>) serta <strong>melentur mengitari penghalang atau celah</strong> (<strong>difraksi</strong>)—yang efeknya paling terasa jika ukuran penghalang sebanding atau lebih kecil dari panjang gelombangnya (\(\lambda\)).
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Ujung Pemantulan &amp; Medium:</strong> Gelombang yang menumbuk ujung <em>terikat/lebih padat</em> dipantulkan <strong>terbalik</strong>; di ujung <em>bebas</em> dipantulkan <strong>tegak</strong>. Saat masuk medium lain, <strong>frekuensi \(f\) selalu tetap</strong>, sedangkan \(v\) dan \(\lambda\) berubah sebanding.
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Gelombang Berdiri Tali, Hukum Pemantulan &amp; Pembiasan</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Rumus harmonik \(\lambda_n = 2\ell/n\) khusus untuk tali yang <em>terikat di kedua ujungnya</em> (kedua ujung wajib berupa simpul / <em>node</em>).
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[\lambda_n = \frac{2\ell}{n}, \qquad f_n = \frac{v}{\lambda_n} = n\frac{v}{2\ell} = n f_1 \quad (n=1,2,3,\dots)\]</div>
+                  <p class="formula-caption">Panjang gelombang &amp; frekuensi resonansi (fundamental \(n=1\) &amp; harmonik ke-\(n\)).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[\theta_i = \theta_r, \qquad \frac{\sin\theta_2}{\sin\theta_1} = \frac{v_2}{v_1}\]</div>
+                  <p class="formula-caption">Hukum Pemantulan &amp; Hukum Pembiasan (Refraksi) saat memasuki medium baru.</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(n\) = bilangan harmonik (\(1, 2, 3, \dots\))</span>
+                <span class="symbol-chip">\(f_1\) = frekuensi fundamental / nada dasar (\(\text{Hz}\))</span>
+                <span class="symbol-chip">\(\theta_i, \theta_r\) = sudut datang &amp; sudut pantul</span>
+                <span class="symbol-chip">\(\theta_1, \theta_2\) = sudut sinar terhadap garis normal di medium 1 &amp; 2</span>
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Gelombang Berdiri (Harmonik 1, 2, 3) &amp; Interferensi</div>
+              <svg class="svg-diagram" viewBox="0 0 640 215" role="img" aria-label="Pola gelombang berdiri harmonik ke-1, ke-2, dan ke-3 pada tali terikat kedua ujung">
+                <!-- Standing waves -->
+                <rect x="12" y="12" width="380" height="190" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="26" y="34" font-size="12" font-weight="700" fill="#0f172a">A. Harmonik Tali Terikat Kedua Ujung (Panjang ℓ)</text>
+                <!-- Supports -->
+                <line x1="40" y1="48" x2="40" y2="188" stroke="#475569" stroke-width="4" />
+                <line x1="250" y1="48" x2="250" y2="188" stroke="#475569" stroke-width="4" />
+                <!-- n=1 -->
+                <line x1="40" y1="68" x2="250" y2="68" stroke="#cbd5e1" stroke-dasharray="3 3" />
+                <path d="M 40 68 Q 145 40, 250 68" fill="none" stroke="#0f766e" stroke-width="2.2" />
+                <path d="M 40 68 Q 145 96, 250 68" fill="none" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3" />
+                <text x="262" y="72" font-size="10.5" font-weight="700" fill="#0f766e">n=1: ℓ = ½λ₁ (f₁)</text>
+                <!-- n=2 -->
+                <line x1="40" y1="118" x2="250" y2="118" stroke="#cbd5e1" stroke-dasharray="3 3" />
+                <path d="M 40 118 Q 92.5 92, 145 118 T 250 118" fill="none" stroke="#7c3aed" stroke-width="2.2" />
+                <path d="M 40 118 Q 92.5 144, 145 118 T 250 118" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4 3" />
+                <circle cx="145" cy="118" r="3.5" fill="#e11d48" />
+                <text x="262" y="122" font-size="10.5" font-weight="700" fill="#7c3aed">n=2: ℓ = λ₂ (f₂=2f₁)</text>
+                <!-- n=3 -->
+                <line x1="40" y1="168" x2="250" y2="168" stroke="#cbd5e1" stroke-dasharray="3 3" />
+                <path d="M 40 168 Q 75 146, 110 168 T 180 168 T 250 168" fill="none" stroke="#e11d48" stroke-width="2.2" />
+                <path d="M 40 168 Q 75 190, 110 168 T 180 168 T 250 168" fill="none" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="4 3" />
+                <text x="262" y="172" font-size="10.5" font-weight="700" fill="#e11d48">n=3: ℓ = ³⁄₂λ₃ (f₃=3f₁)</text>
+
+                <!-- Superposition summary -->
+                <rect x="406" y="12" width="222" height="190" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="420" y="34" font-size="12" font-weight="700" fill="#0f172a">B. Superposisi &amp; Difraksi</text>
+                <rect x="420" y="48" width="194" height="58" rx="6" fill="#ecfdf5" stroke="#10b981" />
+                <text x="430" y="66" font-size="10.5" font-weight="700" fill="#065f46">Node vs Antinode:</text>
+                <text x="430" y="81" font-size="10" fill="#047857">• Node (Simpul): amplitudo selalu 0</text>
+                <text x="430" y="96" font-size="10" fill="#047857">• Antinode (Perut): ayunan maks</text>
+
+                <rect x="420" y="118" width="194" height="70" rx="6" fill="#fef3c7" stroke="#f59e0b" />
+                <text x="430" y="136" font-size="10.5" font-weight="700" fill="#92400e">Syarat Difraksi Jelas:</text>
+                <text x="430" y="151" font-size="10" fill="#78350f">• Penghalang ≪ λ → nyaris tak belok</text>
+                <text x="430" y="166" font-size="10" fill="#78350f">• Penghalang ≳ λ → difraksi kuat</text>
+                <text x="430" y="180" font-size="10" fill="#78350f">  &amp; meninggalkan daerah bayangan</text>
+              </svg>
+              <figcaption>
+                (A) Tali sepanjang \(\ell\) yang terikat di kedua ujung hanya dapat menampung kelipatan bulat setengah panjang gelombang. (B) Ringkasan simpul/perut serta syarat terjadinya difraksi signifikan.
+              </figcaption>
+            </figure>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 7: Harmonik Gelombang Berdiri pada Tali</span>
+                <span class="ref-badge">📚 Ref: Halliday Ed.10 Bab 16 &amp; Giancoli Bab 11</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Seutas dawai sepanjang \(\ell = 0{,}80\text{ m}\) terikat pada kedua ujungnya dan memiliki cepat rambat gelombang transversal \(v = 160\text{ m/s}\). Tentukan: (a) frekuensi nada dasar (fundamental \(f_1\)), dan (b) panjang gelombang serta frekuensi pada harmonik ketiga (\(n = 3\)).
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Kedua ujung terikat memaksa terjadinya simpul di kedua ujung, sehingga hanya mode resonansi \(\lambda_n = 2\ell/n\) dan \(f_n = n f_1\) yang dapat bertahan.</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning</span>
+                  <p>Cari \(\lambda_1 = 2\ell\) terlebih dahulu untuk memperoleh \(f_1 = v/\lambda_1\), lalu skalakan dengan \(n = 3\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(a) Fundamental (\(n = 1\)):</strong>
+                    \[\lambda_1 = 2(0{,}80\text{ m}) = 1{,}60\text{ m} \implies f_1 = \frac{v}{\lambda_1} = \frac{160\text{ m/s}}{1{,}60\text{ m}} = 100\text{ Hz}.\]
+                    <strong>(b) Harmonik ke-3 (\(n = 3\)):</strong>
+                    \[\lambda_3 = \frac{2\ell}{3} = \frac{1{,}60\text{ m}}{3} \approx 0{,}533\text{ m}, \qquad f_3 = 3 f_1 = 3(100\text{ Hz}) = 300\text{ Hz}.\]
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Frekuensi harmonik selalu merupakan kelipatan bilangan bulat dari frekuensi nada dasar (\(100, 200, 300\text{ Hz}, \dots\)), dengan \(\lambda_3 f_3 = \frac{1{,}60}{3} \times 300 = 160\text{ m/s} = v\). ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep"><div class="qa-group-head"><span class="qa-group-title">Pengertian &amp; Konsep</span><span class="qa-group-badge">Konsep</span></div><div class="qa-list"><p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini.</p></div></div>
+                <div class="qa-group is-kasus"><div class="qa-group-head"><span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span><span class="qa-group-badge">Kasus</span></div><div class="qa-list"><p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 3.6">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Mengapa tali yang masuk ke bagian tali yang lebih berat memantulkan pulsa terbalik?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Tali berat lebih lembam (inersia besar) sehingga bertindak hampir seperti rintangan tetap bagi tali ringan. Sementara itu, pulsa yang diteruskan ke tali berat bergerak lebih lambat sehingga panjang gelombangnya (\(\lambda = v/f\)) memendek.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">INTUISI</span>
+                  <p class="cue-question">Mengapa kita bisa mendengar suara teman dari balik pintu terbuka meski tidak melihatnya?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena panjang gelombang suara (\(\sim 0{,}5\text{–}1\text{ m}\)) sebanding dengan lebar celah pintu sehingga mengalami <strong>difraksi</strong> kuat, sedangkan \(\lambda\) cahaya terlalu kecil (\(\sim 500\text{ nm}\)) untuk berdifraksi pada celah pintu.</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Superposisi</span>
+              <span class="kw-pill">Node &amp; Antinode</span>
+              <span class="kw-pill">Refraksi &amp; Difraksi</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 3.7
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-7" data-subbab="3.7 Persamaan Matematika Gelombang Berjalan">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">3.7</span>
+              <h2>Persamaan Matematika Gelombang Berjalan</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🎥 Hook Fenomena: Dari Foto Diam ke Film Bergerak</div>
+              <p>
+                Jika kita memotret gelombang pada tali tepat di \(t = 0\), kita melihat kurva sinus diam: \(y(x, 0) = A\sin\!\left(\frac{2\pi}{\lambda}x\right)\). Sekarang, bagaimana cara mengubah "foto diam" itu menjadi "film" yang meluncur ke kanan dengan kecepatan \(v\)?
+              </p>
+              <p>
+                Dalam kalkulus dan grafik fungsi, menggeser seluruh kurva ke kanan sejauh \(vt\) cukup dilakukan dengan mengganti \(x\) menjadi \(x - vt\). Maka setiap titik di tali pada posisi \(x\) dan waktu \(t\) langsung diketahui simpangannya dalam satu persamaan terpadu!
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Arah Rambat:</strong> Perhatikan tanda di dalam kurung fase \((x \mp vt)\). Tanda <strong>minus (\(-\))</strong> berarti gelombang merambat ke arah <strong>\(+x\) (kanan)</strong>; tanda <strong>plus (\(+\))</strong> berarti merambat ke arah <strong>\(-x\) (kiri)</strong>.
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Persamaan Gelombang Berjalan Sinusoidal</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Pastikan kalkulator dalam mode <strong>RAD (Radian)</strong> saat menghitung nilai \(\sin\!\left[\frac{2\pi}{\lambda}(x - vt)\right]\)! Menggunakan mode DEG adalah kesalahan hitung paling sering pada bab ini.
+              </div>
+              <div class="formula-grid is-single">
+                <div class="formula-item">
+                  <div class="formula-math">\[y(x,t) = A\sin\!\left[\frac{2\pi}{\lambda}(x - vt)\right] = A\sin(kx - \omega t)\]</div>
+                  <p class="formula-caption">Persamaan gelombang berjalan ke arah \(+x\), dengan bilangan gelombang \(k_w = \frac{2\pi}{\lambda}\) dan \(\omega = \frac{2\pi v}{\lambda} = 2\pi f\).</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(y(x,t)\) = simpangan partikel pada posisi \(x\) &amp; waktu \(t\) (\(\text{m}\))</span>
+                <span class="symbol-chip">\(k_w = 2\pi/\lambda\) = bilangan gelombang (\(\text{rad/m}\))</span>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 8 (Resitasi): Gelombang pada Tali Conveyor Sortasi Buah</span>
+                <span class="ref-badge">📚 Ref: Soal Resitasi Kuliah Unpad (Slide 66)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Dalam sistem sortasi buah otomatis di pabrik pengolahan hasil pertanian, getaran motor menimbulkan gelombang transversal pada tali conveyor fleksibel dengan model \(y = A\sin\!\left[\frac{2\pi}{\lambda}(x - vt)\right]\). Diketahui: \(A = 0{,}015\text{ m}\), \(\lambda = 0{,}75\text{ m}\), \(v = 6{,}0\text{ m/s}\), dan massa linear tali \(\mu = 0{,}20\text{ kg/m}\).<br />
+                  1. Tentukan <strong>persamaan gelombang lengkapnya</strong> dalam bentuk \(y(x,t)\).<br />
+                  2. Hitung <strong>frekuensi (\(f\))</strong> dan <strong>periode (\(T\))</strong> gelombang.<br />
+                  3. Tentukan <strong>simpangan (\(y\))</strong> partikel pada \(x = 0{,}25\text{ m}\) dan \(t = 0{,}10\text{ s}\).
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Substitusikan langsung \(A, \lambda, v\) ke persamaan gelombang berjalan; massa linear \(\mu\) adalah data tambahan (digunakan jika nanti ditanya tegangan tali \(F_T = \mu v^2\)) dan tidak memengaruhi \(y(x,t)\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning</span>
+                  <p>Untuk bagian (1), sederhanakan koefisien \(\frac{2\pi}{\lambda}\) menjadi bilangan desimal atau pecahan \(\pi\). Untuk bagian (3), hitung sudut fase dalam radian sebelum mengambil nilai sinusnya.</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>1. Persamaan gelombang lengkap:</strong>
+                    \[\frac{2\pi}{\lambda} = \frac{2\pi}{0{,}75} = \frac{8\pi}{3}\text{ rad/m}, \qquad \omega = \frac{2\pi v}{\lambda} = \frac{8\pi}{3}(6{,}0) = 16\pi\text{ rad/s}.\]
+                    \[y(x,t) = 0{,}015\sin\!\left[\frac{2\pi}{0{,}75}(x - 6{,}0\,t)\right] = 0{,}015\sin\!\left(\frac{8\pi}{3}x - 16\pi t\right)\text{ m}.\]
+                    <strong>2. Frekuensi dan Periode:</strong>
+                    \[f = \frac{v}{\lambda} = \frac{6{,}0\text{ m/s}}{0{,}75\text{ m}} = 8{,}0\text{ Hz}, \qquad T = \frac{1}{f} = \frac{1}{8{,}0} = 0{,}125\text{ s}.\]
+                    <strong>3. Simpangan di \(x = 0{,}25\text{ m}, t = 0{,}10\text{ s}\):</strong>
+                    \[\text{Fase} = \frac{2\pi}{0{,}75}\bigl(0{,}25 - 6{,}0(0{,}10)\bigr) = \frac{8\pi}{3}(0{,}25 - 0{,}60) = \frac{8\pi}{3}(-0{,}35) = -0{,}933\pi\text{ rad} \approx -2{,}932\text{ rad}.\]
+                    \[y = 0{,}015\sin(-2{,}932\text{ rad}) \approx 0{,}015(-0{,}208) \approx -0{,}0031\text{ m} = -3{,}1\text{ mm}.\]
+                    <em>Cek jebakan:</em> Pastikan kalkulator dalam mode <strong>RAD</strong>! Jika mode DEG, hasilnya keliru menjadi \(-0{,}00077\text{ m}\).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Nilai \(|y| = 3{,}1\text{ mm} \lt A = 15\text{ mm}\) masuk akal; tanda negatif berarti pada \(t = 0{,}10\text{ s}\) titik conveyor di \(x = 0{,}25\text{ m}\) sedang berada \(3{,}1\text{ mm}\) di bawah garis setimbang. ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep"><div class="qa-group-head"><span class="qa-group-title">Pengertian &amp; Konsep</span><span class="qa-group-badge">Konsep</span></div><div class="qa-list"><p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini.</p></div></div>
+                <div class="qa-group is-kasus"><div class="qa-group-head"><span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span><span class="qa-group-badge">Kasus</span></div><div class="qa-list"><p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 3.7">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">Mengapa tanda minus pada \((x - vt)\) justru membuat gelombang bergerak ke arah \(+x\)?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Agar puncak gelombang (nilai fase konstan) tetap sama saat \(t\) bertambah, nilai \(x\) harus ikut bertambah sebesar \(vt\). Jadi puncak bergerak ke kanan (\(+x\)).</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Apa beda \(v\) (kecepatan gelombang) dengan \(v_y = \partial y/\partial t\)?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>\(v = \lambda f\) adalah kecepatan rambat <em>pola gelombang</em> sepanjang tali (konstan), sedangkan \(v_y\) adalah kecepatan osilasi naik-turun <em>partikel tali</em> di tempatnya (berubah sinusoidal).</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Gelombang Berjalan</span>
+              <span class="kw-pill">Mode Radian</span>
+              <span class="kw-pill">Fase \((x - vt)\)</span>
+            </div>
+          </aside>
+        </section>
+      </div>
+
+      <footer class="note-summary">
+        <div class="summary-title-row">
+          <span class="summary-pill">📌 Ringkasan Utama Bab 03: Osilasi &amp; Gelombang</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card is-teal">
+            <h3>1. Akar Osilasi (SHM)</h3>
+            <p>SHM lahir dari gaya pemulih linier \(F = -kx\). Energi mekanik total \(E = \frac{1}{2}kA^2\) kekal (tanpa gesekan), dan periode \(T = 2\pi\sqrt{m/k}\) (pegas) maupun \(T = 2\pi\sqrt{\ell/g}\) (bandul sudut kecil) <strong>bebas dari amplitudo</strong>.</p>
+          </div>
+          <div class="summary-card is-violet">
+            <h3>2. Redaman &amp; Resonansi</h3>
+            <p>Gesekan menghasilkan osilasi teredam (<em>underdamped, critical, overdamped</em>). Gaya periodik luar yang menyamai frekuensi alami \(f_0\) memicu <strong>resonansi</strong> dengan lonjakan amplitudo tajam jika redamannya kecil.</p>
+          </div>
+          <div class="summary-card is-rose">
+            <h3>3. Gelombang &amp; Persamaannya</h3>
+            <p>Gelombang mengangkut energi (\(I \propto f^2 A^2/r^2\)) dengan \(v = \lambda f\), menunjukkan pemantulan, superposisi, gelombang berdiri (\(f_n = n f_1\)), refraksi, dan difraksi, serta dimodelkan oleh \(y(x,t) = A\sin\!\left[\frac{2\pi}{\lambda}(x - vt)\right]\).</p>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
