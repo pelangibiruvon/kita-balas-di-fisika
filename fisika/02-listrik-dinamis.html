@@ -56,6 +56,32 @@
         </div>
       </header>
 
+      <!-- PEMBUKA BAB: TARGET BELAJAR & KEY IDEAS (KERANGKA HALLIDAY) -->
+      <section class="chapter-opener" aria-label="Target Belajar dan Inti Cepat">
+        <div class="opener-grid">
+          <div class="opener-col">
+            <div class="opener-head">🎯 Target Belajar (Learning Objectives)</div>
+            <ol class="opener-list">
+              <li>Menghubungkan definisi makroskopis arus \(I = dq/dt\) dengan model mikroskopis elektron hanyut \(I = nev_d A\).</li>
+              <li>Menerapkan Hukum Ohm \(V = IR\), geometri resistivitas \(R = \rho L/A\), dan pengaruh kenaikan suhu pada logam.</li>
+              <li>Menyederhanakan rangkaian seri–paralel, tangga resistor, jembatan Wheatstone setimbang, serta transformasi \(\Delta \to Y\).</li>
+              <li>Memecahkan rangkaian multi-loop dengan Hukum I–II Kirchhoff dan menghitung daya Joule pada beban listrik.</li>
+              <li>Merancang perluasan batas ukur Amperemeter (Shunt) &amp; Voltmeter (Multiplier) serta menganalisis AC (\(V_{\text{rms}}\)) &amp; keselamatan <em>grounding</em>.</li>
+            </ol>
+          </div>
+          <div class="opener-col is-key-ideas">
+            <div class="opener-head">💡 Inti Cepat (Key Ideas)</div>
+            <ul class="opener-list">
+              <li><strong>Arus &amp; Rapat Arus:</strong> \(I = dq/dt = nev_d A\); syarat lampu menyala: konduktor, sirkuit tertutup, dan \(\Delta V \neq 0\).</li>
+              <li><strong>Hukum Ohm &amp; Geometri:</strong> \(V = IR\) dengan \(R = \rho L/A\) — panjang makin besar \(R\) naik, penampang makin lebar \(R\) turun.</li>
+              <li><strong>Seri vs Paralel:</strong> Seri menyamakan arus (\(R_s = \sum R_k\)); Paralel menyamakan tegangan (\(1/R_p = \sum 1/R_k\)).</li>
+              <li><strong>Kirchhoff &amp; Daya:</strong> \(\sum I_{\text{masuk}} = \sum I_{\text{keluar}}\), \(\sum \Delta V_{\text{loop}} = 0\), dan \(P = VI = I^2 R = V^2/R\).</li>
+              <li><strong>Alat Ukur &amp; PLN AC:</strong> Shunt paralel kecil \(R_s = \frac{R_d}{n-1}\), Multiplier seri besar \(R_m = (n-1)R_d\), serta \(V_{\text{rms}} = V_0/\sqrt{2}\).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <div class="subbab-list">
         <!-- ============================================================== -->
         <!-- SUBBAB 2.1 -->
@@ -68,17 +94,26 @@
             </div>
 
             <div class="card-feynman">
-              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <div class="card-eyebrow"><span>💡 Hook Fenomena &amp; Intuisi Feynman (Ski Lift Baterai)</span><span class="card-tag">Cerita → Aturan ★</span></div>
               <p>
                 Bayangkan <strong>pemain ski di lereng bersalju</strong>. Pemain ski meluncur turun dari puncak berpotensial tinggi (<em>High PE</em>) menuju lembah berpotensial rendah (<em>Low PE</em>). Supaya permainan tidak berhenti di bawah, dibutuhkan <strong><em>ski lift</em></strong> yang mengangkutnya kembali ke puncak. Di dalam rangkaian listrik, muatan adalah pemain ski, medan listrik adalah lerengnya, dan <strong>baterai adalah <em>ski lift</em></strong> yang mengubah energi kimia menjadi energi listrik untuk mengangkat muatan kembali ke potensial tinggi!
               </p>
               <p>
                 Agar lampu menyala, harus ada <strong>tiga syarat mutlak</strong>: (1) tersedia muatan bebas (<em>konduktor</em>), (2) <strong>sirkuit tertutup</strong> (jalur pulang ke baterai tidak putus), dan (3) ada <strong>beda potensial</strong> di antara dua kaki lampu (jika kedua kaki dihubungkan ke kutub <code>+</code> yang sama, tidak ada "kemiringan bukit", arus nol!). Meski di logam yang bergerak adalah elektron bermuatan negatif ke arah kutub <code>+</code>, kesepakatan fisika sejak Benjamin Franklin mendefinisikan <strong>arah arus konvensional \(I\) searah gerakan muatan positif</strong> (dari kutub <code>+</code> ke kutub <code>-</code>), dan selama arus mengalir, muatan total kawat tetap netral (<em>net charge = 0</em>) karena elektron yang masuk di satu ujung sama banyaknya dengan yang keluar di ujung lain.
               </p>
+              <div class="rule-star">
+                <span class="rule-star-icon" aria-hidden="true">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif:</strong> Arus listrik \(I\) hanya dapat mengalir pada sirkuit tertutup yang memiliki beda potensial (\(\Delta V \neq 0\)). Arah arus konvensional selalu berlawanan dengan arah gerak elektron di logam, dan kawat yang dialiri arus tetap bermuatan total netral!
+                </div>
+              </div>
             </div>
 
             <div class="card-formula">
               <div class="card-eyebrow"><span>📌 Rumus Dasar (Akar Konsep)</span><span class="card-tag">Wajib Hafal Akarnya</span></div>
+              <div class="caution-pre">
+                <strong>⚠️ Peringatan Batas Pakai (Baca Sebelum Rumus!):</strong> Jangan tertukar antara kecepatan hanyut elektron \(v_d\) (merangkak \(\sim 0{,}1\text{ mm/s}\) di tembaga!) dengan cepat rambat sinyal medan listrik (\(\approx c\)) yang menyalakan lampu seketika. Rumus \(I = \Delta Q/\Delta t\) dan \(J = I/A\) hanya tepat bila arus serta rapat arusnya <em>konstan dan seragam</em> di penampang.
+              </div>
               <div class="formula-grid">
                 <div class="formula-item">
                   <div class="formula-math">\[ I = \frac{dq}{dt}, \qquad I_{\text{rata}} = \frac{\Delta Q}{\Delta t} \]</div>
@@ -100,6 +135,12 @@
                 <span class="symbol-chip">\(e\) = muatan elektron (\(1{,}6\times 10^{-19}\text{ C}\))</span>
                 <span class="symbol-chip">\(v_d\) = kecepatan hanyut (\(\text{m/s}\))</span>
                 <span class="symbol-chip">\(A\) = luas penampang kawat (\(\text{m}^2\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>🧭 Uji Tanda &amp; Tips Pengerjaan (<em>Working a Problem</em>):</strong> Kuat arus \(I\) adalah besaran skalar yang diberi tanda aliran di sketsa (\(1\text{ A} = 1\text{ C/s}\)), sedangkan rapat arus \(\vec{J}\) adalah vektor yang menunjuk searah arus konvensional. Wajib konversi luas penampang \(\text{mm}^2 \to \text{m}^2\) (kali \(10^{-6}\)) sebelum menghitung!
+              </div>
+              <div class="aside-box">
+                <strong>📌 An Aside (Koneksi Langsung ke Bab 01):</strong> Di Bab 01 kamu belajar satuan muatan \(1\text{ C}\) ditetapkan dari \(1\text{ A}\cdot 1\text{ s}\) — persis dari persamaan \(I = dq/dt\) ini! Saat sakelar ditutup, medan listrik \(\vec{E}\) di sepanjang kawatlah yang secara bersamaan mendorong seluruh elektron bebas mulai hanyut.
               </div>
             </div>
 
@@ -253,6 +294,22 @@
               <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Rumus \(I = \Delta Q / \Delta t\) dan \(J = I/A\) hanya berlaku persis jika arus dan rapat arusnya seragam di seluruh penampang; untuk arus berubah terhadap waktu wajib memakai turunan/integral, dan \(e = 1{,}6\times 10^{-19}\text{ C}\).</div>
             </div>
 
+            <!-- CHECKPOINT 2.1 -->
+            <div class="card-checkpoint">
+              <div class="checkpoint-head">
+                <span class="checkpoint-badge">✓ Checkpoint 2.1 · Uji Logika Aliran Kawat</span>
+              </div>
+              <div class="checkpoint-body">
+                <p>
+                  Sepotong kawat tembaga tebal disambung langsung secara seri dengan kawat tembaga tipis. Saat arus stabil mengalir, bandingkan di kawat <strong>tipis</strong> relatif terhadap kawat tebal: apakah kuat arus \(I\), rapat arus \(J\), dan kecepatan hanyut \(v_d\) lebih besar, sama, atau lebih kecil?
+                </p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>\(I\) sama; \(J\) dan \(v_d\) lebih besar di kawat tipis!</strong> Karena terhubung seri tanpa cabang, kekekalan muatan memaksa \(I_{\text{tipis}} = I_{\text{tebal}}\). Namun karena luas \(A\) lebih kecil, rapat arus \(J = I/A\) dan kecepatan hanyut \(v_d = I/(neA)\) wajib meningkat agar debit muatannya tetap sama!</p>
+              </div>
+            </div>
+
             <div class="card-example">
               <div class="card-eyebrow"><span>📝 Contoh Soal 2.1 — Kecepatan Hanyut &amp; Rapat Arus</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 21–22 &amp; Halliday Ed. 10 Bab 26</span></div>
               <div class="example-problem">
@@ -292,14 +349,26 @@
                   <figcaption>Sketsa penampang penghantar: elektron negatif mengalir berlawanan arah arus konvensional \(I\), keduanya menembus luas penampang \(A\).</figcaption>
                 </figure>
               </div>
-              <div class="solution-steps">
-                <p><strong>1. Ubah satuan ke SI:</strong> \(A = 1\text{ mm}^2 = 10^{-6}\text{ m}^2\), muatan elektron \(e = 1{,}6\times 10^{-19}\text{ C}\).</p>
-                <p><strong>2. Cari kecepatan hanyut \(v_d\) dari \(I = n\,e\,v_d\,A\):</strong></p>
-                <div class="math-block">\[ 12 = (3\times 10^{21})(1{,}6\times 10^{-19})\,v_d\,(10^{-6}) = 4{,}8\times 10^{-4}\,v_d \]</div>
-                <div class="math-block">\[ v_d = \frac{12}{4{,}8\times 10^{-4}} = 25\times 10^3\text{ m/s} = 2{,}5\times 10^4\text{ m/s} \]</div>
-                <p><strong>3. Cari rapat arus \(J\):</strong></p>
-                <div class="math-block">\[ J = n\,e\,v_d = (3\times 10^{21})(1{,}6\times 10^{-19})(25\times 10^3) = 12\times 10^6\text{ A/m}^2 = \frac{I}{A} = \frac{12}{10^{-6}} \]</div>
-                <span class="sanity-check">✓ Sanity Check: Nilai \(J = 12\times 10^6\text{ A/m}^2\) konsisten antara cara mikroskopis (\(n e v_d\)) dan makroskopis (\(I/A\)). Di logam tembaga asli (\(n \approx 8{,}5\times 10^{28}\text{ m}^{-3}\)), \(v_d\) jauh lebih lambat (\(\sim 10^{-4}\text{ m/s}\)); angka soal besar karena \(n\) di soal setara bahan semikonduktor encer.</span>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Arus makroskopis \(I\) merupakan hasil kali jumlah pembawa muatan bebas per volume (\(n\)), muatan tiap elektron (\(e\)), luas penampang (\(A\)), dan kecepatan hanyutnya (\(v_d\)); sedangkan rapat arus \(J = I/A = nev_d\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Sesuai sketsa penampang kawat, arus konvensional \(I = 12\text{ A}\) mengalir ke kanan, sedangkan elektron bebas bermuatan negatif hanyut berlawanan arah (ke kiri). Sebelum menghitung, samakan seluruh satuan ke SI: \(1\text{ mm}^2 = 10^{-6}\text{ m}^2\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p><strong>(a) Kecepatan hanyut \(v_d\):</strong> Masukkan ke \(I = n\,e\,v_d\,A\):</p>
+                  <div class="math-block">\[ 12 = (3\times 10^{21})(1{,}6\times 10^{-19})\,v_d\,(10^{-6}) = 4{,}8\times 10^{-4}\,v_d \implies v_d = \frac{12}{4{,}8\times 10^{-4}} = \mathbf{2{,}5\times 10^4\text{ m/s}} \]</div>
+                  <p><strong>(b) Rapat arus \(J\):</strong></p>
+                  <div class="math-block">\[ J = n\,e\,v_d = (3\times 10^{21})(1{,}6\times 10^{-19})(2{,}5\times 10^4) = \mathbf{12\times 10^6\text{ A/m}^2} = \frac{I}{A} = \frac{12}{10^{-6}} \]</div>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Nilai \(J = 12\times 10^6\text{ A/m}^2\) konsisten antara jalur mikroskopis (\(nev_d\)) dan makroskopis (\(I/A\)). Catatan fisis: pada tembaga murni (\(n \approx 8{,}5\times 10^{28}\text{ m}^{-3}\)), \(v_d\) jauh lebih lambat (\(\sim 10^{-4}\text{ m/s}\)); angka \(v_d\) soal besar karena \(n\) setara semikonduktor encer. ✓</p>
+                </div>
               </div>
             </div>
           </div>
@@ -308,7 +377,7 @@
             <div class="cornell-header"><span>📌 Pemantik Cornell</span><span>Klik untuk uji diri</span></div>
             <article class="cornell-cue">
               <button type="button" class="cue-trigger" aria-expanded="false">
-                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Jika di kawat tembaga elektron merangkak kurang dari 1 mm/detik, kok lampu langsung menyala seketika saat sakelar ditekan?</p></div>
+                <div class="cue-meta"><span class="cue-badge is-checkpoint">✓ CHECKPOINT</span><p class="cue-question">Jika di kawat tembaga elektron merangkak kurang dari 1 mm/detik, kok lampu langsung menyala seketika saat sakelar ditekan?</p></div>
                 <span class="cue-chevron" aria-hidden="true">▼</span>
               </button>
               <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Yang merambat mendekati kecepatan cahaya (\(c\)) adalah <strong>medan listrik (sinyal dorongan)</strong> di sepanjang kawat, bukan elektronnya. Begitu sakelar ditutup, semua elektron bebas di filamen lampu terdorong serempak—mirip selang yang sudah penuh air langsung menyembur saat keran dibuka.</p></div>
@@ -349,17 +418,26 @@
             </div>
 
             <div class="card-feynman">
-              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <div class="card-eyebrow"><span>💡 Hook Fenomena &amp; Intuisi Feynman (Pipa Kerikil &amp; Getaran Atom)</span><span class="card-tag">Cerita → Aturan ★</span></div>
               <p>
                 Bayangkan air mengalir di dalam pipa yang penuh kerikil. Semakin besar selisih tekanan air di kedua ujung pipa (<strong>beda potensial \(V\)</strong>), semakin deras debit air yang lewat (<strong>arus \(I\)</strong>). Hambatan (<strong>resistansi \(R\)</strong>) adalah ukuran seberapa susah arus lewat: makin <strong>panjang</strong> pipanya (\(L\)) kerikil yang ditabrak makin banyak; makin <strong>lebar</strong> penampangnya (\(A\)) jalan alternatif makin luas; dan jenis kerikilnya adalah sifat alami bahan bernama <strong>hambat jenis (\(\rho\))</strong>.
               </p>
               <p>
                 Apa jadinya jika pipa kawat dipanaskan? Atom-atom kisi logam bergetar lebih liar sehingga elektron lebih sering bertumbukan—akibatnya <strong>hambat jenis logam naik seiring naiknya suhu</strong>! Catatan fisika penting dari Halliday: \(R \equiv V/I\) adalah <em>definisi umum hambatan</em> (berlaku kapan saja), sedangkan <strong>Hukum Ohm</strong> berlaku khusus bila \(R\) <em>konstan</em> (grafik \(I\) vs \(V\) berupa garis lurus) seperti pada resistor logam bersuhu tetap.
               </p>
+              <div class="rule-star">
+                <span class="rule-star-icon" aria-hidden="true">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif:</strong> Nilai hambatan \(R\) ditentukan oleh bahan (\(\rho\)), panjang (\(L\)), dan luas penampang (\(A\))—bukan oleh tegangan yang dipasang! Pada logam, naiknya suhu memperbanyak tumbukan elektron dengan kisi sehingga \(R\) ikut naik.
+                </div>
+              </div>
             </div>
 
             <div class="card-formula">
               <div class="card-eyebrow"><span>📌 Rumus Dasar (Akar Konsep)</span><span class="card-tag">Wajib Hafal Akarnya</span></div>
+              <div class="caution-pre">
+                <strong>⚠️ Peringatan Batas Pakai (Baca Sebelum Rumus!):</strong> Persamaan \(V = IR\) dengan \(R\) konstan hanya berlaku bagi bahan <strong>ohmik</strong> pada suhu tetap — tidak berlaku linear untuk dioda, LED, maupun filamen lampu pijar yang memanas ribuan derajat! Jangan pula mengira \(R\) ikut naik saat \(V\) dinaikkan.
+              </div>
               <div class="formula-grid">
                 <div class="formula-item">
                   <div class="formula-math">\[ I = \frac{V_A - V_B}{R} \iff V = I\,R \]</div>
@@ -379,6 +457,12 @@
                 <span class="symbol-chip">\(L\) = panjang kawat (\(\text{m}\))</span>
                 <span class="symbol-chip">\(\alpha\) = koefisien suhu resistivitas (\({}^\circ\text{C}^{-1}\))</span>
                 <span class="symbol-chip">\(T, \Delta T\) = suhu / perubahan suhu (\({}^\circ\text{C}\) atau \(\text{K}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>🧭 Uji Skala &amp; Tips <em>Working a Problem</em>:</strong> Cek rasio geometri! Jika panjang \(L \to 2L\) (penampang sama), \(R \to 2R\). Jika diameter \(d \to 2d\), luas lingkaran \(A = \frac{1}{4}\pi d^2\) membesar \(4\times\) sehingga hambatan turun menjadi \(R/4\)!
+              </div>
+              <div class="aside-box">
+                <strong>📌 An Aside (Analogi Aliran Pipa &amp; Bentuk Lokal):</strong> Bentuk \(I = \Delta V / R\) persis paralel dengan hukum aliran fluida viskos (Poiseuille), di mana selisih tekanan menggantikan \(\Delta V\) dan hambatan pipa menggantikan \(R\). Di fisika tingkat lanjut, keduanya berawal dari bentuk lokal \(\vec{E} = \rho\,\vec{J}\).
               </div>
             </div>
 
@@ -503,6 +587,22 @@
               <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> (1) \(R\) pada komponen ohmik <em>tidak</em> berubah saat \(V\) dinaikkan, yang berubah justru \(I\)-nya. (2) Jangan gunakan \(R = \rho L/A\) pada arah penampang yang tidak seragam tanpa integrasi \(dR = \rho\,dx/A(x)\).</div>
             </div>
 
+            <!-- CHECKPOINT 2.2 -->
+            <div class="card-checkpoint">
+              <div class="checkpoint-head">
+                <span class="checkpoint-badge">✓ Checkpoint 2.2 · Uji Logika Penarikan Kawat</span>
+              </div>
+              <div class="checkpoint-body">
+                <p>
+                  Sepotong kawat logam berhambatan awal \(R\) ditarik hingga panjangnya menjadi \(2\times\) lipat (\(L' = 2L\)) dengan volume kawat tetap konstan. Apakah hambatan barunya menjadi \(2R\) atau \(4R\)?
+                </p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Menjadi \(4R\)!</strong> Karena volume \(V = A \cdot L\) tidak hilang, memanjangkan \(L\) menjadi \(2L\) memaksa luas penampang \(A\) menyempit jadi \(\frac{1}{2}A\). Jadi \(R' = \rho \frac{2L}{A/2} = 4\rho\frac{L}{A} = 4R\).</p>
+              </div>
+            </div>
+
             <div class="card-example">
               <div class="card-eyebrow"><span>📝 Contoh Soal 2.2a &amp; 2.2b — Amper-Voltmeter &amp; Geometri Kawat</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 24–28</span></div>
               <div class="example-problem">
@@ -555,17 +655,27 @@
                 <span class="symbol-chip">\(d\) = diameter kawat (\(\text{m}\))</span>
                 <span class="symbol-chip">\(r\) = jari-jari penampang (\(\text{m}\))</span>
               </div>
-              <div class="solution-steps">
-                <p><strong>Penyelesaian (a):</strong></p>
-                <div class="math-block">\[ R = \frac{V}{I} = \frac{1{,}5\text{ V}}{0{,}3\text{ A}} = 5\ \Omega \]</div>
-                <p><strong>Penyelesaian (b):</strong></p>
-                <p>1. Hitung hambatan batang aluminium (\(A_{\text{Al}} = 5\text{ cm}^2 = 5\times 10^{-4}\text{ m}^2\)):</p>
-                <div class="math-block">\[ R_{\text{Al}} = \rho_{\text{Al}}\frac{L_{\text{Al}}}{A_{\text{Al}}} = 2{,}63\times 10^{-8}\cdot\frac{2{,}5}{5\times 10^{-4}} = 13{,}15\times 10^{-5}\ \Omega \]</div>
-                <p>2. Hitung luas penampang kawat besi (\(r = \frac{1}{2}\cdot 15\text{ mm} = 7{,}5\times 10^{-3}\text{ m}\), dengan \(\pi \approx 3{,}14\)):</p>
-                <div class="math-block">\[ A_{\text{Fe}} = \pi\,r^2 = 3{,}14\,(7{,}5\times 10^{-3})^2 = 176{,}625\times 10^{-6}\text{ m}^2 \]</div>
-                <p>3. Samakan \(R_{\text{Fe}} = R_{\text{Al}}\) untuk memperoleh \(L_{\text{Fe}}\):</p>
-                <div class="math-block">\[ 13{,}15\times 10^{-5} = 10\times 10^{-8}\cdot\frac{L_{\text{Fe}}}{176{,}625\times 10^{-6}} \implies L_{\text{Fe}} = \frac{13{,}15\times 10^{-5}\cdot 176{,}625\times 10^{-6}}{10\times 10^{-8}} \approx 0{,}2323\text{ m} = 23{,}23\text{ cm} \]</div>
-                <span class="sanity-check">✓ Sanity Check: Hambat jenis besi \(\approx 3{,}8\times\) lebih besar dari Al, sedangkan penampang besi hanya \(\approx 0{,}353\times\) penampang Al; karena itu agar \(R\) sama, kawat besi wajib sekitar \(3{,}8 / 0{,}353 \approx 10{,}8\times\) lebih pendek (\(2{,}5\text{ m} / 10{,}8 \approx 23{,}2\text{ cm}\)). Cocok tepat!</span>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p><strong>(a)</strong> Hambatan didefinisikan oleh rasio \(R = V/I\) untuk komponen ohmik. <strong>(b)</strong> Dua kawat berbahan berbeda dengan hambatan sama menyamakan suku geometri \(R = \rho L / A\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Pengukuran</span>
+                  <p>Pada (a), Amperemeter dipasang seri (membaca arus \(I\)) dan Voltmeter paralel (membaca beda potensial \(V\)). Pada (b), konversikan satuan luas Aluminium (\(5\text{ cm}^2 = 5\times 10^{-4}\text{ m}^2\)) dan jari-jari Besi (\(r = d/2 = 7{,}5\times 10^{-3}\text{ m}\)) ke meter SI sebelum menyamakan \(R_{\text{Fe}} = R_{\text{Al}}\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p><strong>(a)</strong> \(R = \frac{V}{I} = \frac{1{,}5\text{ V}}{0{,}3\text{ A}} = \mathbf{5\ \Omega}\).</p>
+                  <p><strong>(b)</strong> Hambatan batang Aluminium dan luas penampang kawat Besi (\(\pi \approx 3{,}14\)):</p>
+                  <div class="math-block">\[ R_{\text{Al}} = \rho_{\text{Al}}\frac{L_{\text{Al}}}{A_{\text{Al}}} = 2{,}63\times 10^{-8}\cdot\frac{2{,}5}{5\times 10^{-4}} = 13{,}15\times 10^{-5}\ \Omega, \qquad A_{\text{Fe}} = \pi r^2 = 3{,}14\,(7{,}5\times 10^{-3})^2 = 176{,}625\times 10^{-6}\text{ m}^2 \]</div>
+                  <p>Samakan \(R_{\text{Fe}} = R_{\text{Al}}\) <em>(jebakan: ingat \(r = d/2\), bukan \(r = 15\text{ mm}\))</em>:</p>
+                  <div class="math-block">\[ 13{,}15\times 10^{-5} = 10\times 10^{-8}\cdot\frac{L_{\text{Fe}}}{176{,}625\times 10^{-6}} \implies L_{\text{Fe}} = \frac{13{,}15\times 10^{-5}\cdot 176{,}625\times 10^{-6}}{10\times 10^{-8}} \approx \mathbf{0{,}2323\text{ m} = 23{,}23\text{ cm}} \]</div>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Hambat jenis besi \(\approx 3{,}8\times\) lebih besar daripada Al sedangkan penampang besi hanya \(\approx 0{,}353\times\) penampang Al; karena itu agar \(R\) sama, kawat besi wajib \(\approx 3{,}8 / 0{,}353 \approx 10{,}8\times\) lebih pendek (\(2{,}5\text{ m} / 10{,}8 \approx 23{,}2\text{ cm}\))! ✓</p>
+                </div>
               </div>
             </div>
           </div>
@@ -588,7 +698,7 @@
             </article>
             <article class="cornell-cue">
               <button type="button" class="cue-trigger" aria-expanded="false">
-                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Mengapa naiknya suhu membuat hambatan logam naik, tetapi pada semikonduktor justru sering turun?</p></div>
+                <div class="cue-meta"><span class="cue-badge is-checkpoint">✓ CHECKPOINT</span><p class="cue-question">Mengapa naiknya suhu membuat hambatan logam naik, tetapi pada semikonduktor justru sering turun?</p></div>
                 <span class="cue-chevron" aria-hidden="true">▼</span>
               </button>
               <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Pada logam, jumlah elektron bebas sudah penuh dan tetap, sehingga suhu tinggi hanya memperbanyak tabrakan (\(\alpha \gt 0\)). Pada semikonduktor, panas justru melepaskan jauh lebih banyak elektron bebas (\(n\) melonjak drastis), mengalahkan efek tabrakan (\(\alpha \lt 0\)).</p></div>
@@ -608,16 +718,25 @@
             </div>
 
             <div class="card-feynman">
-              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <div class="card-eyebrow"><span>💡 Hook Fenomena &amp; Intuisi Feynman (Antrean Gerbang Tol)</span><span class="card-tag">Cerita → Aturan ★</span></div>
               <p>
                 Bayangkan antrean mobil di gerbang tol:
                 <br>• <strong>Rangkaian Seri</strong> ibarat <strong>satu lajur jalan dengan banyak gerbang tol berurutan</strong>. Semua mobil yang sama harus melewati tiap gerbang satu per satu—akibatnya <strong>arusnya sama di mana-mana</strong> (\(I = I_1 = I_2 = I_3\)), hambatannya menumpuk makin besar (\(R_s = R_1 + R_2 + R_3\)), dan total tenaga baterai terbagi habis di sepanjang jalan (\(V = V_1 + V_2 + V_3\)), seperti pemain ski yang turun bertahap dari puncak \(e \to a \to b \to c\) lalu diangkat kembali oleh lift baterai \(d \to e\).
                 <br>• <strong>Rangkaian Paralel</strong> ibarat membuka <strong>beberapa gerbang tol berdampingan</strong>. Setiap jalur langsung menyentuh ujung baterai yang sama, sehingga <strong>beda potensialnya sama</strong> (\(V = V_1 = V_2 = V_3\); <em>catatan koreksi typo slide hal. 30</em>: yang sama adalah beda potensial masing-masing cabang \(V_{AB}\), bukan \(V_A = V_B\)) dan arusnya terbagi (\(I = I_1 + I_2 + I_3\)). Karena jalur makin banyak, hambatan totalnya malah <strong>lebih kecil daripada resistor terkecil</strong>!
               </p>
+              <div class="rule-star">
+                <span class="rule-star-icon" aria-hidden="true">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif:</strong> Susunan <strong>seri</strong> menyamakan arus \(I\) dan selalu memperbesar hambatan total; susunan <strong>paralel</strong> menyamakan beda potensial \(V\) dan selalu menurunkan hambatan total di bawah nilai resistor terkecilnya!
+                </div>
+              </div>
             </div>
 
             <div class="card-formula">
               <div class="card-eyebrow"><span>📌 Rumus Dasar &amp; Perbandingan Terang Lampu</span><span class="card-tag">Seri vs Paralel</span></div>
+              <div class="caution-pre">
+                <strong>⚠️ Peringatan Batas Pakai (Baca Sebelum Rumus!):</strong> Dua resistor baru sah disebut <strong>seri</strong> jika 100% arus dari resistor pertama masuk ke resistor kedua <em>tanpa ada cabang kabel di antaranya</em>. Pada paralel, selalu ingat untuk <strong>membalik hasil \(\frac{1}{R_p}\)</strong> sebelum menuliskan jawaban \(R_p\)!
+              </div>
               <div class="formula-grid">
                 <div class="formula-item">
                   <div class="formula-math">\[ R_s = R_1 + R_2 + R_3, \quad V_1 : V_2 : V_3 = R_1 : R_2 : R_3 \]</div>
@@ -659,6 +778,12 @@
                 <span class="symbol-legend-title">📌 Lambang Baru:</span>
                 <span class="symbol-chip">\(R_s, R_p, R_{\text{eq}}\) = hambatan seri, paralel, ekivalen (\(\Omega\))</span>
                 <span class="symbol-chip">\(P\) = daya listrik (\(\text{W} = \text{J/s}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>🧭 Uji Kewajaran Cepat (<em>Sanity Check</em>):</strong> Hasil seri wajib lebih besar daripada resistor terbesar (\(R_s \gt R_{\max}\)), sedangkan hasil paralel wajib lebih kecil daripada resistor terkecil (\(R_p \lt R_{\min}\)). Jika tidak, pasti ada yang terbalik atau lupa di-seper!
+              </div>
+              <div class="aside-box">
+                <strong>📌 An Aside (Kebalikan dari Kapasitor di Bab 01):</strong> Ingat susunan seri dan paralel kapasitor di Bab 01? Aturan resistor tepat <strong>berkebalikan</strong> dengan kapasitor: resistor dijumlahkan langsung saat <em>seri</em> (\(R_s = \sum R\)) dan di-seper saat <em>paralel</em>, sedangkan kapasitor dijumlahkan langsung saat <em>paralel</em>!
               </div>
             </div>
 
@@ -792,25 +917,54 @@
               <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Aturan seri hanya berlaku jika <em>semua</em> arus dari satu resistor masuk 100% ke resistor berikutnya tanpa ada kabel bercabang di antaranya. Jangan lupa membalik hasil \(\frac{1}{R_p}\) untuk mendapatkan \(R_p\)!</div>
             </div>
 
+            <!-- CHECKPOINT 2.3 -->
+            <div class="card-checkpoint">
+              <div class="checkpoint-head">
+                <span class="checkpoint-badge">✓ Checkpoint 2.3 · Ranking Hambatan Ekivalen</span>
+              </div>
+              <div class="checkpoint-body">
+                <p>
+                  Kamu punya tiga resistor identik masing-masing bernilai \(R\). Urutkan hambatan pengganti total \(R_{\text{eq}}\) dari yang <strong>terbesar</strong> ke <strong>terkecil</strong> untuk tiga susunan berikut: <strong>(i)</strong> ketiganya seri, <strong>(ii)</strong> ketiganya paralel, dan <strong>(iii)</strong> dua paralel lalu diseri dengan yang ketiga!
+                </p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Urutan: (i) \(\gt\) (iii) \(\gt\) (ii)!</strong> Pada (i) seri penuh memberi \(3R\); pada (iii) dua paralel bernilai \(0{,}5R\) ditambah seri satu lagi menjadi \(1{,}5R\); sedangkan pada (ii) paralel penuh memberi \(R/3 \approx 0{,}33R\).</p>
+              </div>
+            </div>
+
             <div class="card-example">
               <div class="card-eyebrow"><span>📝 Contoh Soal 2.3a &amp; 2.3b — Konsep Seri &amp; Rangkaian Tangga</span><span class="ref-badge">📚 Ref: PPT Kuliah Hal. 17 &amp; Hal. 31–32</span></div>
               <div class="example-problem">
                 <p><strong>(a) Problem-4 (Hal. 17):</strong> Jika beberapa resistor dirangkai seri, besaran manakah yang <em>pasti sama</em> untuk masing-masing resistor? (A) Arus yang melaluinya, (B) Beda potensialnya, (C) Resistansinya, atau (D) Disipasi dayanya?</p>
                 <p><strong>(b) Rangkaian Tangga Seri–Paralel (Hal. 31–32):</strong> Hitung hambatan pengganti antara titik \(A\) dan \(B\) pada rangkaian tangga pada Gambar 2.3 di atas!</p>
               </div>
-              <div class="solution-steps">
-                <p><strong>Penyelesaian (a):</strong> Jawaban benar adalah <strong>(A) Arus yang melaluinya</strong>. Berdasarkan kekekalan muatan pada jalur tunggal tanpa cabang, \(I_1 = I_2 = I_3\). Sedangkan tegangan (\(V_k = I R_k\)) dan daya (\(P_k = I^2 R_k\)) hanya sama jika nilai resistansi masing-masing kebetulan sama.</p>
-                <p><strong>Penyelesaian (b):</strong> Ujung paling kanan (\(5\ \Omega\) atas dan \(3\ \Omega\) bawah) terputus (<em>open circuit</em>), sehingga arusnya nol dan dibuang. Reduksi bertahap dari <strong>kanan ke kiri</strong>:</p>
-                <div class="math-block">\[
-                  \begin{aligned}
-                  R_{s1} &= 5 + 4 + 3 = 12\ \Omega &\longrightarrow\quad R_{p1} &= 6 \parallel 12 = \frac{6\cdot 12}{6+12} = 4\ \Omega \\
-                  R_{s2} &= 7 + 4 + 7 = 18\ \Omega &\longrightarrow\quad R_{p2} &= 9 \parallel 18 = \frac{9\cdot 18}{9+18} = 6\ \Omega \\
-                  R_{s3} &= 6 + 6 + 12 = 24\ \Omega &\longrightarrow\quad R_{p3} &= 8 \parallel 24 = \frac{8\cdot 24}{8+24} = 6\ \Omega \\
-                  R_{s4} &= 10 + 6 + 4 = 20\ \Omega &\longrightarrow\quad R_{p4} &= 5 \parallel 20 = \frac{5\cdot 20}{5+20} = 4\ \Omega
-                  \end{aligned}
-                \]</div>
-                <div class="math-block">\[ R_{AB} = 4 + 4 + 2 = 10\ \Omega \]</div>
-                <span class="sanity-check">✓ Sanity Check: Di sebelah paling kiri, \(4\ \Omega\) dan \(2\ \Omega\) tersusun seri dengan cabang paralel \(5\ \Omega \parallel R_{\text{kanan}}\). Karena hasil paralel selalu lebih kecil dari \(5\ \Omega\), nilai \(R_{AB}\) wajib terletak antara \(4+2 = 6\ \Omega\) dan \(4+5+2 = 11\ \Omega\). Hasil \(10\ \Omega\) tepat di rentang itu!</span>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p><strong>(a)</strong> Pada jalur tunggal tanpa cabang, kekekalan muatan memaksa arus sama di semua resistor. <strong>(b)</strong> Rangkaian tangga direduksi bertahap dari ujung kanan terjauh menuju terminal kiri \(A\text{--}B\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Penyederhanaan Gambar 2.3</span>
+                  <p>Untuk (a), pilih <strong>(A) Arus yang melaluinya</strong> (tegangan \(V_k = IR_k\) dan daya \(P_k = I^2 R_k\) berubah jika nilai \(R_k\) berbeda). Untuk (b), lihat Gambar 2.3: dua resistor paling kanan (\(5\ \Omega\) atas dan \(3\ \Omega\) bawah) berujung terbuka (<em>open circuit</em>), sehingga arusnya nol dan langsung dibuang sebelum memulai reduksi!</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>Reduksi seri–paralel berantai dari kanan ke kiri:</p>
+                  <div class="math-block">\[
+                    \begin{aligned}
+                    R_{s1} &= 5 + 4 + 3 = 12\ \Omega &\longrightarrow\quad R_{p1} &= 6 \parallel 12 = \frac{6\cdot 12}{6+12} = 4\ \Omega \\
+                    R_{s2} &= 7 + 4 + 7 = 18\ \Omega &\longrightarrow\quad R_{p2} &= 9 \parallel 18 = \frac{9\cdot 18}{9+18} = 6\ \Omega \\
+                    R_{s3} &= 6 + 6 + 12 = 24\ \Omega &\longrightarrow\quad R_{p3} &= 8 \parallel 24 = \frac{8\cdot 24}{8+24} = 6\ \Omega \\
+                    R_{s4} &= 10 + 6 + 4 = 20\ \Omega &\longrightarrow\quad R_{p4} &= 5 \parallel 20 = \frac{5\cdot 20}{5+20} = 4\ \Omega
+                    \end{aligned}
+                  \]</div>
+                  <div class="math-block">\[ R_{AB} = 4 + 4 + 2 = \mathbf{10\ \Omega} \]</div>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Di pintu paling kiri, \(4\ \Omega\) dan \(2\ \Omega\) tersusun seri dengan cabang paralel \(5\ \Omega \parallel R_{\text{kanan}}\). Karena hasil paralel wajib lebih kecil dari \(5\ \Omega\), nilai \(R_{AB}\) harus berada di antara \(4+2=6\ \Omega\) dan \(4+5+2=11\ \Omega\) — hasil \(10\ \Omega\) pas di rentang aman! ✓</p>
+                </div>
               </div>
             </div>
           </div>
@@ -833,7 +987,7 @@
             </article>
             <article class="cornell-cue">
               <button type="button" class="cue-trigger" aria-expanded="false">
-                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Mengapa stopkontak dan lampu di rumah dipasang paralel, bukan seri?</p></div>
+                <div class="cue-meta"><span class="cue-badge is-checkpoint">✓ CHECKPOINT</span><p class="cue-question">Mengapa stopkontak dan lampu di rumah dipasang paralel, bukan seri?</p></div>
                 <span class="cue-chevron" aria-hidden="true">▼</span>
               </button>
               <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Dua alasan besar: (1) setiap alat mendapat tegangan penuh yang sama (\(220\text{ V}\)) sehingga lampu menyala terang maksimal, dan (2) jika satu lampu mati atau dicabut, jalur lain tetap menyala normal.</p></div>
@@ -860,17 +1014,26 @@
             </div>
 
             <div class="card-feynman">
-              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <div class="card-eyebrow"><span>💡 Hook Fenomena &amp; Intuisi Feynman (Dua Parit &amp; Jembatan Air)</span><span class="card-tag">Cerita → Aturan ★</span></div>
               <p>
                 Terkadang resistor tersusun membentuk huruf <strong>H</strong> atau bentuk belah ketupat (<strong>rangkaian jembatan</strong>)—tidak murni seri dan tidak murni paralel! Analogi paling jernihnya: bayangkan dua parit air sejajar yang melandai turun, lalu di tengah-tengahnya digali parit penghubung (<strong>jembatan</strong>). Jika ketinggian air di kedua ujung jembatan persis sama (\(V_B = V_D\)), air di parit tengah <strong>diam sama sekali (\(I_G = 0\))</strong>! Kondisi ini disebut <strong>Jembatan Wheatstone setimbang</strong>, dan jembatan tengahnya boleh dicabut sehingga rangkaian langsung berubah menjadi seri-paralel sederhana.
               </p>
               <p>
                 Bagaimana kalau ketinggian kedua sisi <em>tidak</em> sama (tidak setimbang)? Jembatan tengah tidak boleh dicabut! Solusi cerdasnya adalah mengganti salah satu simpul segitiga (\(\Delta\)) dengan bentuk bintang tiga kaki (\(Y\)) yang secara kelistrikan identik dari ketiga terminal luarnya. Setelah diganti jadi \(Y\), rangkaian langsung terurai menjadi seri dan paralel biasa!
               </p>
+              <div class="rule-star">
+                <span class="rule-star-icon" aria-hidden="true">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif:</strong> Selalu cek perkalian silang jembatan dulu! Jika \(R_1 R_3 = R_2 R_x\), cabang jembatan berarus nol dan boleh dilepas; jika tidak setimbang, ubah satu segitiga menjadi bintang (\(\Delta \to Y\)).
+                </div>
+              </div>
             </div>
 
             <div class="card-formula">
               <div class="card-eyebrow"><span>📌 Rumus Dasar (Wheatstone &amp; Segitiga–Bintang)</span><span class="card-tag">Strategi Jembatan</span></div>
+              <div class="caution-pre">
+                <strong>⚠️ Peringatan Batas Pakai (Baca Sebelum Rumus!):</strong> <em>Dilarang keras</em> menghapus resistor tengah jika hasil kali silangnya tidak sama (\(R_1 R_3 \neq R_2 R_x\))! Selain itu, saat menggambar transformasi \(\Delta \to Y\), pastikan segitiga \(\Delta\) aslinya dihapus agar resistor tidak terhitung dua kali.
+              </div>
               <div class="formula-grid">
                 <div class="formula-item">
                   <div class="formula-math">\[ R_1\,R_3 = R_x\,R_2 \implies R_x = \frac{R_1\,R_3}{R_2} \]</div>
@@ -886,6 +1049,12 @@
                 <span class="symbol-legend-title">📌 Lambang Baru:</span>
                 <span class="symbol-chip">\(I_G\) = arus galvanometer jembatan (\(\text{A}\))</span>
                 <span class="symbol-chip">\(R_x\) = hambatan tak diketahui (\(\Omega\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>🧭 Trik Anti-Tertukar (<em>Working a Problem</em>):</strong> Untuk mencari nilai setiap kaki bintang \(R_k\), cukup kalikan <em>dua sisi segitiga yang menyentuh sudut kaki itu</em> lalu bagi jumlah ketiga sisi. Khusus segitiga sama sisi (\(R_1 = R_2 = R_3 = R_\Delta\)), langsung bagi tiga: \(R_Y = R_\Delta/3\)!
+              </div>
+              <div class="aside-box">
+                <strong>📌 An Aside (Timbangan Digital &amp; Sensor Presisi):</strong> Prinsip deteksi "nol" Jembatan Wheatstone menjadi otak di balik sensor <em>strain gauge</em> pada timbangan digital modern dan sensor tekanan medis, karena penyimpangan miliohm yang super kecil sekalipun langsung menggerakkan jarum dari nol!
               </div>
             </div>
 
@@ -1029,16 +1198,26 @@
                   <figcaption>Sketsa dua soal jembatan: kiri memenuhi syarat silang setimbang sehingga resistor tengah dibuang; kanan tidak setimbang sehingga segitiga kiri diubah ke bintang \(Y\).</figcaption>
                 </figure>
               </div>
-              <div class="solution-steps">
-                <p><strong>Penyelesaian (a.i):</strong> Cek silang: \(12 \times 2 = 24\) dan \(4 \times 6 = 24\) (<strong>sama → setimbang!</strong>). Resistor \(10\ \Omega\) di tengah dilepas:</p>
-                <div class="math-block">\[ R_{\text{atas}} = 12 + 6 = 18\ \Omega,\quad R_{\text{bawah}} = 4 + 2 = 6\ \Omega \implies R_p = \frac{18\cdot 6}{18+6} = 4{,}5\ \Omega \]</div>
-                <p><strong>Penyelesaian (a.ii):</strong> Cek silang: \(6 \times 2 = 12 \neq 6 \times 10 = 60\) (tak setimbang). Ubah segitiga kiri \((6,6,6)\) menjadi bintang \(Y\):</p>
-                <div class="math-block">\[ R_A = R_B = R_C = \frac{6\cdot 6}{6+6+6} = 2\ \Omega \]</div>
-                <p>Lalu \(R_B\) seri dengan \(10\ \Omega\) (\(R_{s1} = 2+10 = 12\ \Omega\)), \(R_C\) seri dengan \(2\ \Omega\) (\(R_{s2} = 2+2 = 4\ \Omega\)), keduanya diparalelkan, lalu diserikan dengan \(R_A\):</p>
-                <div class="math-block">\[ R_p = \frac{12\cdot 4}{12+4} = 3\ \Omega \implies R_{\text{eq}} = 3 + 2 = 5\ \Omega \]</div>
-                <p><strong>Penyelesaian (b):</strong> Karena \(I_G = 0\):</p>
-                <div class="math-block">\[ R_x\,R_2 = R_1\,R_3 \implies R_x = \frac{3\cdot 10}{2} = 15\ \Omega \]</div>
-                <span class="sanity-check">✓ Sanity Check: Pada (a.ii), kalau jembatan tengah \(6\ \Omega\) dilepas paksa (salah), hasilnya \((6+10)\parallel(6+2) = 16\parallel 8 = 5{,}33\ \Omega\). Memasang jembatan tengah memberi jalur tambahan sehingga \(R_{\text{eq}}\) turun menjadi \(5\ \Omega \lt 5{,}33\ \Omega\)—masuk akal secara fisis!</span>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Langkah pertama pada setiap rangkaian jembatan adalah <strong>menguji perkalian silang</strong>: jika \(R_1 R_3 = R_2 R_x\) jembatan tengah berarus nol (cabut!), jika tidak sama terapkan transformasi \(\Delta \to Y\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Keputusan</span>
+                  <p>Pada <strong>(a.i)</strong>, lihat panel kiri sketsa: \(12 \times 2 = 24\) dan \(4 \times 6 = 24\) — setimbang, sehingga resistor tengah \(10\ \Omega\) boleh dicabut dan sisanya tinggal dua jalur seri yang diparalelkan. Pada <strong>(a.ii)</strong>, \(6\times 2 = 12 \neq 6\times 10 = 60\) — tak setimbang! Jadi ubah segitiga kiri \((6,6,6)\) menjadi bintang \(Y\) lalu hapus segitiga aslinya. Pada <strong>(b)</strong>, \(I_G = 0\) menandakan kondisi setimbang.</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p><strong>(a.i) Setimbang:</strong> Lepas \(10\ \Omega\): \(R_{\text{atas}} = 12+6 = 18\ \Omega\), \(R_{\text{bawah}} = 4+2 = 6\ \Omega \implies R_p = \frac{18\cdot 6}{18+6} = \mathbf{4{,}5\ \Omega}\).</p>
+                  <p><strong>(a.ii) Tak Setimbang (\(\Delta \to Y\)):</strong> Kaki bintang dari segitiga sama sisi \((6,6,6)\):</p>
+                  <div class="math-block">\[ R_A = R_B = R_C = \frac{6\cdot 6}{6+6+6} = 2\ \Omega \implies R_p = (2+10)\parallel(2+2) = 12 \parallel 4 = 3\ \Omega \implies R_{\text{eq}} = 3 + 2 = \mathbf{5\ \Omega} \]</div>
+                  <p><strong>(b) Alat Ukur (\(I_G = 0\)):</strong> \(R_x R_2 = R_1 R_3 \implies R_x = \frac{3\cdot 10}{2} = \mathbf{15\ \Omega}\).</p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Pada (a.ii), seandainya jembatan tengah \(6\ \Omega\) dicabut paksa (salah), hasilnya \((6+10)\parallel(6+2) = 5{,}33\ \Omega\). Kehadiran jalur tengah memberi rute tambahan arus sehingga \(R_{\text{eq}}\) turun menjadi \(5\ \Omega \lt 5{,}33\ \Omega\) — masuk akal secara fisis! ✓</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1054,7 +1233,7 @@
             </article>
             <article class="cornell-cue">
               <button type="button" class="cue-trigger" aria-expanded="false">
-                <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Bagaimana cara cepat menghafal pembilang pada rumus \(R_A, R_B, R_C\) tanpa tertukar?</p></div>
+                <div class="cue-meta"><span class="cue-badge is-checkpoint">✓ CHECKPOINT</span><p class="cue-question">Bagaimana cara cepat menghafal pembilang pada rumus \(R_A, R_B, R_C\) tanpa tertukar?</p></div>
                 <span class="cue-chevron" aria-hidden="true">▼</span>
               </button>
               <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Lihat sudut tempat kaki bintang menancap! Kaki bintang \(R_k\) selalu sama dengan <strong>hasil kali dua sisi segitiga yang langsung menyentuh (mengapit) sudut tersebut</strong>, dibagi jumlah ketiga sisi segitiga.</p></div>
@@ -1081,7 +1260,7 @@
             </div>
 
             <div class="card-feynman">
-              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <div class="card-eyebrow"><span>💡 Hook Fenomena &amp; Intuisi Feynman (Pompa GGL &amp; Kekekalan Loop)</span><span class="card-tag">Cerita → Aturan ★</span></div>
               <p>
                 <strong>Gaya Gerak Listrik (GGL, \(\varepsilon\))</strong> sejatinya bukanlah gaya (satuan Newton), melainkan <em>energi atau kerja yang diberikan pompa baterai per 1 Coulomb muatan</em> (satuan Volt = J/C). Karena di dalam baterai ada cairan kimia yang ikut menghambat muatan, setiap baterai nyata punya <strong>hambatan dalam \(r\)</strong>—akibatnya tegangan yang keluar di terminal baterai (<strong>tegangan jepit \(V\)</strong>) sedikit lebih kecil daripada \(\varepsilon\) saat baterai bekerja menyuplai arus!
               </p>
@@ -1090,10 +1269,19 @@
                 <br>• <strong>Hukum I Kirchhoff (Simpul / KCL)</strong> = kekekalan muatan di pertigaan pipa air: total debit air yang masuk persis sama dengan yang keluar (\(\sum I_{\text{masuk}} = \sum I_{\text{keluar}}\)).
                 <br>• <strong>Hukum II Kirchhoff (Loop / KVL)</strong> = kekekalan energi saat mendaki gunung lalu berputar kembali ke titik awal: jumlah seluruh kenaikan dan penurunan ketinggian (tegangan) dalam satu putaran tertutup pasti nol (\(\sum \Delta V = 0\)).
               </p>
+              <div class="rule-star">
+                <span class="rule-star-icon" aria-hidden="true">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Kirchhoff:</strong> Hukum I Kirchhoff menjaga <em>kekekalan muatan</em> di simpul percabangan, sedangkan Hukum II Kirchhoff menjaga <em>kekekalan energi</em> di setiap putaran tertutup (loop).
+                </div>
+              </div>
             </div>
 
             <div class="card-formula">
               <div class="card-eyebrow"><span>📌 Rumus Dasar (GGL, Tegangan Jepit &amp; Kirchhoff)</span><span class="card-tag">Analisis Multi-Loop</span></div>
+              <div class="caution-pre">
+                <strong>⚠️ Peringatan Batas Pakai (Baca Sebelum Rumus!):</strong> Tegangan jepit terminal \(V_{\text{jepit}}\) hanya sama dengan \(\varepsilon\) saat rangkaian terbuka (\(I=0\)) atau baterai ideal (\(r=0\)). Saat baterai menyuplai arus pakai \(\varepsilon - Ir\), sedangkan saat baterai <strong>dicas paksa</strong> oleh sumber lebih kuat berubah tanda menjadi \(\varepsilon + Ir\)!
+              </div>
               <div class="formula-grid">
                 <div class="formula-item">
                   <div class="formula-math">\[ \varepsilon = \frac{dW}{dq}, \qquad V_{\text{jepit}} = \varepsilon \mp I\,r \]</div>
@@ -1111,6 +1299,12 @@
                 <span class="symbol-chip">\(r\) = hambatan dalam baterai (\(\Omega\))</span>
                 <span class="symbol-chip">\(W\) = energi/usaha listrik (\(\text{J}\))</span>
                 <span class="symbol-chip">\(V_{\text{jepit}}\) = tegangan terminal baterai (\(\text{V}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>🧭 Uji Tanda Loop &amp; Tips <em>Working a Problem</em>:</strong> Jalan searah arus lewat resistor = \(-IR\), melawan arus = \(+IR\). Melintas baterai dari \(-\to +\) = \(+\varepsilon\), dari \(+\to -\) = \(-\varepsilon\). Bila hasil akhir hitungan arus \(I\) bertanda <strong>minus</strong>, besarnya tetap benar—arah arus nyata cukup dibalik dari tebakan awal!
+              </div>
+              <div class="aside-box">
+                <strong>📌 An Aside (Koneksi Konservatif dari Bab 01):</strong> Persamaan loop \(\sum \Delta V = 0\) tidak lain adalah perwujudan langsung sifat <strong>konservatif medan elektrostatis</strong> dari Bab 01 (usaha mengelilingi lintasan tertutup = nol)!
               </div>
             </div>
 
@@ -1223,20 +1417,48 @@
               <div class="condition-box"><strong>⚠️ Syarat Wajib (Batas Pakai):</strong> Jumlah persamaan KVL bebas yang dibutuhkan sama dengan jumlah loop independen. Jika hasil akhir hitungan arus bernilai <strong>negatif</strong>, angkanya tetap benar—artinya arah arus sebenarnya berkebalikan dari panah tebakan awal Anda!</div>
             </div>
 
+            <!-- CHECKPOINT 2.5 -->
+            <div class="card-checkpoint">
+              <div class="checkpoint-head">
+                <span class="checkpoint-badge">✓ Checkpoint 2.5 · Uji Kekekalan Simpul Kirchhoff</span>
+              </div>
+              <div class="checkpoint-body">
+                <p>
+                  Empat kabel bertemu di satu titik simpul P: arus \(3\text{ A}\) dan \(5\text{ A}\) mengalir <strong>masuk</strong> menuju P, sementara cabang ketiga membawa arus \(2\text{ A}\) <strong>keluar</strong> dari P. Berapakah besar dan arah arus pada cabang keempat?
+                </p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>\(6\text{ A}\) mengalir KELUAR dari simpul P!</strong> Hukum I Kirchhoff: \(\sum I_{\text{masuk}} = \sum I_{\text{keluar}} \implies 3 + 5 = 2 + I_4 \implies I_4 = 6\text{ A}\) keluar agar muatan tidak menumpuk di simpul.</p>
+              </div>
+            </div>
+
             <div class="card-example">
               <div class="card-eyebrow"><span>📝 Contoh Soal 2.5 — Loop Dua Baterai Berhambatan Dalam</span><span class="ref-badge">📚 Ref: Adaptasi Slide Hal. 37 &amp; Halliday Ed. 10 Bab 27</span></div>
               <div class="example-problem">
                 Berdasarkan skema loop tertutup pada Gambar 2.5 (slide hal. 37): diketahui \(\varepsilon_1 = 12\text{ V}\ (r_1 = 1\ \Omega)\), \(\varepsilon_2 = 6\text{ V}\ (r_2 = 1\ \Omega)\), serta hambatan luar \(R_3 = 4\ \Omega\) dan \(R_4 = 6\ \Omega\). Tentukan: (a) kuat arus \(I\) dan arahnya, serta (b) tegangan jepit masing-masing baterai!
               </div>
-              <div class="solution-steps">
-                <p><strong>1. Tebak arus \(I\) searah jarum jam (\(a \to b \to c \to d \to a\)):</strong></p>
-                <p>Mulai dari \(d\) melewati \(\varepsilon_1\) (dari \(-\) ke \(+\) = \(+12\text{ V}\)), melewati \(R_4\) (searah \(I\) = \(-6I\)), melewati \(\varepsilon_2\) (dari \(+\) ke \(-\) = \(-6\text{ V}\)), melewati \(R_3\) (searah \(I\) = \(-4I\)), serta kedua hambatan dalam (\(-1I - 1I\)):</p>
-                <div class="math-block">\[ +12 - I(1) - I(6) - 6 - I(1) - I(4) = 0 \implies 6 - 12I = 0 \implies I = \frac{6}{12} = 0{,}5\text{ A} \]</div>
-                <p>Karena \(I \gt 0\), arah arus benar <strong>searah jarum jam</strong>.</p>
-                <p><strong>2. Tegangan jepit kedua baterai:</strong></p>
-                <div class="math-block">\[ V_1 = \varepsilon_1 - I\,r_1 = 12 - 0{,}5(1) = 11{,}5\text{ V} \quad (\text{menyuplai daya}) \]</div>
-                <div class="math-block">\[ V_2 = \varepsilon_2 + I\,r_2 = 6 + 0{,}5(1) = 6{,}5\text{ V} \quad (\text{sedang diisi / charging}) \]</div>
-                <span class="sanity-check">✓ Sanity Check: Selisih tegangan jepit kedua baterai adalah \(V_1 - V_2 = 11{,}5 - 6{,}5 = 5{,}0\text{ V}\), tepat sama dengan tegangan jatuh pada dua resistor luar \(I(R_3 + R_4) = 0{,}5(4 + 6) = 5{,}0\text{ V}\)!</span>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Dua baterai saling berlawanan arah dalam satu loop tunggal diselesaikan lewat <strong>Hukum II Kirchhoff (\(\sum \Delta V_{\text{loop}} = 0\))</strong>; baterai ber-GGL lebih besar memaksa arus masuk ke kutub positif baterai yang lebih kecil (<em>charging</em>).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Penelusuran Loop</span>
+                  <p>Pada Gambar 2.5, tebak arus \(I\) bergerak searah jarum jam (\(a \to b \to c \to d \to a\)). Mulai dari \(d\): melintasi \(\varepsilon_1\) dari \(-\) ke \(+\) memberi \(+12\text{ V}\); melewati tiap resistor searah arus memberi \(-IR\); melintasi \(\varepsilon_2\) dari \(+\) ke \(-\) memberi \(-6\text{ V}\) (melawan dorongan baterai kedua).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p><strong>(a) Arus &amp; arahnya</strong> <em>(jebakan: jangan lupakan hambatan dalam \(r_1\) dan \(r_2\))</em>:</p>
+                  <div class="math-block">\[ +12 - I(1) - I(6) - 6 - I(1) - I(4) = 0 \implies 6 - 12I = 0 \implies I = \frac{6}{12} = \mathbf{0{,}5\text{ A}} \]</div>
+                  <p>Karena \(I \gt 0\), arah arus benar <strong>searah jarum jam</strong>.</p>
+                  <p><strong>(b) Tegangan jepit kedua baterai:</strong></p>
+                  <div class="math-block">\[ V_1 = \varepsilon_1 - I\,r_1 = 12 - 0{,}5(1) = \mathbf{11{,}5\text{ V}} \ (\text{menyuplai}), \qquad V_2 = \varepsilon_2 + I\,r_2 = 6 + 0{,}5(1) = \mathbf{6{,}5\text{ V}} \ (\text{dicas}) \]</div>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Selisih tegangan jepit kedua baterai \(V_1 - V_2 = 11{,}5 - 6{,}5 = 5{,}0\text{ V}\), persis sama dengan total tegangan yang jatuh di dua resistor luar \(I(R_3 + R_4) = 0{,}5(4 + 6) = 5{,}0\text{ V}\)! ✓</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1259,7 +1481,7 @@
             </article>
             <article class="cornell-cue">
               <button type="button" class="cue-trigger" aria-expanded="false">
-                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Kapan tegangan jepit baterai sama persis dengan nilai GGL yang tertulis di kemasannya?</p></div>
+                <div class="cue-meta"><span class="cue-badge is-checkpoint">✓ CHECKPOINT</span><p class="cue-question">Kapan tegangan jepit baterai sama persis dengan nilai GGL yang tertulis di kemasannya?</p></div>
                 <span class="cue-chevron" aria-hidden="true">▼</span>
               </button>
               <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Ketika arus \(I = 0\) (rangkaian terbuka/tidak ada beban), atau pada baterai ideal yang hambatan dalamnya \(r = 0\).</p></div>
@@ -1286,17 +1508,26 @@
             </div>
 
             <div class="card-feynman">
-              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <div class="card-eyebrow"><span>💡 Hook Fenomena &amp; Intuisi Feynman (Bola Pinball Kisi Logam)</span><span class="card-tag">Cerita → Aturan ★</span></div>
               <p>
                 Bagaimana setrika atau pemanas air bisa menghasilkan panas dari listrik? Bayangkan elektron seperti bola <em>pinball</em> yang terus dipercepat oleh medan listrik, lalu berulang kali menabrak atom-atom kisi kawat. Setiap tabrakan mentransfer energi gerak elektron menjadi getaran kisi atom—dan getaran atom itulah yang kita rasakan sebagai <strong>kalor (Hukum Joule)</strong>!
               </p>
               <p>
                 Sementara energi listrik \(W\) adalah total kerja yang dilepas selama waktu \(t\) (diubah menjadi panas di <em>toaster</em>, cahaya di lampu, mekanik di mesin cuci, atau energi kimia saat mengecas), <strong>daya listrik \(P\)</strong> adalah <em>kecepatan</em> pengubahan energi itu setiap detik (\(P = dW/dt\)).
               </p>
+              <div class="rule-star">
+                <span class="rule-star-icon" aria-hidden="true">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Daya &amp; Kalor:</strong> Panas Joule lahir dari tumbukan elektron terhadap kisi atom konduktor; daya \(P = dW/dt\) menunjukkan laju perubahan energi listrik tiap detik (\(1\text{ Watt} = 1\text{ Joule/detik}\)).
+                </div>
+              </div>
             </div>
 
             <div class="card-formula">
               <div class="card-eyebrow"><span>📌 Rumus Dasar (Hukum Joule &amp; Daya)</span><span class="card-tag">Energi &amp; Laju</span></div>
+              <div class="caution-pre">
+                <strong>⚠️ Peringatan Batas Pakai (Baca Sebelum Rumus!):</strong> Rumus \(P = I^2 R\) dan \(P = V^2/R\) <em>hanya</em> untuk panas pada resistor! Pada rangkaian seri (\(I\) konstan) gunakan \(P = I^2 R\); pada paralel/stopkontak (\(V\) konstan) gunakan \(P = V^2/R\). Untuk baterai/motor listrik, selalu pakai rumus induk \(P = VI\).
+              </div>
               <div class="formula-grid">
                 <div class="formula-item">
                   <div class="formula-math">\[ W = V\,I\,t = I^2\,R\,t = \frac{V^2}{R}\,t \quad (\text{Joule}) \]</div>
@@ -1311,6 +1542,12 @@
               <div class="symbol-legend" aria-label="Keterangan Lambang Baru Subbab 2.6">
                 <span class="symbol-legend-title">📌 Lambang Baru:</span>
                 <span class="symbol-chip">\(W_{\text{kal}}\) = energi kalor listrik (\(\text{kal}\), \(1\text{ kal} = 4{,}2\text{ J}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>🧭 Cek Satuan &amp; Skala (<em>Working a Problem</em>):</strong> Jangan tertukar: \(\text{kW}\) (kilowatt) adalah satuan <em>daya</em>, sedangkan \(\text{kWh}\) (kilowatt-hour) di rekening PLN adalah satuan <strong>energi</strong> (\(1\text{ kWh} = 3{,}6\times 10^6\text{ J}\))! Pada komponen \(R\) konstan, jika tegangan turun separuh, daya jatuh menjadi <strong>seperempatnya</strong>!
+              </div>
+              <div class="aside-box">
+                <strong>📌 An Aside (Rahasia Kabel SUTET PLN):</strong> Karena daya kirim \(P = VI\) dan rugi panas di kabel adalah \(P_{\text{rugi}} = I^2 R_{\text{kabel}}\), menaikkan tegangan saluran transmisi \(10\times\) menurunkan arus \(10\times\) sekaligus memangkas energi terbuang menjadi panas sebesar \(100\times\)!
               </div>
             </div>
 
@@ -1417,13 +1654,26 @@
                 <span class="symbol-chip">\(m\) = massa air (\(\text{g}\))</span>
                 <span class="symbol-chip">\(c\) = kalor jenis air (\(4{,}2\text{ J/g}^\circ\text{C}\))</span>
               </div>
-              <div class="solution-steps">
-                <p><strong>1. Hitung daya aktual tungku pada tegangan \(100\text{ V}\):</strong> Karena hambatan elemen tungku \(R\) tetap:</p>
-                <div class="math-block">\[ \frac{P_1}{P_2} = \frac{V_1^2}{V_2^2} \implies \frac{144}{P_2} = \frac{120^2}{100^2} \implies P_2 = \frac{144 \times 10.000}{14.400} = 100\text{ W} \]</div>
-                <p><strong>2. Samakan energi listrik dengan kalor pemanasan air (\(c = 4{,}2\text{ J/g}^\circ\text{C}\)):</strong></p>
-                <div class="math-block">\[ P_2\,t = m\,c\,\Delta T \implies 100\,t = 500 \times 4{,}2 \times (100 - 30) = 147.000\text{ J} \]</div>
-                <div class="math-block">\[ t = \frac{147.000}{100} = 1470\text{ detik} = 24{,}5\text{ menit} \]</div>
-                <span class="sanity-check">✓ Sanity Check: Jika tegangan normal \(120\text{ V}\) (\(144\text{ W}\)), waktu masak hanya \(147.000/144 \approx 1021\text{ s} \approx 17\text{ menit}\). Karena tegangan turun \(16{,}7\%\), daya jatuh \(30{,}6\%\) menjadi \(100\text{ W}\), sehingga wajar waktu mendidihnya molor jadi \(24{,}5\text{ menit}\)!</span>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Karena hambatan elemen pemanas \(R\) tetap, daya tungku berskala kuadratik terhadap tegangan (\(P = V^2/R \implies P \propto V^2\)); lalu seluruh energi listrik \(P_2 t\) dikonversi menjadi kalor menaikkan suhu air (\(mc\Delta T\)).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Proporsi</span>
+                  <p>Tegangan rumah turun dari \(V_1 = 120\text{ V}\) ke \(V_2 = 100\text{ V}\). Jangan pakai angka rating \(144\text{ W}\) secara langsung—carilah dulu daya aktual \(P_2\) pada \(100\text{ V}\) lewat perbandingan \(\frac{P_2}{P_1} = \left(\frac{V_2}{V_1}\right)^2\), baru samakan \(P_2 t = m c \Delta T\)!</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p><strong>1. Daya aktual pada \(100\text{ V}\):</strong></p>
+                  <div class="math-block">\[ \frac{144}{P_2} = \frac{120^2}{100^2} \implies P_2 = \frac{144 \times 10.000}{14.400} = \mathbf{100\text{ W}} \]</div>
+                  <p><strong>2. Waktu mendidih (\(c = 4{,}2\text{ J/g}^\circ\text{C}\))</strong> <em>(jebakan: karena \(c\) memakai gram, \(m = 500\text{ g}\) langsung dipakai tanpa ubah ke kg!)</em>:</p>
+                  <div class="math-block">\[ P_2\,t = m\,c\,\Delta T \implies 100\,t = 500 \times 4{,}2 \times (100 - 30) = 147.000\text{ J} \implies t = \frac{147.000}{100} = \mathbf{1470\text{ s} = 24{,}5\text{ menit}} \]</div>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Pada tegangan normal \(120\text{ V}\) (\(144\text{ W}\)), masak air hanya butuh \(147.000/144 \approx 17\text{ menit}\). Karena tegangan turun \(16{,}7\%\), daya turun kuadratik \(30{,}6\%\) menjadi \(100\text{ W}\), sehingga wajar waktu didih molor menjadi \(24{,}5\text{ menit}\)! ✓</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1439,7 +1689,7 @@
             </article>
             <article class="cornell-cue">
               <button type="button" class="cue-trigger" aria-expanded="false">
-                <div class="cue-meta"><span class="cue-badge is-logika">LOGIKA RUMUS</span><p class="cue-question">Mengapa saat tegangan turun menjadi setengahnya, alat pemanas menjadi empat kali lebih lambat, bukan dua kali?</p></div>
+                <div class="cue-meta"><span class="cue-badge is-checkpoint">✓ CHECKPOINT</span><p class="cue-question">Mengapa saat tegangan turun menjadi setengahnya, alat pemanas menjadi empat kali lebih lambat, bukan dua kali?</p></div>
                 <span class="cue-chevron" aria-hidden="true">▼</span>
               </button>
               <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Karena tegangan turun \(\frac{1}{2}\) membuat arus ikut turun \(\frac{1}{2}\) (\(I = V/R\)). Akibatnya \(P = V\cdot I\) menjadi \(\frac{1}{2}\times\frac{1}{2} = \frac{1}{4}\) kali lipat!</p></div>
@@ -1466,16 +1716,25 @@
             </div>
 
             <div class="card-feynman">
-              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">Akar Konsep</span></div>
+              <div class="card-eyebrow"><span>💡 Hook Fenomena &amp; Intuisi Feynman (Kincir Galvanometer, Shunt &amp; Multiplier)</span><span class="card-tag">Cerita → Aturan ★</span></div>
               <p>
                 Bayangkan <strong>galvanometer</strong> sebagai kincir air sensitif dengan jarum penunjuk yang langsung patah jika dialiri arus melebihi batas kecil \(I_{\text{maks}}\):
                 <br>• Untuk menjadi <strong>Amperemeter</strong> (mengukur arus sungai), kincir harus dipasang <strong>SERI</strong> memotong aliran agar seluruh arus melewatinya, dengan hambatan dalam nyaris nol agar tidak menyumbat sungai. Jika kita ingin mengukur arus banjir \(n\) kali lebih besar, bangunlah sebuah <strong>saluran <em>by-pass</em> sejajar (paralel)</strong> bernama <strong>tahanan Shunt (\(R_s\))</strong> yang sangat lebar (hambatannya super kecil) untuk membuang sisa arus \((n-1)I_{\text{maks}}\)!
                 <br>• Untuk menjadi <strong>Voltmeter</strong> (mengukur beda ketinggian dua titik), alat dipasang <strong>PARALEL</strong> mengintip kedua titik dengan hambatan dalam super besar agar nyaris tidak mencuri air rangkaian. Jika tegangan melebihi batas \(n\) kali lipat, pasanglah <strong>peredam seri di depan</strong> bernama <strong>tahanan Multiplier / Tahanan Depan (\(R_m\))</strong> yang sangat besar agar tegangan ekstra \((n-1)V_{\text{maks}}\) tertahan di resistor tersebut!
               </p>
+              <div class="rule-star">
+                <span class="rule-star-icon" aria-hidden="true">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Alat Ukur:</strong> Amperemeter dipasang <strong>seri</strong> dengan hambatan dalam sangat kecil (\(R_{\text{ideal}} \to 0\)), sedangkan Voltmeter dipasang <strong>paralel</strong> dengan hambatan dalam sangat besar (\(R_{\text{ideal}} \to \infty\)) agar tidak mengubah kondisi rangkaian!
+                </div>
+              </div>
             </div>
 
             <div class="card-formula">
               <div class="card-eyebrow"><span>📌 Rumus Dasar (Shunt &amp; Multiplier)</span><span class="card-tag">Ekspansi Batas Ukur</span></div>
+              <div class="caution-pre">
+                <strong>⚠️ Peringatan Batas Pakai (Baca Sebelum Rumus!):</strong> Memasang Amperemeter secara paralel langsung ke baterai berisiko <em>korsleting</em> (jarum/sekring terbakar), sedangkan memasang Voltmeter seri justru memutus aliran arus rangkaian! Pastikan \(n = \text{batas baru} / \text{batas lama} \gt 1\).
+              </div>
               <div class="formula-grid">
                 <div class="formula-item">
                   <div class="formula-math">\[ R_s = \frac{1}{n - 1}\,R_d \qquad \left(n = \frac{I_{\text{ukur}}}{I_{\text{maks}}}\right) \]</div>
@@ -1492,6 +1751,12 @@
                 <span class="symbol-chip">\(R_d\) = hambatan dalam galvanometer (\(\Omega\))</span>
                 <span class="symbol-chip">\(R_s, R_m\) = hambatan shunt (paralel) &amp; multiplier (seri) (\(\Omega\))</span>
                 <span class="symbol-chip">\(n\) = faktor kelipatan batas ukur (tak bersatuan)</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>🧭 Uji Ukuran Hambatan (<em>Working a Problem</em>):</strong> Cek hasil akhir dengan logika! Karena Shunt memperkecil hambatan, nilainya wajib \(R_s \lt R_d\) (dibagi \(n-1\)); sedangkan Multiplier memperbesar hambatan, jadi wajib \(R_m \gt R_d\) (dikali \(n-1\))!
+              </div>
+              <div class="aside-box">
+                <strong>📌 An Aside (Aplikasi Langsung Pembagi Arus &amp; Tegangan):</strong> Kedua rumus alat ukur ini sebenarnya bukan hafalan baru—Shunt adalah penerapan langsung prinsip <strong>pembagi arus paralel</strong> dan Multiplier adalah penerapan <strong>pembagi tegangan seri</strong> dari Subbab 2.3!
               </div>
             </div>
 
@@ -1610,13 +1875,26 @@
                   <figcaption>Sketsa angka soal: pada (a) shunt \(R_s\) dipasang paralel membuang sisa arus \(50\text{ A}\); pada (b) multiplier \(R_m\) dipasang seri menahan sisa tegangan dari \(120\text{ V}\).</figcaption>
                 </figure>
               </div>
-              <div class="solution-steps">
-                <p><strong>Penyelesaian (a):</strong></p>
-                <div class="math-block">\[ I_{\text{maks}} = \frac{V_{\text{maks}}}{R_d} = \frac{0{,}1\text{ V}}{5\ \Omega} = 0{,}02\text{ A} \implies n = \frac{I_{\text{ukur}}}{I_{\text{maks}}} = \frac{50}{0{,}02} = 2500 \]</div>
-                <div class="math-block">\[ R_{\text{shunt}} = \frac{1}{n-1}\,R_d = \frac{1}{2500 - 1}\times 5\ \Omega \approx 0{,}002\ \Omega \]</div>
-                <p><strong>Penyelesaian (b):</strong></p>
-                <div class="math-block">\[ n = \frac{V_{\text{ukur}}}{V_{\text{maks}}} = \frac{120\text{ V}}{6\text{ V}} = 20 \implies R_{\text{multiplier}} = (20 - 1)\times 1000\ \Omega = 19.000\ \Omega \]</div>
-                <span class="sanity-check">✓ Sanity Check: Pada (a), arus \(50\text{ A}\) jauh lebih besar dari \(0{,}02\text{ A}\), sehingga \(R_s\) harus super kecil (\(2\text{ m}\Omega\)) agar \(99{,}96\%\) arus lewat shunt. Pada (b), total hambatan menjadi \(19.000 + 1000 = 20.000\ \Omega\); saat \(120\text{ V}\) dipasang, arusnya \(120/20.000 = 6\text{ mA}\), sehingga jatuh tegangan di meter tepat \(6\text{ mA}\times 1000\ \Omega = 6\text{ V}\)!</span>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p><strong>(a)</strong> Memperbesar batas arus Amperemeter \(n\times\) memakai <strong>Shunt paralel kecil</strong> \(R_s = \frac{R_d}{n-1}\). <strong>(b)</strong> Memperbesar batas tegangan Voltmeter \(n\times\) memakai <strong>Multiplier seri besar</strong> \(R_m = (n-1)R_d\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Penentuan \(n\)</span>
+                  <p>Untuk (a), hitung dulu arus penuh galvanometer \(I_{\text{maks}} = V_{\text{maks}}/R_d\) dengan \(100\text{ mV} = 0{,}1\text{ V}\) sebelum membandingkannya dengan target \(50\text{ A}\). Untuk (b), batas tegangan langsung dibandingkan untuk memperoleh faktor pengali \(n = 120 / 6\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p><strong>(a) Shunt Amperemeter</strong> <em>(jebakan: konversi \(100\text{ mV} = 0{,}1\text{ V}\) terlebih dahulu!)</em>:</p>
+                  <div class="math-block">\[ I_{\text{maks}} = \frac{0{,}1\text{ V}}{5\ \Omega} = 0{,}02\text{ A} \implies n = \frac{50}{0{,}02} = 2500 \implies R_{\text{shunt}} = \frac{5\ \Omega}{2500 - 1} \approx \mathbf{0{,}002\ \Omega} \]</div>
+                  <p><strong>(b) Multiplier Voltmeter:</strong></p>
+                  <div class="math-block">\[ n = \frac{120\text{ V}}{6\text{ V}} = 20 \implies R_{\text{multiplier}} = (20 - 1)\times 1000\ \Omega = \mathbf{19.000\ \Omega} \]</div>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Pada (a), karena arus target \(50\text{ A}\) ribuan kali lebih besar dari \(0{,}02\text{ A}\), \(R_s\) harus super kecil (\(2\text{ m}\Omega\)) agar \(99{,}96\%\) arus terbuang lewat shunt. Pada (b), total hambatan menjadi \(19.000 + 1000 = 20.000\ \Omega\); pada \(120\text{ V}\) arusnya \(6\text{ mA}\), sehingga jatuh tegangan di meter tepat \(6\text{ mA}\times 1000\ \Omega = 6\text{ V}\)! ✓</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1639,7 +1917,7 @@
             </article>
             <article class="cornell-cue">
               <button type="button" class="cue-trigger" aria-expanded="false">
-                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Berapakah nilai hambatan dalam ideal sebuah Amperemeter dan sebuah Voltmeter?</p></div>
+                <div class="cue-meta"><span class="cue-badge is-checkpoint">✓ CHECKPOINT</span><p class="cue-question">Berapakah nilai hambatan dalam ideal sebuah Amperemeter dan sebuah Voltmeter?</p></div>
                 <span class="cue-chevron" aria-hidden="true">▼</span>
               </button>
               <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Amperemeter ideal punya \(R_{\text{dalam}} \to 0\) (agar tidak mengurangi arus yang diukur); Voltmeter ideal punya \(R_{\text{dalam}} \to \infty\) (agar tidak mencuri arus dari komponen yang diukur).</p></div>
@@ -1659,17 +1937,26 @@
             </div>
 
             <div class="card-feynman">
-              <div class="card-eyebrow"><span>💡 Intuisi Feynman &amp; Analogi</span><span class="card-tag">AC &amp; Keselamatan</span></div>
+              <div class="card-eyebrow"><span>💡 Hook Fenomena &amp; Intuisi Feynman (Mata Gergaji AC &amp; Kabel Ground)</span><span class="card-tag">Cerita → Aturan ★</span></div>
               <p>
                 Di stopkontak rumah (PLN), tegangan tidak diam di satu nilai seperti baterai, melainkan berayun sinus bergantian positif-negatif sehingga elektron maju-mundur seperti <strong>mata gergaji kayu</strong>: itulah <strong>Arus Bolak-Balik (AC)</strong>! Walau posisi rata-rata mata gergaji tidak berpindah (rata-rata arus nol), apakah gergajinya tetap memotong dan menjadi panas? <strong>Ya!</strong> Karena panas bergantung pada \(I^2\) (kuadratnya selalu positif). Nilai <strong>RMS (<em>Root-Mean-Square</em> / efektif)</strong> adalah nilai tegangan atau arus DC yang menghasilkan efek panas rata-rata persis sama.
               </p>
               <p>
                 Bagaimana soal keselamatan listrik? Prinsip emasnya: <strong>tegangan tidak membunuh, arus yang menembus jantung yang membunuh</strong> (\(I = V/R_{\text{tubuh}}\)). Memakai sepatu karet dan menjaga tangan tetap kering meningkatkan \(R_{\text{tubuh}}\). Sementara kabel <strong>pembumian (<em>grounding</em>)</strong> bertindak sebagai penyelamat paralel berhambatan super kecil: jika kabel listrik bocor ke bodi logam kulkas/mesin cuci, arus langsung mengalir aman ke tanah lewat kabel arde, bukan lewat tubuh Anda! <em>(Sebagai pengantar pertemuan selanjutnya: sel saraf, jantung [pola <strong>EKG PQRST</strong>], dan otak [<strong>EEG</strong>] juga bekerja menggunakan sinyal listrik mikrovolt–milivolt di dalam tubuh!)</em>
               </p>
+              <div class="rule-star">
+                <span class="rule-star-icon" aria-hidden="true">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif AC &amp; Keselamatan:</strong> Meskipun nilai rata-rata AC nol, efek panas \(I^2 R\) tetap positif dan setara DC pada nilai efektif RMS. Dalam sengatan listrik, besar <strong>arus menembus jantung</strong>—bukan tegangannya semata—yang menentukan bahaya!
+                </div>
+              </div>
             </div>
 
             <div class="card-formula">
               <div class="card-eyebrow"><span>📌 Rumus AC (RMS) &amp; Skala Bahaya Arus Tubuh</span><span class="card-tag">Standar PLN &amp; Safety</span></div>
+              <div class="caution-pre">
+                <strong>⚠️ Peringatan Batas Pakai (Baca Sebelum Rumus!):</strong> Faktor pembagi \(\sqrt{2}\) hanya berlaku untuk gelombang <strong>sinusoidal</strong> (listrik PLN). Angka \(220\text{ V}\) yang tertulis di stopkontak maupun peralatan rumah tangga selalu berarti <strong>\(V_{\text{rms}}\)</strong>, bukan tegangan puncak \(V_0 \approx 311\text{ V}\)!
+              </div>
               <div class="formula-grid">
                 <div class="formula-item">
                   <div class="formula-math">\[ V(t) = V_0\sin(\omega t),\quad I(t) = I_0\sin(\omega t),\quad I_0 = \frac{V_0}{R_{\text{eq}}} \]</div>
@@ -1702,6 +1989,12 @@
                 <span class="symbol-chip">\(V_{\text{rms}}, I_{\text{rms}}\) = nilai efektif/RMS (\(\text{V}, \text{A}\))</span>
                 <span class="symbol-chip">\(\omega\) = frekuensi sudut (\(\text{rad/s}\))</span>
                 <span class="symbol-chip">\(f\) = frekuensi AC (\(\text{Hz}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>🧭 Uji Keselamatan Cepat (<em>Working a Problem</em>):</strong> Cek \(I = V/R\) untuk melihat peran kulit kering vs basah: menyentuh \(220\text{ V}\) dengan kulit kering (\(100\text{ k}\Omega\)) hanya mengalirkan \(2{,}2\text{ mA}\) (terkejut ringan), sedangkan kulit basah (\(1\text{ k}\Omega\)) langsung memicu \(220\text{ mA} \gt 70\text{ mA}\) yang fatal bagi jantung!
+              </div>
+              <div class="aside-box">
+                <strong>📌 An Aside (Bioelektrik Jantung EKG &amp; Otak EEG):</strong> Tegangan sinyal listrik jantung (<strong>EKG</strong>, orde \(\text{mV}\)) dan otak (<strong>EEG</strong>, orde \(\mu\text{V}\)) amat lemah—itu sebabnya alat rekam medis harus dirancang memakai penguat berhambatan input ekstra besar seperti Voltmeter ideal agar tidak membebani jaringan tubuh!
               </div>
             </div>
 
@@ -1856,14 +2149,26 @@
                   <figcaption>Sketsa perbandingan: beban rumah tangga normal pada (a) dan penurunan drastis tahanan kulit \(100\times\) saat basah pada (b) yang melipatgandakan arus sengatan.</figcaption>
                 </figure>
               </div>
-              <div class="solution-steps">
-                <p><strong>Penyelesaian (a):</strong></p>
-                <div class="math-block">\[ V_0 = V_{\text{rms}}\,\sqrt{2} = 220\sqrt{2} \approx 311\text{ V}, \qquad I_{\text{rms}} = \frac{V_{\text{rms}}}{R} = \frac{220}{44} = 5\text{ A} \]</div>
-                <div class="math-block">\[ P = I_{\text{rms}}^2\,R = 5^2 \times 44 = 1100\text{ W} \quad \left(\text{atau } \frac{V_{\text{rms}}^2}{R} = \frac{220^2}{44} = 1100\text{ W}\right) \]</div>
-                <p><strong>Penyelesaian (b):</strong></p>
-                <div class="math-block">\[ I_{\text{kering}} = \frac{220\text{ V}}{100.000\ \Omega} = 2{,}2\text{ mA} \quad \text{(terasa menyengat ringan)} \]</div>
-                <div class="math-block">\[ I_{\text{basah}} = \frac{220\text{ V}}{1000\ \Omega} = 220\text{ mA} = 0{,}22\text{ A} \quad (\gt 70\text{ mA} \implies \textbf{fibrilasi ventrikel, sangat fatal!}) \]</div>
-                <span class="sanity-check">✓ Sanity Check: Tegangannya sama persis (\(220\text{ V}\)), tetapi turunnya hambatan kulit \(100\times\) akibat basah langsung melipatgandakan arus bahaya \(100\times\) melewati ambang mematikan \(70\text{ mA}\)!</span>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p><strong>(a)</strong> Stopkontak rumah tangga menyuplai tegangan efektif \(V_{\text{rms}} = V_0/\sqrt{2}\), sehingga daya rata-rata dihitung langsung memakai nilai RMS (\(P = V_{\text{rms}}^2/R\)). <strong>(b)</strong> Bahaya sengatan dikunci oleh besar arus menembus tubuh \(I = V/R_{\text{kulit}}\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Bahaya</span>
+                  <p>Pada (a), gunakan \(V_{\text{rms}} = 220\text{ V}\) langsung untuk arus efektif &amp; daya, dan kalikan \(\sqrt{2}\) hanya ketika mencari tegangan puncak \(V_0\). Pada (b), bandingkan arus sengatan pada kondisi kulit kering (\(100\text{ k}\Omega\)) vs basah (\(1\text{ k}\Omega\)) terhadap ambang fatal jantung \(70\text{ mA}\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p><strong>(a) Pemanas PLN</strong> <em>(jebakan: jangan masukkan \(311\text{ V}\) untuk menghitung daya rata-rata!)</em>:</p>
+                  <div class="math-block">\[ V_0 = V_{\text{rms}}\sqrt{2} = 220\sqrt{2} \approx \mathbf{311\text{ V}}, \qquad I_{\text{rms}} = \frac{220}{44} = \mathbf{5\text{ A}}, \qquad P = 5^2 \times 44 = \frac{220^2}{44} = \mathbf{1100\text{ W}} \]</div>
+                  <p><strong>(b) Arus sengatan kulit kering vs basah:</strong></p>
+                  <div class="math-block">\[ I_{\text{kering}} = \frac{220\text{ V}}{100.000\ \Omega} = \mathbf{2{,}2\text{ mA}}\ (\text{ringan}), \qquad I_{\text{basah}} = \frac{220\text{ V}}{1000\ \Omega} = \mathbf{220\text{ mA}}\ (\gt 70\text{ mA} \implies \textbf{sangat fatal!}) \]</div>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Dengan tegangan persis sama (\(220\text{ V}\)), turunnya hambatan kulit \(100\times\) akibat basah langsung melipatgandakan arus sengatan \(100\times\) hingga melampaui batas bahaya jantung (\(70\text{ mA}\))—itulah sebabnya menyentuh perangkat listrik dengan tangan basah sangat berbahaya! ✓</p>
+                </div>
               </div>
             </div>
 
@@ -1908,7 +2213,7 @@
             </article>
             <article class="cornell-cue">
               <button type="button" class="cue-trigger" aria-expanded="false">
-                <div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Jika arus AC bergerak bolak-balik sehingga nilai rata-ratanya nol, mengapa setrika AC tetap panas?</p></div>
+                <div class="cue-meta"><span class="cue-badge is-checkpoint">✓ CHECKPOINT</span><p class="cue-question">Jika arus AC bergerak bolak-balik sehingga nilai rata-ratanya nol, mengapa setrika AC tetap panas?</p></div>
                 <span class="cue-chevron" aria-hidden="true">▼</span>
               </button>
               <div class="cue-answer"><p><strong>Inti Jawaban:</strong> Karena laju panas bergantung pada <strong>\(I^2 R\)</strong>. Baik arus mengalir ke kanan (\(+\)) maupun ke kiri (\(-\)), hasil kuadratnya tetap positif—persis seperti gergaji yang tetap memanaskan kayu saat didorong maupun ditarik!</p></div>
