@@ -83,7 +83,28 @@ window.STUDY_CATALOG = [
     qaCount: 0,
     updatedAt: "2026-12-13",
     isTemplate: false
-  },  {
+  },
+  {
+    id: "fisika-05-bunyi",
+    subject: "fisika",
+    subjectLabel: "Fisika Dasar",
+    chapter: "Bab 05",
+    title: "Bunyi: Cepat Rambat, Gema, Desibel, Pipa Organa, Resonansi & Efek Doppler",
+    subtitle:
+      "Dari getaran longitudinal & cepat rambat di berbagai medium, gema/sonar/USG, skala desibel & batas aman bising, dawai & pipa organa, resonansi kolom udara, pelayangan, efek Doppler, gelombang kejut, hingga deteksi akustik rayap.",
+    path: "fisika/05-bunyi.html",
+    references: [
+      "PPT Kuliah Unpad (Bunyi)",
+      "Giancoli Vol. 1 Bab 12",
+      "Halliday Ed.10 Bab 17",
+      "Mikrajuddin ITB"
+    ],
+    tags: ["Bunyi & Gema", "Desibel & Bising", "Pipa Organa & Resonansi", "Doppler & Sonic Boom"],
+    qaCount: 0,
+    updatedAt: "2026-12-13",
+    isTemplate: false
+  },
+  {
     id: "template-catatan-feynman-cornell",
     subject: "template",
     subjectLabel: "Template & Demo",

@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bab 05: Bunyi — Kita Balas di Fisika</title>
+  <link rel="stylesheet" href="../assets/css/note-theme.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/note-interactive.js"></script>
+</head>
+<body>
+  <nav class="note-toolbar" aria-label="Navigasi Catatan">
+    <div class="toolbar-inner">
+      <div class="toolbar-group">
+        <a href="../index.html" class="toolbar-btn">← Rak Buku</a>
+        <select id="toc-jump" class="toolbar-select" aria-label="Lompat ke Subbab">
+          <option value="">Lompat ke Subbab...</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-toggle-all-cues" type="button" class="toolbar-btn">Buka Semua Cue</button>
+        <button id="btn-toggle-grid" type="button" class="toolbar-btn">Grid Titik</button>
+        <button id="btn-print-pdf" type="button" class="toolbar-btn is-primary">Cetak PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="offline-math-banner" class="offline-math-banner">
+    Mode offline terdeteksi: KaTeX CDN belum termuat, rumus ditampilkan sebagai teks LaTeX mentah.
+  </div>
+
+  <main class="note-shell">
+    <article class="note-sheet has-dot-grid">
+      <header class="note-header">
+        <div class="header-top-row">
+          <div class="badge-group">
+            <span class="subject-badge is-fisika">Fisika Dasar</span>
+            <span class="chapter-badge">Bab 05</span>
+          </div>
+          <span class="header-refs">📚 Ref: PPT Kuliah Unpad (Bunyi) • Giancoli Bab 12 • Halliday Ed.10 Bab 17 • Mikrajuddin ITB</span>
+        </div>
+        <h1 class="note-title">Bunyi</h1>
+        <p class="note-subtitle">
+          Dari getaran sumber &amp; rapatan–renggangan udara, cepat rambat dan gema, taraf intensitas desibel, dawai &amp; pipa organa, resonansi kolom udara, pelayangan, hingga efek Doppler dan dentuman sonik.
+        </p>
+        <div class="color-legend" aria-label="Legenda Kode Warna">
+          <span class="legend-pill is-teal">Intuisi Feynman &amp; Aturan ★</span>
+          <span class="legend-pill is-rose">Rumus Dasar &amp; Batas Pakai</span>
+          <span class="legend-pill is-violet">Peta Turunan &amp; Kalkulus</span>
+          <span class="legend-pill is-amber">Checkpoint &amp; Cornell Cue</span>
+          <span class="legend-pill is-emerald">Contoh Soal 4-Tahap</span>
+          <span class="legend-pill is-sky">Living Q&amp;A</span>
+        </div>
+      </header>
+
+      <section class="chapter-opener" aria-label="Target Belajar dan Inti Cepat">
+        <div class="opener-grid">
+          <div class="opener-col">
+            <div class="opener-head">🎯 Target Belajar (Learning Objectives)</div>
+            <ol class="opener-list">
+              <li>Menjelaskan bunyi sebagai gelombang mekanik longitudinal (rapatan–renggangan) yang butuh medium, serta membedakan infrasonik, audio, dan ultrasonik.</li>
+              <li>Menghitung cepat rambat bunyi di berbagai medium &amp; suhu, lalu memakainya untuk gema, sonar, dan USG (\(t = 2d/v\)).</li>
+              <li>Mengubah intensitas \(I\) ↔ taraf intensitas \(\beta\) (dB), menggabungkan beberapa sumber, dan menilai batas aman kebisingan.</li>
+              <li>Menentukan frekuensi harmonik dawai, pipa organa terbuka/tertutup, dan syarat resonansi kolom udara \(L_n = \frac{2n-1}{4}\lambda\).</li>
+              <li>Menganalisis interferensi, pelayangan \(f_{\text{layang}} = |f_1 - f_2|\), efek Doppler, dan sudut kerucut gelombang kejut \(\sin\theta = v/v_{\text{obj}}\).</li>
+            </ol>
+          </div>
+          <div class="opener-col is-key-ideas">
+            <div class="opener-head">💡 Inti Cepat (Key Ideas)</div>
+            <ul class="opener-list">
+              <li><strong>Bunyi = tekanan yang merambat:</strong> molekul udara hanya maju-mundur di tempat; yang berjalan ke telinga adalah pola rapatan (tekanan tinggi) dan renggangan (tekanan rendah).</li>
+              <li><strong>Frekuensi milik sumber, kecepatan milik medium:</strong> saat bunyi pindah medium, \(f\) tetap; yang berubah adalah \(v\) dan \(\lambda = v/f\).</li>
+              <li><strong>Telinga bekerja logaritmik:</strong> intensitas ×10 hanya menambah \(+10\text{ dB}\); intensitas ×2 hanya \(+3\text{ dB}\).</li>
+              <li><strong>Ujung menentukan nada:</strong> ujung tertutup = simpul simpangan, ujung terbuka = perut simpangan. Pipa tertutup hanya punya harmonik ganjil.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="subbab-list">
+        <!-- ================================================================
+             SUBBAB 5.1
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-1" data-subbab="5.1 Hakikat, Spektrum &amp; Cepat Rambat Bunyi">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">5.1</span>
+              <h2>Hakikat Bunyi, Spektrum Frekuensi &amp; Cepat Rambat</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🔔 Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Pukul mangkuk terbalik dengan sendok: mangkuk <strong>bergetar</strong>, dan beberapa milidetik kemudian kita <strong>mendengar</strong> dentingnya. Sentuh mangkuknya, getaran berhenti—bunyi pun lenyap. Gendang yang dipukul, senar gitar yang dipetik, dan garpu tala yang diketuk semuanya bekerja sama: <em>tanpa getaran, tidak ada bunyi</em>. Sebaliknya, di ruang anekoik Microsoft (taraf \(-20\text{ dB}\), ruang paling sunyi di dunia) dinding busa berbentuk baji menelan hampir semua pantulan, sehingga orang bisa mendengar detak jantungnya sendiri.
+              </p>
+              <p>
+                <em>Zoom-in</em> mikroskopis: saat permukaan mangkuk bergerak ke luar, ia mendesak lapisan udara di depannya sehingga molekul berdesakan (<strong>rapatan</strong>, tekanan sedikit di atas atmosfer). Saat permukaan mundur, tercipta ruang longgar (<strong>renggangan</strong>). Desakan itu diteruskan dari molekul ke molekul seperti dorongan di antrean panjang—setiap orang hanya maju-mundur selangkah, tetapi "dorongannya" sampai ke ujung antrean. Karena arah getar molekul <em>sejajar</em> arah rambat, bunyi adalah <strong>gelombang longitudinal</strong>. Di ruang hampa tidak ada molekul yang bisa saling dorong, maka bunyi tidak dapat merambat (percobaan bel dalam toples yang udaranya disedot).
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif:</strong> Bunyi lahir dari benda bergetar dan merambat sebagai gelombang mekanik longitudinal yang <em>wajib</em> bermedium. Makin "kaku" (elastis) medium dibanding kerapatannya, makin cepat bunyi merambat: umumnya \(v_{\text{gas}} \lt v_{\text{cair}} \lt v_{\text{padat}}\), dan pada gas makin panas makin cepat.
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Relasi Gelombang &amp; Cepat Rambat Bunyi</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Rumus suhu \(v \approx 331 + 0{,}6\,T\) hanya untuk <em>udara kering</em> dengan \(T\) dalam <strong>°C</strong> (bukan kelvin) pada rentang suhu lingkungan sehari-hari. Untuk cairan/padatan, pakai nilai tabel atau \(v = \sqrt{\text{modulus}/\rho}\).
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[v = \lambda f = \frac{\lambda}{T_p}\]</div>
+                  <p class="formula-caption">Relasi dasar gelombang: satu periode, gelombang maju satu panjang gelombang.</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[v_{\text{udara}} \approx (331 + 0{,}60\,T)\ \text{m/s}\]</div>
+                  <p class="formula-caption">Giancoli; riset rayap di slide memakai \(v = 331{,}5 + 0{,}61\,T\). Pada \(20^\circ\text{C}\): \(v \approx 343\text{ m/s}\).</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang &amp; Satuan SI (Kemunculan Pertama)</div>
+                <span class="symbol-chip">\(v\) = cepat rambat bunyi (\(\text{m/s}\))</span>
+                <span class="symbol-chip">\(\lambda\) = panjang gelombang (\(\text{m}\))</span>
+                <span class="symbol-chip">\(f\) = frekuensi (\(\text{Hz} = \text{s}^{-1}\))</span>
+                <span class="symbol-chip">\(T_p\) = periode (\(\text{s}\))</span>
+                <span class="symbol-chip">\(T\) = suhu udara (\(^\circ\text{C}\))</span>
+                <span class="symbol-chip">\(\rho\) = massa jenis medium (\(\text{kg/m}^3\))</span>
+                <span class="symbol-chip">\(B\) = modulus bulk (\(\text{Pa}\)); \(Y\) = modulus Young (\(\text{Pa}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Tips Pengerjaan — Siapa yang Tetap?</strong> Saat bunyi pindah medium (udara → air), <strong>\(f\) tetap</strong> karena ditentukan sumber (jumlah dorongan per detik tidak bisa "hilang" di batas medium). Yang berubah adalah \(v\), sehingga \(\lambda = v/f\) ikut berubah sebanding \(v\). Rentang dengar: \(20\text{ Hz} \to \lambda \approx 17\text{ m}\); \(20\text{ kHz} \to \lambda \approx 1{,}7\text{ cm}\) (di udara 20°C).
+              </div>
+              <div class="aside-box">
+                <strong>An Aside — Koneksi ke Bab 03:</strong> Bunyi adalah kasus khusus "gelombang berjalan" Bab 03: setiap lapisan udara melakukan SHM kecil di tempatnya. Bedanya, yang kita ukur bukan simpangan tali melainkan <em>simpangan molekul</em> \(s\) atau <em>perubahan tekanan</em> \(\Delta p\). Keduanya berbeda fase \(90^\circ\): di rapatan/renggangan simpangannya nol tetapi \(|\Delta p|\) maksimum.
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Rapatan–Renggangan, Grafik Tekanan &amp; Spektrum Frekuensi</div>
+              <svg class="svg-diagram" viewBox="0 0 640 270" role="img" aria-label="Garpu tala menghasilkan rapatan dan renggangan udara, grafik tekanan, dan pita frekuensi infrasonik audio ultrasonik">
+                <defs>
+                  <marker id="arw-41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Tuning fork -->
+                <path d="M 34 40 L 34 100 Q 34 115 47 115 Q 60 115 60 100 L 60 40" fill="none" stroke="#b45309" stroke-width="5" />
+                <line x1="47" y1="115" x2="47" y2="145" stroke="#b45309" stroke-width="5" />
+                <path d="M 66 50 Q 72 75 66 100" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 3" />
+                <text x="18" y="160" font-size="10" fill="#78350f">garpu tala</text>
+                <!-- Compression lines -->
+                <g stroke="#334155" stroke-width="2">
+                  <line x1="96" y1="40" x2="96" y2="110" /><line x1="106" y1="40" x2="106" y2="110" /><line x1="113" y1="40" x2="113" y2="110" /><line x1="120" y1="40" x2="120" y2="110" /><line x1="127" y1="40" x2="127" y2="110" /><line x1="134" y1="40" x2="134" y2="110" /><line x1="144" y1="40" x2="144" y2="110" /><line x1="162" y1="40" x2="162" y2="110" /><line x1="180" y1="40" x2="180" y2="110" /><line x1="198" y1="40" x2="198" y2="110" />
+                  <line x1="216" y1="40" x2="216" y2="110" /><line x1="226" y1="40" x2="226" y2="110" /><line x1="233" y1="40" x2="233" y2="110" /><line x1="240" y1="40" x2="240" y2="110" /><line x1="247" y1="40" x2="247" y2="110" /><line x1="254" y1="40" x2="254" y2="110" /><line x1="264" y1="40" x2="264" y2="110" /><line x1="282" y1="40" x2="282" y2="110" /><line x1="300" y1="40" x2="300" y2="110" /><line x1="318" y1="40" x2="318" y2="110" />
+                  <line x1="336" y1="40" x2="336" y2="110" /><line x1="346" y1="40" x2="346" y2="110" /><line x1="353" y1="40" x2="353" y2="110" /><line x1="360" y1="40" x2="360" y2="110" /><line x1="367" y1="40" x2="367" y2="110" /><line x1="374" y1="40" x2="374" y2="110" /><line x1="384" y1="40" x2="384" y2="110" /><line x1="402" y1="40" x2="402" y2="110" /><line x1="420" y1="40" x2="420" y2="110" /><line x1="438" y1="40" x2="438" y2="110" />
+                  <line x1="456" y1="40" x2="456" y2="110" /><line x1="466" y1="40" x2="466" y2="110" /><line x1="473" y1="40" x2="473" y2="110" /><line x1="480" y1="40" x2="480" y2="110" /><line x1="487" y1="40" x2="487" y2="110" /><line x1="494" y1="40" x2="494" y2="110" /><line x1="504" y1="40" x2="504" y2="110" /><line x1="522" y1="40" x2="522" y2="110" /><line x1="540" y1="40" x2="540" y2="110" /><line x1="558" y1="40" x2="558" y2="110" />
+                </g>
+                <text x="103" y="32" font-size="10.5" font-weight="700" fill="#be123c">Rapatan (R)</text>
+                <text x="160" y="32" font-size="10.5" font-weight="700" fill="#0369a1">Renggangan</text>
+                <!-- lambda marker -->
+                <line x1="120" y1="122" x2="240" y2="122" stroke="#0f766e" stroke-width="1.6" marker-start="url(#arw-41)" marker-end="url(#arw-41)" />
+                <text x="172" y="134" font-size="11" font-weight="700" fill="#0f766e">λ</text>
+                <line x1="575" y1="75" x2="620" y2="75" stroke="#0f766e" stroke-width="2" marker-end="url(#arw-41)" />
+                <text x="572" y="66" font-size="10" fill="#0f766e">arah rambat</text>
+                <!-- pressure curve -->
+                <line x1="80" y1="175" x2="590" y2="175" stroke="#94a3b8" />
+                <path d="M 90 175 Q 120 115 150 175 T 210 175 T 270 175 T 330 175 T 390 175 T 450 175 T 510 175 T 570 175" fill="none" stroke="#e11d48" stroke-width="2.2" />
+                <text x="10" y="172" font-size="10.5" font-weight="700" fill="#e11d48">Δp(x)</text>
+                <rect x="360" y="132" width="200" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b" />
+                <text x="368" y="147" font-size="10" fill="#92400e">Puncak Δp tepat di rapatan, lembah di renggangan</text>
+                <!-- spectrum bar -->
+                <rect x="40" y="222" width="110" height="22" fill="#dcfce7" stroke="#16a34a" />
+                <rect x="150" y="222" width="270" height="22" fill="#fef9c3" stroke="#ca8a04" />
+                <rect x="420" y="222" width="190" height="22" fill="#fee2e2" stroke="#dc2626" />
+                <text x="52" y="237" font-size="10.5" font-weight="700" fill="#166534">Infrasonik</text>
+                <text x="215" y="237" font-size="10.5" font-weight="700" fill="#854d0e">Audio (dapat didengar)</text>
+                <text x="470" y="237" font-size="10.5" font-weight="700" fill="#991b1b">Ultrasonik</text>
+                <text x="135" y="260" font-size="10" fill="#334155">20 Hz</text>
+                <text x="400" y="260" font-size="10" fill="#334155">20 kHz</text>
+                <text x="470" y="260" font-size="9.5" fill="#64748b">kelelawar, USG (MHz), NDE</text>
+                <text x="40" y="260" font-size="9.5" fill="#64748b">gempa, gajah</text>
+              </svg>
+              <figcaption>
+                Garpu tala yang bergetar menghasilkan rapatan (garis padat) dan renggangan (garis jarang) yang merambat ke kanan. Jarak antar-rapatan adalah \(\lambda\). Grafik \(\Delta p\) menunjukkan rapatan = tekanan maksimum. Pita bawah: telinga manusia hanya peka \(20\text{ Hz}\)–\(20\text{ kHz}\) (batas atas menurun dengan usia).
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">🧬 Peta Turunan: Simpangan → Tekanan → Cepat Rambat</div>
+              <div class="deriv-chain" aria-label="Rantai simpangan molekul ke perubahan tekanan">
+                <div class="chain-node">
+                  <span class="chain-label">Simpangan molekul</span>
+                  <span class="chain-sym">\(s = s_m\cos(kx - \omega t)\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">\(-B\,\partial/\partial x\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Perubahan tekanan</span>
+                  <span class="chain-sym">\(\Delta p = \Delta p_m \sin(kx - \omega t)\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-int">\(\Delta p_m = v\rho\omega s_m\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Amplitudo tekanan</span>
+                  <span class="chain-sym">\(\Delta p_m \propto s_m\)</span>
+                </div>
+              </div>
+
+              <div class="formula-tree">
+                <div class="tree-root">
+                  <span class="tree-badge">Rumus Induk (Halliday Bab 17)</span>
+                  <div class="tree-root-math">\[v = \sqrt{\frac{\text{sifat elastis}}{\text{sifat inersia}}}\]</div>
+                </div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">Fluida (gas/cair)</span>
+                      <span class="branch-cond">ditekan dari segala arah</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[v = \sqrt{\frac{B}{\rho}}\]</div>
+                        <p class="child-note">Air: \(B\) besar sekali → \(v \approx 1440\text{ m/s}\).</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head">
+                      <span class="branch-title">Batang padat</span>
+                      <span class="branch-cond">regangan memanjang</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[v = \sqrt{\frac{Y}{\rho}}\]</div>
+                        <p class="child-note">Baja: \(v \approx 5000\text{ m/s}\).</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head">
+                      <span class="branch-title">Gas ideal</span>
+                      <span class="branch-cond">\(T_K\) dalam kelvin</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[v = \sqrt{\frac{\gamma R T_K}{M}} \propto \sqrt{T_K}\]</div>
+                        <p class="child-note">Gas ringan (He, H₂) → \(M\) kecil → bunyi lebih cepat.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    Dari cabang gas ideal, bandingkan suhu \(T_K = 273 + T\) dengan \(0^\circ\text{C}\) (di mana \(v_0 = 331\text{ m/s}\)):
+                    <div class="math-block">\[v = v_0\sqrt{\frac{273 + T}{273}} = 331\sqrt{1 + \frac{T}{273}}\]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    Untuk \(T \ll 273\), pakai pendekatan binomial \(\sqrt{1+x} \approx 1 + \tfrac{x}{2}\):
+                    <div class="math-block">\[v \approx 331\left(1 + \frac{T}{546}\right) = 331 + 0{,}606\,T \approx 331 + 0{,}6\,T\]</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box">
+                <strong>Syarat &amp; Catatan Tabel (Giancoli Tabel 12-1, 20°C, 1 atm):</strong> udara 343, udara 0°C 331, helium 1005, hidrogen 1300, air 1440, air laut 1560, kaca ≈4500, kayu keras ≈4000, beton ≈3000, besi/baja ≈5000, aluminium ≈5100 m/s. Kerapatan tinggi justru <em>memperlambat</em>; padatan cepat karena modulus elastisnya jauh lebih besar lagi.
+              </div>
+            </div>
+
+            <div class="card-checkpoint">
+              <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 1</span></div>
+              <div class="checkpoint-body">
+                <p>Urutkan dari yang paling cepat: bunyi di (i) udara 0°C, (ii) udara 35°C, (iii) helium 20°C, (iv) rel baja. Lalu: jika seseorang menempelkan telinga ke rel, mengapa kereta "terdengar" lebih dulu daripada lewat udara?</p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Jawaban:</strong> (iv) baja ≈5000 &gt; (iii) helium ≈1005 &gt; (ii) udara 35°C ≈352 &gt; (i) udara 0°C 331 m/s. Lewat rel, bunyi tiba ±15 kali lebih cepat, sehingga getaran rel terasa/terdengar jauh sebelum bunyi lewat udara sampai.</p>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 1: Bunyi Pindah dari Udara ke Air</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Tabel 12-1) &amp; Giancoli Bab 12</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah pengeras suara bawah air di kolam renang memancarkan nada \(1000\text{ Hz}\). Bunyi yang sama juga keluar ke udara bersuhu \(20^\circ\text{C}\). Tentukan (a) panjang gelombang di udara, (b) panjang gelombang di air, dan (c) besaran apa yang tidak berubah?
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Frekuensi ditentukan oleh sumber, jadi sama di kedua medium. Kecepatan ditentukan medium (tabel). Maka \(\lambda = v/f\) berbanding lurus dengan \(v\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Bayangkan rapatan yang lewat dari air ke udara: jumlah rapatan per detik di kedua sisi batas harus sama (kalau tidak, rapatan akan menumpuk di batas). Di air rapatan berlari lebih kencang, sehingga jarak antar-rapatan (\(\lambda\)) lebih renggang.</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    \[\lambda_{\text{udara}} = \frac{343\text{ m/s}}{1000\text{ Hz}} = 0{,}343\text{ m}, \qquad \lambda_{\text{air}} = \frac{1440\text{ m/s}}{1000\text{ Hz}} = 1{,}44\text{ m}.\]
+                    <em>Cek jebakan:</em> jangan menghitung frekuensi baru di air—\(f\) tetap \(1000\text{ Hz}\). Pakai nilai air tawar (1440), bukan air laut (1560).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>\(\lambda_{\text{air}}/\lambda_{\text{udara}} = 1440/343 \approx 4{,}2\) = rasio kecepatannya. Nada yang didengar penyelam tetap "sama tinggi" karena telinga mengukur frekuensi, bukan panjang gelombang. ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Pengertian &amp; Konsep</span>
+                    <span class="qa-group-badge">Konsep</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini. Ajukan pertanyaan di chat untuk ditambahkan setelah disetujui.</p>
+                  </div>
+                </div>
+                <div class="qa-group is-kasus">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span>
+                    <span class="qa-group-badge">Kasus</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 5.1">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Kalau molekul udara tidak ikut berpindah ke telinga, lalu apa yang sebenarnya "sampai"?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Yang sampai adalah <strong>energi dan pola tekanan</strong>. Molekul dekat telinga digetarkan oleh tetangganya, lalu mendorong gendang telinga maju-mundur dengan frekuensi yang sama dengan sumber.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">"Bunyi lebih cepat di padatan karena padatan lebih rapat." Benarkah alasannya?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Alasannya salah. Dari \(v = \sqrt{Y/\rho}\), kerapatan besar justru <em>memperlambat</em>. Padatan cepat karena modulus elastisnya (kekakuan ikatan antaratom) jauh lebih besar daripada kenaikan kerapatannya.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">APLIKASI</span>
+                  <p class="cue-question">Bagaimana alur kita mendengar (slide Human Hearing)?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Gelombang bunyi → menggetarkan gendang telinga (membran timpani) → diperkuat tulang martil–landasan–sanggurdi (<em>malleus–incus–stapes</em>) → diubah menjadi impuls saraf di koklea → otak.</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Longitudinal</span>
+              <span class="kw-pill">Rapatan–Renggangan</span>
+              <span class="kw-pill">Medium</span>
+              <span class="kw-pill">20 Hz–20 kHz</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 5.2
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-2" data-subbab="5.2 Gema, Sonar &amp; USG">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num is-emerald">5.2</span>
+              <h2>Gema (Echo), Sonar &amp; Pencitraan Ultrasonik</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🦇 Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Berteriak di depan tebing, lalu suara kita "dijawab" sesaat kemudian—itulah <strong>gema</strong>. Kelelawar memakai trik yang sama untuk berburu dalam gelap, kapal memakai <strong>sonar</strong> untuk memetakan dasar laut, sensor parkir mobil memakai sensor ultrasonik, dan dokter memakai <strong>USG</strong> untuk "melihat" janin. Semua bekerja dengan satu ide: kirim pulsa, tunggu pantulannya, ukur waktunya.
+              </p>
+              <p>
+                Mini-sejarah dari slide: seseorang berdiri \(100\text{ m}\) dari dinding tinggi dan menepukkan dua balok kayu dengan tempo yang diatur hingga <em>setiap tepukan tepat bersamaan dengan gema tepukan sebelumnya</em>. Selang waktu antar-tepukan = waktu bunyi pergi ke dinding dan kembali. Cara sederhana ini sudah cukup untuk mengukur cepat rambat bunyi di udara.
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif:</strong> Pada gema, bunyi menempuh jarak <strong>pulang-pergi</strong>. Waktu yang terukur detektor selalu untuk lintasan \(2d\), bukan \(d\).
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Rumus Gema / Sonar</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Berlaku jika sumber, detektor, dan pemantul <em>diam</em>, medium homogen (\(v\) konstan sepanjang lintasan), dan sumber–detektor berada di tempat yang sama. Jika ada gerak relatif, gabungkan dengan efek Doppler (5.7).
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[v = \frac{2d}{t}\]</div>
+                  <p class="formula-caption">Mengukur cepat rambat bunyi dari jarak dinding yang diketahui.</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[t = \frac{2d}{v} \quad\Longleftrightarrow\quad d = \frac{v\,t}{2}\]</div>
+                  <p class="formula-caption">Sonar/sensor ultrasonik: mengukur jarak objek dari waktu tunda.</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(d\) = jarak sumber ke pemantul (\(\text{m}\))</span>
+                <span class="symbol-chip">\(t\) = waktu tunda pulang-pergi (\(\text{s}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Uji Kasus Sederhana:</strong> Untuk \(d = 100\text{ m}\) dan \(v = 343\text{ m/s}\): \(t = 200/343 \approx 0{,}58\text{ s}\)—tempo tepukan sekitar 2 kali per detik, masuk akal untuk dilakukan tangan. Telinga baru bisa membedakan gema dari bunyi asli jika \(t \gtrsim 0{,}1\text{ s}\), artinya dinding minimal \(\approx 17\text{ m}\); lebih dekat dari itu yang terjadi adalah <em>gaung</em> (dengung yang menyatu).
+              </div>
+              <div class="aside-box">
+                <strong>An Aside — Mengapa sonar &amp; USG pakai ultrasonik?</strong> Panjang gelombang pendek (\(\lambda = v/f\) kecil) membuat gelombang <em>tidak mudah terdifraksi</em> (membelok) oleh rintangan, sehingga pantulan dari objek kecil tetap tajam. Detail terkecil yang bisa "dilihat" kira-kira seukuran \(\lambda\): USG \(f \sim 1\)–\(10\text{ MHz}\) di jaringan (\(v \approx 1540\text{ m/s}\)) → \(\lambda \sim 0{,}15\)–\(1{,}5\text{ mm}\).
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Sensor Jarak Ultrasonik</div>
+              <svg class="svg-diagram" viewBox="0 0 640 210" role="img" aria-label="Sensor memancarkan gelombang ke objek dan menerima gema pantulan">
+                <defs>
+                  <marker id="arw-42g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+                  </marker>
+                  <marker id="arw-42m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be185d" />
+                  </marker>
+                  <marker id="arw-42d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                  </marker>
+                </defs>
+                <rect x="40" y="50" width="26" height="110" rx="3" fill="#334155" />
+                <path d="M 66 85 L 84 72 L 84 138 L 66 125 Z" fill="#64748b" />
+                <circle cx="80" cy="105" r="9" fill="#facc15" stroke="#a16207" />
+                <text x="20" y="40" font-size="11" font-weight="700" fill="#0f172a">Sensor (pemancar + penerima)</text>
+                <!-- outgoing arcs -->
+                <g fill="none" stroke="#16a34a" stroke-width="2">
+                  <path d="M 120 70 Q 135 105 120 140" /><path d="M 190 62 Q 210 105 190 148" /><path d="M 260 55 Q 285 105 260 155" /><path d="M 330 50 Q 360 105 330 160" />
+                </g>
+                <!-- returning arcs -->
+                <g fill="none" stroke="#be185d" stroke-width="2" stroke-dasharray="5 4">
+                  <path d="M 450 62 Q 430 105 450 148" /><path d="M 385 55 Q 360 105 385 155" />
+                </g>
+                <rect x="500" y="65" width="80" height="80" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+                <text x="520" y="110" font-size="12" font-weight="700" fill="#075985">Objek</text>
+                <line x1="160" y1="178" x2="300" y2="178" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arw-42g)" />
+                <text x="165" y="196" font-size="10.5" font-weight="700" fill="#16a34a">gelombang asli (pergi)</text>
+                <line x1="470" y1="30" x2="330" y2="30" stroke="#be185d" stroke-width="2.2" marker-end="url(#arw-42m)" />
+                <text x="340" y="22" font-size="10.5" font-weight="700" fill="#be185d">gema (pulang)</text>
+                <line x1="84" y1="200" x2="500" y2="200" stroke="#334155" stroke-width="1.2" marker-start="url(#arw-42d)" marker-end="url(#arw-42d)" />
+                <text x="400" y="194" font-size="11" font-weight="700" fill="#334155">d</text>
+                <rect x="420" y="160" width="200" height="24" rx="5" fill="#fef3c7" stroke="#f59e0b" />
+                <text x="428" y="176" font-size="10" fill="#92400e">Lintasan total = 2d → t = 2d / v</text>
+              </svg>
+              <figcaption>
+                Pulsa (hijau) merambat sejauh \(d\) ke objek, dipantulkan, dan gema (merah muda) menempuh \(d\) lagi ke penerima. Pada USG, tiap batas organ memantulkan sebagian pulsa; waktu tunda tiap gema menunjukkan kedalaman batas tersebut, dan kekuatan gema menunjukkan jenis jaringan.
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">🧬 Peta Turunan: Dari Jarak ke Waktu Tunda</div>
+              <div class="deriv-chain" aria-label="Rantai jarak ke waktu tunda">
+                <div class="chain-node">
+                  <span class="chain-label">Jarak objek</span>
+                  <span class="chain-sym">\(d\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-diff">\(\times 2\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Lintasan pulang-pergi</span>
+                  <span class="chain-sym">\(s = 2d\)</span>
+                </div>
+                <div class="chain-link">
+                  <span class="chain-op is-int">\(\div v\)</span>
+                </div>
+                <div class="chain-node">
+                  <span class="chain-label">Waktu tunda</span>
+                  <span class="chain-sym">\(t = 2d/v\)</span>
+                </div>
+              </div>
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    Bunyi merambat dengan laju konstan (GLB, Bab kinematika), jadi \(s = v\,t\). Lintasannya pergi \(d\) + pulang \(d\):
+                    <div class="math-block">\[2d = v\,t\]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    Atur sesuai yang dicari: \(v = 2d/t\) (kalibrasi), \(t = 2d/v\) (sensitivitas waktu detektor), atau \(d = vt/2\) (pengukuran jarak).
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box">
+                <strong>Syarat Berlaku:</strong> \(v\) harus sesuai medium tempat pulsa merambat: udara \(\approx 343\text{ m/s}\), air laut \(\approx 1560\text{ m/s}\) (sonar kapal), jaringan lunak \(\approx 1540\text{ m/s}\) (USG). Teknik serupa (gelombang seismik) dipakai untuk mempelajari struktur dalam Bumi.
+              </div>
+            </div>
+
+            <div class="card-checkpoint">
+              <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 2</span></div>
+              <div class="checkpoint-body">
+                <p>Sonar kapal menerima gema dari dasar laut setelah \(2{,}0\text{ s}\). Teman Anda menghitung kedalaman \(= 1560 \times 2{,}0 = 3120\text{ m}\). Di mana kesalahannya?</p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Jawaban:</strong> Lupa membagi dua. \(2{,}0\text{ s}\) adalah waktu pulang-pergi, sehingga kedalaman \(d = vt/2 = 1560 \times 2{,}0 / 2 = 1560\text{ m}\).</p>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 2: Sensitivitas Waktu Detektor Ultrasonik</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 15)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah sistem pendeteksi berbasis gelombang bunyi (sonar/sensor ultrasonik) mengukur jarak benda dengan prinsip pemantulan (echo). Kecepatan rambat bunyi di udara \(343\text{ m/s}\). Hitung waktu tempuh total pulsa (pergi-pulang) untuk objek berjarak (a) \(1{,}0\text{ m}\) dan (b) \(20\text{ m}\) dari sumber.
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Waktu yang dibaca detektor = waktu lintasan pulang-pergi \(2d\) dengan laju konstan \(v\): \(t = 2d/v\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Seperti diagram di atas: sensor → objek (\(d\)) → sensor (\(d\)). Karena \(t \propto d\), objek 20 kali lebih jauh memberi waktu tunda 20 kali lebih lama.</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    \[\text{(a)}\ t = \frac{2(1{,}0\text{ m})}{343\text{ m/s}} = 5{,}83\times10^{-3}\text{ s} \approx 5{,}8\text{ ms}\]
+                    \[\text{(b)}\ t = \frac{2(20\text{ m})}{343\text{ m/s}} = 0{,}117\text{ s} \approx 117\text{ ms}\]
+                    <em>Cek jebakan:</em> lupa faktor 2 menghasilkan 2,9 ms dan 58 ms (setengah dari yang benar).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Untuk objek 1 m, detektor harus mampu membedakan selang waktu orde milidetik; resolusi jarak 1 cm butuh resolusi waktu \(\Delta t = 2(0{,}01)/343 \approx 58\ \mu\text{s}\). Rasio (b)/(a) = 20 sesuai \(t \propto d\). ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Pengertian &amp; Konsep</span>
+                    <span class="qa-group-badge">Konsep</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini. Ajukan pertanyaan di chat untuk ditambahkan setelah disetujui.</p>
+                  </div>
+                </div>
+                <div class="qa-group is-kasus">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span>
+                    <span class="qa-group-badge">Kasus</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 5.2">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">Kapan memakai \(d\) dan kapan \(2d\)?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Pakai \(2d\) setiap kali waktu diukur dari <em>pemancaran sampai diterimanya pantulan</em> di tempat yang sama. Pakai \(d\) hanya jika sumber dan pendengar terpisah (mis. petir → pengamat).</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">INTUISI</span>
+                  <p class="cue-question">Mengapa ruang anekoik dilapisi baji busa?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Permukaan lunak, berpori, dan miring memantulkan bunyi berkali-kali ke celah baji sehingga energinya terserap menjadi panas. Hampir tidak ada gema yang kembali—kebalikan dari dinding keras pada eksperimen gema.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">APLIKASI</span>
+                  <p class="cue-question">Bagaimana USG mengubah gema menjadi gambar?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Transduser mengirim pulsa; tiap batas jaringan (dinding perut, organ, tulang belakang) memantulkan gema dengan waktu tunda dan kekuatan berbeda. Transduser digeser untuk membuat banyak jejak, lalu komputer menyusunnya menjadi gambar lengkap.</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Gema</span>
+              <span class="kw-pill">Pulang-Pergi 2d</span>
+              <span class="kw-pill">Sonar</span>
+              <span class="kw-pill">USG</span>
+            </div>
+          </aside>
+        </section>
+
+
+        <!-- ================================================================
+             SUBBAB 5.3
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-3" data-subbab="5.3 Intensitas, Desibel &amp; Proteksi Akustik">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">5.3</span>
+              <h2>Intensitas Bunyi, Skala Desibel &amp; Proteksi Akustik</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🔊 Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Telinga manusia adalah sensor dengan rentang dinamis luar biasa: kita masih sanggup mendengar desiran daun pada intensitas \(10^{-12}\text{ W/m}^2\) (<strong>ambang pendengaran</strong>, \(0\text{ dB}\)), dan tetap mampu membedakan suara pesawat jet di dekat kita pada \(1\text{ W/m}^2\) (\(120\text{ dB}\), ambang nyeri)—selisihnya <strong>satu triliun kali lipat</strong> (\(10^{12}\times\))! Di ekstrem bawah, ruang anekoik Microsoft mencatat \(-20\text{ dB}\), tepat di dekat batas bising tumbukan molekul udara (\(-23\text{ dB}\)).
+              </p>
+              <p>
+                Agar angka tidak penuh dengan nol, dan karena kepekaan telinga terhadap <strong>kuat bunyi (<em>loudness</em>)</strong> berjalan secara logaritmik—bukan linear—maka diciptakan skala <strong>desibel (dB)</strong>. Ingat bedanya: <strong><em>Pitch</em> (tinggi-rendah nada)</strong> ditentukan oleh <em>frekuensi \(f\)</em> (peluit berfrekuensi tinggi, drum berfrekuensi rendah), sedangkan <strong><em>Loudness</em> (kuat-lemah bunyi)</strong> ditentukan oleh <em>amplitudo getaran \(A\)</em> dan <em>intensitas \(I \propto A^2\)</em> (pukulan keras menghasilkan amplitudo lebih besar).
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Logaritma Desibel:</strong> Karena bekerja pada logaritma basis 10, <em>mengalikan</em> intensitas menghasilkan <em>penambahan</em> konstan dalam dB: intensitas \(\times 2\) hanya menambah \(+3\text{ dB}\) (nyaris tak terasa lebih keras), sedangkan intensitas \(\times 10\) menambah \(+10\text{ dB}\) (terdengar kira-kira dua kali lebih nyaring).
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Intensitas Gelombang &amp; Taraf Intensitas (Desibel)</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Hukum kuadrat terbalik \(I = P/(4\pi r^2)\) hanya berlaku untuk sumber titik yang memancar merata ke segala arah di <em>ruang terbuka bebas pantulan dan bebas serapan</em>. Selain itu, <strong>taraf intensitas (dB) TIDAK boleh dijumlahkan langsung</strong>: dua bunyi \(75\text{ dB}\) yang digabung bukan \(150\text{ dB}\) melainkan \(78\text{ dB}\)—selalu konversi atau jumlahkan \(I\)-nya dulu!
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[I = \frac{P}{A} = \frac{P}{4\pi r^2}\]</div>
+                  <p class="formula-caption">Intensitas = daya per satuan luas; untuk gelombang bola terbuka \(I \propto 1/r^2\).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[\beta = 10\log_{10}\!\left(\frac{I}{I_0}\right) \iff I = I_0\cdot 10^{\beta/10}\]</div>
+                  <p class="formula-caption">Taraf intensitas \(\beta\) dalam dB, dengan \(I_0 = 1{,}0\times 10^{-12}\text{ W/m}^2\).</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(I\) = intensitas bunyi (\(\text{W/m}^2\))</span>
+                <span class="symbol-chip">\(P\) = daya akustik sumber (\(\text{W}\))</span>
+                <span class="symbol-chip">\(A\) = luas permukaan yang ditembus (\(\text{m}^2\))</span>
+                <span class="symbol-chip">\(r\) = jarak dari sumber titik (\(\text{m}\))</span>
+                <span class="symbol-chip">\(\beta\) = taraf intensitas (\(\text{dB}\))</span>
+                <span class="symbol-chip">\(I_0 = 1{,}0\times10^{-12}\text{ W/m}^2\) (ambang dengar)</span>
+                <span class="symbol-chip">\(N\) = jumlah sumber identik tak-koheren</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Uji Kasus &amp; Aturan Mental Cepat:</strong> Cek \(I = I_0 \implies \beta = 10\log_{10}(1) = 0\text{ dB}\); \(I = 1\text{ W/m}^2 \implies \beta = 10\log_{10}(10^{12}) = 120\text{ dB}\). Hafalkan empat patokan cepat ini: \(I \times 2 \implies +3\text{ dB}\); \(I \times 10 \implies +10\text{ dB}\); jarak \(r \times 2 \implies -6\text{ dB}\); jarak \(r \times 10 \implies -20\text{ dB}\).
+              </div>
+              <div class="aside-box">
+                <strong>An Aside — Batas Aman Bising (Permenakertrans PER.13/MEN/X/2011) &amp; Proteksi Akustik:</strong> Karena energi bunyi berlipat dua setiap kenaikan \(+3\text{ dB}\), maka <strong>waktu paparan aman harian dibagi dua</strong> setiap naik \(3\text{ dB}\): \(85\text{ dB}\) maks <strong>8 jam/hari</strong>, \(88\text{ dB}\) = <strong>4 jam/hari</strong>, \(91\text{ dB}\) = <strong>2 jam/hari</strong>, \(100\text{ dB}\) = \(1{,}5\text{ menit}\), \(112\text{ dB}\) = \(73{,}2\text{ detik}\). Untuk meredamnya di lingkungan, <strong>proteksi akustik</strong> memakai bahan lunak &amp; berpori untuk menyerap gelombang, sedangkan <strong><em>noise barrier</em></strong> panel modular di tepi rel/tol memblokir bising jauh lebih efektif daripada dinding beton, kayu, atau logam polos.
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Skala Logaritmik Desibel, Penyebaran Bola &amp; Peredam Berpori</div>
+              <svg class="svg-diagram" viewBox="0 0 640 245" role="img" aria-label="Panel A skala desibel logaritmik dan batas aman 85 dB; Panel B gelombang bola 1 per r kuadrat serta panel proteksi akustik berpori">
+                <defs>
+                  <marker id="arw-43a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                  </marker>
+                  <marker id="arw-43b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Left Panel: dB Ladder -->
+                <rect x="10" y="10" width="305" height="225" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="22" y="30" font-size="11.5" font-weight="700" fill="#0f172a">A. Tangga Desibel (Logaritmik) &amp; Batas Aman</text>
+                <!-- scale bar -->
+                <rect x="26" y="46" width="16" height="58" fill="#fecdd3" stroke="#e11d48" />
+                <rect x="26" y="104" width="16" height="114" fill="#bbf7d0" stroke="#16a34a" />
+                <line x1="20" y1="104" x2="296" y2="104" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
+                <text x="48" y="57" font-size="10" font-weight="700" fill="#9f1239">140 dB — Pesawat jet (30 m) | I = 100</text>
+                <text x="48" y="75" font-size="10" font-weight="700" fill="#be123c">120 dB — Ambang nyeri / konser | I = 1</text>
+                <text x="48" y="95" font-size="10" font-weight="700" fill="#dc2626">85 dB — Batas aman 8 jam/hari (Permenaker)</text>
+                <text x="48" y="122" font-size="10" fill="#334155">75 dB — Penyedot debu / jalan ramai</text>
+                <text x="48" y="141" font-size="10" fill="#334155">60 dB — Percakapan normal (I = 10⁻⁶)</text>
+                <text x="48" y="160" font-size="10" fill="#334155">30 dB — Bisikan halus (I = 10⁻⁹)</text>
+                <text x="48" y="179" font-size="10" fill="#0f766e">0 dB — Ambang dengar (I₀ = 10⁻¹² W/m²)</text>
+                <text x="48" y="198" font-size="10" font-weight="700" fill="#64748b">-20 dB — Ruang anekoik Microsoft</text>
+                <text x="48" y="214" font-size="9.5" fill="#64748b">-23 dB — Tumbukan molekul udara</text>
+
+                <!-- Right Panel: 1/r^2 and porous barrier -->
+                <rect x="325" y="10" width="305" height="225" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="337" y="30" font-size="11.5" font-weight="700" fill="#0f172a">B. Hukum 1/r² (Terbuka) &amp; Proteksi Akustik</text>
+                <!-- point source cone -->
+                <circle cx="352" cy="88" r="5" fill="#e11d48" />
+                <text x="338" y="76" font-size="9.5" font-weight="700" fill="#e11d48">P</text>
+                <line x1="352" y1="88" x2="545" y2="50" stroke="#94a3b8" stroke-dasharray="3 3" />
+                <line x1="352" y1="88" x2="545" y2="126" stroke="#94a3b8" stroke-dasharray="3 3" />
+                <!-- surface at r -->
+                <rect x="422" y="71" width="16" height="34" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+                <text x="419" y="120" font-size="9.5" font-weight="700" fill="#0f766e">r: luas A₁</text>
+                <text x="415" y="64" font-size="9.5" font-weight="700" fill="#0f766e">I₁</text>
+                <!-- surface at 2r -->
+                <rect x="515" y="55" width="24" height="66" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+                <text x="498" y="135" font-size="9.5" font-weight="700" fill="#92400e">2r: luas 4A₁ → ¼ I₁ (−6 dB)</text>
+
+                <!-- Porous barrier box at bottom right -->
+                <line x1="337" y1="146" x2="618" y2="146" stroke="#cbd5e1" />
+                <text x="337" y="163" font-size="10.5" font-weight="700" fill="#0f172a">Panel Modular Penyerap Bising (Noise Barrier):</text>
+                <path d="M 346 186 Q 354 198 346 210 M 360 182 Q 370 198 360 214 M 374 178 Q 386 198 374 218" fill="none" stroke="#be123c" stroke-width="1.8" />
+                <line x1="388" y1="198" x2="412" y2="198" stroke="#be123c" stroke-width="2" marker-end="url(#arw-43a)" />
+                <rect x="418" y="172" width="14" height="52" fill="#fed7aa" stroke="#ea580c" stroke-dasharray="3 2" />
+                <rect x="432" y="172" width="12" height="52" fill="#fef08a" stroke="#ca8a04" />
+                <rect x="444" y="172" width="10" height="52" fill="#94a3b8" stroke="#475569" />
+                <text x="464" y="188" font-size="9.5" fill="#334155">Lapisan berpori menyerap</text>
+                <text x="464" y="201" font-size="9.5" fill="#334155">energi → getaran panas;</text>
+                <text x="464" y="214" font-size="9.5" font-weight="700" fill="#0f766e">transmisi ke balik dinding kecil</text>
+              </svg>
+              <figcaption>
+                (A) Kenaikan \(10\text{ dB}\) selalu berarti intensitas \(10\times\) lipat. Batas paparan aman \(85\text{ dB}\) (8 jam) menyusut separuh setiap \(+3\text{ dB}\). (B) Di ruang terbuka jarak \(2\times\) membuat luas permukaan bola \(4\times\), sehingga intensitas jatuh menjadi \(\frac{1}{4}\) (\(-6\text{ dB}\)). Di ruang tertutup atau di balik <em>noise barrier</em>, pantulan dan penyerapan bahan berpori mengubah distribusi ini.
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">🧬 Peta Turunan: Operasi Logaritma Desibel</div>
+              <div class="formula-tree">
+                <div class="tree-root">
+                  <span class="tree-badge">Definisi Induk</span>
+                  <div class="tree-root-math">\[\beta = 10\log_{10}\!\left(\frac{I}{I_0}\right)\]</div>
+                </div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">\(N\) Sumber Identik</span>
+                      <span class="branch-cond">tak koheren: \(I_{\text{tot}} = N I_1\)</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[\beta_N = \beta_1 + 10\log_{10} N\]</div>
+                        <p class="child-note">2 sumber identik: \(+3{,}01\text{ dB}\); 10 sumber: \(+10\text{ dB}\).</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head">
+                      <span class="branch-title">Perubahan Jarak</span>
+                      <span class="branch-cond">ruang terbuka: \(I \propto 1/r^2\)</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[\beta_2 = \beta_1 - 20\log_{10}\!\left(\frac{r_2}{r_1}\right)\]</div>
+                        <p class="child-note">Jarak \(10\times\) lebih jauh → turun tepat \(20\text{ dB}\).</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head">
+                      <span class="branch-title">Balikkan dB → \(I\)</span>
+                      <span class="branch-cond">mencari intensitas (\(\text{W/m}^2\))</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[I = I_0\cdot 10^{\beta/10}\]</div>
+                        <p class="child-note">Selisih dua taraf \(\Delta\beta = 10\log_{10}(I_2/I_1)\).</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    Gabungan \(N\) sumber identik menjumlahkan intensitasnya (\(I_{\text{tot}} = N I_1\)). Pecah perkalian di dalam logaritma menjadi penjumlahan:
+                    <div class="math-block">\[\beta_N = 10\log_{10}\!\left(\frac{N I_1}{I_0}\right) = 10\log_{10}\!\left(\frac{I_1}{I_0}\right) + 10\log_{10} N = \beta_1 + 10\log_{10} N\]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    Untuk perubahan jarak dengan daya sumber \(P\) tetap, \(I_2/I_1 = (r_1/r_2)^2\), sehingga:
+                    <div class="math-block">\[\beta_2 - \beta_1 = 10\log_{10}\!\left(\frac{I_2}{I_1}\right) = 10\log_{10}\!\left(\frac{r_1}{r_2}\right)^2 = -20\log_{10}\!\left(\frac{r_2}{r_1}\right)\]</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box">
+                <strong>Syarat Berlaku:</strong> Penjumlahan \(I_{\text{tot}} = I_1 + I_2\) berlaku untuk sumber-sumber <em>inkohoren</em> (seperti beberapa alat musik atau mesin). Jika dua pengeras suara memancarkan gelombang koheren sefase (Subbab 5.6), amplitudonya yang dijumlahkan terlebih dahulu.
+              </div>
+            </div>
+
+            <div class="card-checkpoint">
+              <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 3</span></div>
+              <div class="checkpoint-body">
+                <p>Di sudut jalan yang ramai, tingkat kebisingan mencapai \(75\text{ dB}\) (Slide 20). Berapakah intensitas bunyi \(I\) di tempat tersebut?</p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Jawaban:</strong> Gunakan \(I = I_0\cdot 10^{\beta/10} = (1{,}0\times 10^{-12})\cdot 10^{7{,}5} = 10^{-12}\cdot 10^7 \cdot \sqrt{10} \approx 3{,}16\times 10^{-5}\text{ W/m}^2\). Masuk akal karena berada tepat di tengah antara \(70\text{ dB}\) (\(10^{-5}\)) dan \(80\text{ dB}\) (\(10^{-4}\)).</p>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 3: Kebisingan Pabrik &amp; Konser Musik (Bertingkat)</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 21 &amp; Slide 22 Resitasi)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  <strong>(a)</strong> Sebuah pabrik penggilingan beras menghasilkan suara mesin berintensitas \(2{,}0\times 10^{-6}\text{ W/m}^2\). Hitung taraf intensitasnya (dB) dan tentukan apakah masih dalam batas aman kerja \(85\text{ dB}\).<br />
+                  <strong>(b)</strong> Pada konser musik terbuka, penonton dekat panggung mengukur \(\beta_1 = 90\text{ dB}\); tentukan intensitas \(I_1\).<br />
+                  <strong>(c)</strong> Penonton lain di area jauh menerima \(I_2 = 4\times 10^{-6}\text{ W/m}^2\); berapa kali lebih besar intensitas bunyi di dekat panggung dibanding di area jauh?
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Gunakan hubungan dua arah logaritmik–eksponensial: \(\beta = 10\log_{10}(I/I_0)\) untuk mengubah \(I \to \text{dB}\), dan \(I = I_0\cdot 10^{\beta/10}\) untuk mengubah \(\text{dB} \to I\), lalu bandingkan intensitas dalam skala linear (bukan dB-nya).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Pada (a), \(2\times10^{-6}\) berada antara \(10^{-6}\) (\(60\text{ dB}\)) dan \(10^{-5}\) (\(70\text{ dB}\)), pasti di sekitar \(63\text{ dB}\). Pada (b)–(c), \(90\text{ dB}\) berarti \(9\) orde di atas \(I_0 = 10^{-12}\), sehingga jauh lebih besar daripada \(4\times 10^{-6}\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(a)</strong> \(\beta = 10\log_{10}\!\left(\frac{2{,}0\times 10^{-6}}{1{,}0\times 10^{-12}}\right) = 10\log_{10}(2{,}0\times 10^6) = 10(6 + 0{,}301) = 63{,}0\text{ dB}\). Karena \(63{,}0\text{ dB} \lt 85\text{ dB}\), suara mesin tersebut <strong>masih dalam batas aman</strong>.<br />
+                    <strong>(b)</strong> \(I_1 = (1{,}0\times 10^{-12}\text{ W/m}^2)\cdot 10^{90/10} = 1{,}0\times 10^{-3}\text{ W/m}^2\).<br />
+                    <strong>(c)</strong> Rasio intensitas: \(\frac{I_1}{I_2} = \frac{1{,}0\times 10^{-3}}{4\times 10^{-6}} = \frac{1000}{4} = \mathbf{250\text{ kali}}\).<br />
+                    <em>Cek jebakan:</em> pada (c) jangan menghitung \(\beta_1/\beta_2 = 90/66 \approx 1{,}36\)! Perbandingan keras-pelan secara fisis membandingkan intensitas \(I_1/I_2\) (di mana \(\beta_2 = 10\log_{10}(4\times 10^6) \approx 66{,}0\text{ dB}\), selisih \(24\text{ dB} \implies 10^{2{,}4} \approx 251 \approx 250\times\)).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Selisih \(24\text{ dB}\) tampak "kecil", padahal energinya \(250\times\) lipat lebih besar. Di \(90\text{ dB}\), menurut tabel Permenakertrans, pekerja tidak boleh terpapar berjam-jam tanpa pelindung telinga. ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 4: Gabungan Pemain Terompet &amp; Deru Pesawat Jet</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 66 Tugas 1 &amp; 2)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  <strong>(a) Pemain terompet:</strong> Seorang pemain terompet bermain pada tingkat suara \(75\text{ dB}\). Tiga pemain terompet lain yang sama kerasnya bergabung. Hitung tingkat suara yang baru!<br />
+                  <strong>(b) Deru pesawat:</strong> Tingkat suara terukur \(30\text{ m}\) dari pesawat jet adalah \(140\text{ dB}\). Perkirakan tingkat suara pada jarak \(300\text{ m}\) (abaikan pantulan dari tanah).
+                </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 120" class="svg-diagram" role="img" aria-label="Skema kiri 1 terompet 75 dB ditambah 3 terompet menjadi N=4; kanan pesawat jet 140 dB pada r1=30 m menjauh ke r2=300 m">
+                    <defs>
+                      <marker id="arw-ex4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                      </marker>
+                    </defs>
+                    <rect x="8" y="8" width="246" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="131" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">(a) 1 + 3 Terompet = 4 Sumber</text>
+                    <circle cx="55" cy="60" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+                    <text x="55" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">75 dB</text>
+                    <text x="84" y="64" font-size="13" font-weight="800" fill="#475569">+</text>
+                    <circle cx="114" cy="60" r="11" fill="#fde68a" stroke="#d97706" />
+                    <circle cx="140" cy="60" r="11" fill="#fde68a" stroke="#d97706" />
+                    <circle cx="166" cy="60" r="11" fill="#fde68a" stroke="#d97706" />
+                    <text x="190" y="64" font-size="12" font-weight="700" fill="#0f766e">→ N=4</text>
+                    <text x="131" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">I_tot = 4 × I₁ (bukan 4 × 75 dB!)</text>
+
+                    <rect x="266" y="8" width="266" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="399" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">(b) Penyebaran Bola Pesawat Jet</text>
+                    <circle cx="294" cy="62" r="8" fill="#e11d48" />
+                    <text x="294" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e11d48">Jet</text>
+                    <line x1="302" y1="62" x2="495" y2="62" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arw-ex4)" />
+                    <circle cx="352" cy="62" r="4" fill="#0f766e" />
+                    <text x="352" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">r₁ = 30 m</text>
+                    <text x="352" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">140 dB</text>
+                    <circle cx="485" cy="62" r="4" fill="#0369a1" />
+                    <text x="485" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">r₂ = 300 m</text>
+                    <text x="485" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">? dB (r × 10)</text>
+                  </svg>
+                  <figcaption>Pada (a) intensitas dikalikan \(N = 4\) (1 awal + 3 bergabung); pada (b) jarak naik \(10\times\) sehingga intensitas turun \(100\times\).</figcaption>
+                </figure>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Untuk beberapa sumber identik, \(\beta_N = \beta_1 + 10\log_{10} N\). Untuk jarak berbeda di ruang terbuka, \(\beta_2 = \beta_1 - 20\log_{10}(r_2/r_1)\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Pada (a), mula-mula ada 1 orang lalu 3 lagi bergabung → total \(N = 4\) orang! Menggandakan jumlah sumber dua kali berturut-turut (\(1 \to 2 \to 4\)) menambah \(+3\text{ dB} + 3\text{ dB} = +6\text{ dB}\). Pada (b), jarak berubah \(30\text{ m} \to 300\text{ m}\) (\(10\times\)), sehingga intensitas turun \(10^2 = 100\times\) atau \(-20\text{ dB}\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(a)</strong> \(\beta_4 = 75 + 10\log_{10}(4) = 75 + 10(0{,}602) \approx \mathbf{81{,}0\text{ dB}}\).<br />
+                    <strong>(b)</strong> \(\beta_2 = 140 - 20\log_{10}\!\left(\frac{300}{30}\right) = 140 - 20\log_{10}(10) = 140 - 20 = \mathbf{120\text{ dB}}\).<br />
+                    <em>Cek jebakan:</em> kesalahan klasik di soal (a) adalah memakai \(N=3\) (lupa menghitung pemain pertama) sehingga dapat \(79{,}8\text{ dB}\). Perhatikan redaksi: "Seorang terompet bermain... Tiga pemain bergabung."
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Empat terompet bersama baru naik \(6\text{ dB}\) (belum sampai dua kali lipat nyaringnya). Sementara pada \(300\text{ m}\) dari jet, \(120\text{ dB}\) masih tepat di ambang rasa sakit telinga—wajar petugas bandara wajib memakai <em>earmuff</em>. ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Pengertian &amp; Konsep</span>
+                    <span class="qa-group-badge">Konsep</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini. Ajukan pertanyaan di chat untuk ditambahkan setelah disetujui.</p>
+                  </div>
+                </div>
+                <div class="qa-group is-kasus">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span>
+                    <span class="qa-group-badge">Kasus</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 5.3">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Mengapa bisa ada nilai desibel negatif seperti \(-20\text{ dB}\)?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>\(0\text{ dB}\) bukan berarti "energi bunyi nol", melainkan <em>intensitas acuan</em> \(I_0 = 10^{-12}\text{ W/m}^2\) (rata-rata ambang dengar manusia). Bunyi yang lebih lemah daripada \(I_0\) (seperti di ruang anekoik Microsoft) menghasilkan \(\log_{10}(I/I_0) \lt 0\), sehingga \(\beta\) negatif.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">Jika 1 mesin bersuara \(70\text{ dB}\), apakah 2 mesin identik menjadi \(140\text{ dB}\)?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Tidak! \(140\text{ dB}\) setara pesawat jet (intensitas \(10^7\) kali lipat!). Dua mesin hanya menggandakan intensitas (\(\times 2\)), sehingga naik \(10\log_{10} 2 \approx +3\text{ dB}\) menjadi \(73\text{ dB}\).</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">INTUISI</span>
+                  <p class="cue-question">Mengapa di dalam ruangan suara berkurang lebih lambat dari \(1/r^2\)?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena dinding, lantai, dan langit-langit memantulkan gelombang bunyi kembali ke pendengar, menambah energi di titik jauh. Di sisi lain, udara juga menyerap frekuensi tinggi lebih kuat di jarak jauh.</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Intensitas W/m²</span>
+              <span class="kw-pill">Desibel (dB)</span>
+              <span class="kw-pill">Hukum 1/r²</span>
+              <span class="kw-pill">Batas 85 dB</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 5.4
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-4" data-subbab="5.4 Sumber Bunyi: Dawai, Pipa Organa &amp; Timbre">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num is-emerald">5.4</span>
+              <h2>Sumber Bunyi: Dawai Bergetar, Pipa Organa &amp; Timbre</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🎸 Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Semua alat musik—gitar, biola, piano, suling, klarinet, maupun pipa organa—bekerja dengan cara yang sama: menjebak gelombang di antara dua batas sehingga hanya <strong>gelombang berdiri</strong> tertentu yang bertahan dan menggetarkan udara di sekitarnya. Pada gitar, menekan fret memperpendek panjang senar efektif \(L\) sehingga nada dasarnya naik; pada piano, senar nada rendah di sisi kiri jauh lebih panjang dan lebih tebal daripada senar nada tinggi; sementara pada alat tiup, yang bergetar adalah <strong>kolom udara</strong> di dalam tabung.
+              </p>
+              <p>
+                Lalu mengapa terompet dan suling yang memainkan nada sama (\(440\text{ Hz}\)) tetap terdengar berbeda? Jawabannya adalah <strong>kualitas bunyi (<em>timbre</em>)</strong> dari <strong>superposisi nada atas (<em>overtones</em>)</strong>. Garpu tala bergetar hampir seperti sinus murni satu frekuensi; sebaliknya suling, klarinet, piano, biola, dan suara manusia bergetar sebagai gabungan nada dasar \(f_1\) plus kelipatan-kelipatannya (\(2f_1, 3f_1, \dots\)) dengan perbandingan amplitudo yang unik—membentuk "sidik jari" gelombang masing-masing instrumen.
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Syarat Batas:</strong> Jenis ujung menentukan pola gelombang berdiri. <strong>Ujung terikat/tertutup</strong> memaksa molekul udara atau tali diam di tempat → <em>simpul (node) simpangan</em>. <strong>Ujung terbuka</strong> membiarkan udara bebas bergerak masuk-keluar → <em>perut (antinode) simpangan</em> (dan <em>simpul tekanan</em> karena tekanannya tertahan sama dengan udara luar).
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Frekuensi Dawai, Pipa Terbuka &amp; Pipa Tertutup</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Jangan tertukar antara <strong>simpangan udara</strong> dan <strong>variasi tekanan</strong> (keduanya bertukar peran simpul ↔ perut di tiap ujung!). Selain itu, berhati-hatilah membedakan istilah <strong>harmonik</strong> vs <strong>nada atas (<em>overtone</em>)</strong>: pada pipa tertutup, nada dasar = harmonik ke-1, sedangkan <em>nada atas ke-1</em> sudah merupakan <strong>harmonik ke-3</strong> (\(3f_1\))!
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[f_n = n\frac{v_{\text{dawai}}}{2L} = n f_1 \quad (n = 1,2,3,\dots), \qquad v_{\text{dawai}} = \sqrt{\frac{F_T}{\mu}}\]</div>
+                  <p class="formula-caption">Dawai terikat kedua ujung &amp; pipa organa terbuka kedua ujung (pakai \(v\) bunyi di udara).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[f_n = n\frac{v}{4L} = n f_1 \quad (n = 1, 3, 5, \dots \text{ ganjil saja!})\]</div>
+                  <p class="formula-caption">Pipa organa tertutup satu ujung: nada dasarnya setengah pipa terbuka (\(1\text{ oktaf}\) lebih rendah).</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(L\) = panjang efektif dawai / kolom udara (\(\text{m}\))</span>
+                <span class="symbol-chip">\(F_T\) = tegangan tali/senar (\(\text{N}\))</span>
+                <span class="symbol-chip">\(\mu\) = massa per satuan panjang senar (\(\text{kg/m}\))</span>
+                <span class="symbol-chip">\(n\) = bilangan harmonik</span>
+                <span class="symbol-chip">\(f_1\) = frekuensi dasar / fundamental (\(\text{Hz}\))</span>
+                <span class="symbol-chip">\(f_n\) = frekuensi harmonik ke-\(n\) (\(\text{Hz}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Cek Cepat Pengubah Nada (Slide Gitar &amp; Piano):</strong> Memperpendek \(L\) → \(f\) naik; mengencangkan senar (\(F_T\) naik) → \(v_{\text{dawai}}\) naik → \(f\) naik; memakai senar lebih tebal/rapat (\(\mu\) besar) → \(v_{\text{dawai}}\) turun → \(f\) turun (nada bas). Untuk pipa dengan panjang \(L\) sama, menutup satu ujung membuat \(f_1\) menjadi tepat \(\frac{1}{2}\)-nya!
+              </div>
+              <div class="aside-box">
+                <strong>An Aside — Mengapa Klarinet &amp; Suling Berbeda Warna Suaranya?</strong> Suling bertindak mirip pipa terbuka sehingga mengandung semua harmonik (\(f_1, 2f_1, 3f_1, 4f_1, \dots\)). Klarinet bagian corongnya bertindak seperti ujung tertutup, sehingga spektrum frekuensinya (lihat Slide 29) didominasi kuat oleh harmonik-harmonik ganjil—membuat suara klarinet terdengar "berongga" dan khas!
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Gelombang Berdiri Pipa Terbuka vs Pipa Tertutup</div>
+              <svg class="svg-diagram" viewBox="0 0 640 265" role="img" aria-label="Perbandingan 3 mode pertama pipa organa terbuka di kedua ujung dan pipa tertutup di satu ujung beserta simpangan dan tekanan udara">
+                <defs>
+                  <marker id="arw-44" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Left: Open at both ends -->
+                <rect x="10" y="10" width="305" height="245" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="24" y="30" font-size="11.5" font-weight="700" fill="#0f172a">A. Pipa Terbuka Kedua Ujung (Simpangan)</text>
+                <!-- Mode 1 -->
+                <line x1="30" y1="54" x2="180" y2="54" stroke="#0284c7" stroke-width="3" />
+                <line x1="30" y1="88" x2="180" y2="88" stroke="#0284c7" stroke-width="3" />
+                <path d="M 30 56 Q 105 86 180 56" fill="none" stroke="#be123c" stroke-width="2" />
+                <path d="M 30 86 Q 105 56 180 86" fill="none" stroke="#be123c" stroke-width="2" />
+                <circle cx="105" cy="71" r="3" fill="#0f172a" />
+                <text x="19" y="75" font-size="9" font-weight="700" fill="#be123c">A</text>
+                <text x="184" y="75" font-size="9" font-weight="700" fill="#be123c">A</text>
+                <text x="101" y="64" font-size="9" font-weight="700" fill="#0f172a">N</text>
+                <text x="196" y="67" font-size="9.5" font-weight="700" fill="#0f766e">n=1 (Dasar)</text>
+                <text x="196" y="80" font-size="9.5" fill="#334155">L = ½λ₁ → f₁ = v/2L</text>
+
+                <!-- Mode 2 -->
+                <line x1="30" y1="116" x2="180" y2="116" stroke="#0284c7" stroke-width="3" />
+                <line x1="30" y1="150" x2="180" y2="150" stroke="#0284c7" stroke-width="3" />
+                <path d="M 30 118 Q 67 148 105 133 Q 143 118 180 148" fill="none" stroke="#be123c" stroke-width="2" />
+                <path d="M 30 148 Q 67 118 105 133 Q 143 148 180 118" fill="none" stroke="#be123c" stroke-width="2" />
+                <text x="196" y="130" font-size="9.5" font-weight="700" fill="#0f766e">n=2 (Overtone 1)</text>
+                <text x="196" y="143" font-size="9.5" fill="#334155">L = λ₂ → f₂ = 2f₁</text>
+
+                <!-- Mode 3 -->
+                <line x1="30" y1="178" x2="180" y2="178" stroke="#0284c7" stroke-width="3" />
+                <line x1="30" y1="212" x2="180" y2="212" stroke="#0284c7" stroke-width="3" />
+                <path d="M 30 180 Q 55 210 80 195 Q 105 180 130 195 Q 155 210 180 180" fill="none" stroke="#be123c" stroke-width="2" />
+                <path d="M 30 210 Q 55 180 80 195 Q 105 210 130 195 Q 155 180 180 210" fill="none" stroke="#be123c" stroke-width="2" />
+                <text x="196" y="192" font-size="9.5" font-weight="700" fill="#0f766e">n=3 (Overtone 2)</text>
+                <text x="196" y="205" font-size="9.5" fill="#334155">L = ³⁄₂λ₃ → f₃ = 3f₁</text>
+                <text x="24" y="240" font-size="9.5" fill="#475569">Ujung terbuka: udara bebas gerak (A simpangan, N tekanan)</text>
+
+                <!-- Right: Closed at one end -->
+                <rect x="325" y="10" width="305" height="245" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="339" y="30" font-size="11.5" font-weight="700" fill="#0f172a">B. Pipa Tertutup Satu Ujung (Simpangan)</text>
+                <!-- Mode 1 (n=1) -->
+                <path d="M 345 54 L 495 54 L 495 88 L 345 88" fill="none" stroke="#0284c7" stroke-width="3" />
+                <path d="M 345 56 Q 420 71 495 71" fill="none" stroke="#7c3aed" stroke-width="2" />
+                <path d="M 345 86 Q 420 71 495 71" fill="none" stroke="#7c3aed" stroke-width="2" />
+                <text x="334" y="75" font-size="9" font-weight="700" fill="#7c3aed">A</text>
+                <text x="499" y="75" font-size="9" font-weight="700" fill="#0f172a">N</text>
+                <text x="512" y="67" font-size="9.5" font-weight="700" fill="#7c3aed">n=1 (Dasar)</text>
+                <text x="512" y="80" font-size="9.5" fill="#334155">L = ¼λ₁ → f₁ = v/4L</text>
+
+                <!-- Mode 2 (n=3) -->
+                <path d="M 345 116 L 495 116 L 495 150 L 345 150" fill="none" stroke="#0284c7" stroke-width="3" />
+                <path d="M 345 118 Q 395 148 445 133 Q 470 124 495 133" fill="none" stroke="#7c3aed" stroke-width="2" />
+                <path d="M 345 148 Q 395 118 445 133 Q 470 142 495 133" fill="none" stroke="#7c3aed" stroke-width="2" />
+                <text x="512" y="130" font-size="9.5" font-weight="700" fill="#7c3aed">n=3 (Overtone 1)</text>
+                <text x="512" y="143" font-size="9.5" fill="#334155">L = ¾λ₃ → f₃ = 3f₁</text>
+
+                <!-- Mode 3 (n=5) -->
+                <path d="M 345 178 L 495 178 L 495 212 L 345 212" fill="none" stroke="#0284c7" stroke-width="3" />
+                <path d="M 345 180 Q 375 210 405 195 Q 435 180 465 195 Q 480 202 495 195" fill="none" stroke="#7c3aed" stroke-width="2" />
+                <path d="M 345 210 Q 375 180 405 195 Q 435 210 465 195 Q 480 188 495 195" fill="none" stroke="#7c3aed" stroke-width="2" />
+                <text x="512" y="192" font-size="9.5" font-weight="700" fill="#7c3aed">n=5 (Overtone 2)</text>
+                <text x="512" y="205" font-size="9.5" fill="#334155">L = ⁵⁄₄λ₅ → f₅ = 5f₁</text>
+                <text x="339" y="240" font-size="9.5" fill="#be123c" font-weight="700">Hanya harmonik ganjil (1, 3, 5, 7, ...)</text>
+              </svg>
+              <figcaption>
+                Kurva merah/ungu melukiskan amplitudo perpindahan molekul udara: selalu perut (A) di mulut terbuka dan simpul (N) di dinding tertutup. Untuk variasi tekanan udara, posisi A dan N tepat bertukar tempat.
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">🧬 Peta Turunan: Dari Syarat Batas ke Deret Harmonik</div>
+              <div class="formula-tree">
+                <div class="tree-root">
+                  <span class="tree-badge">Relasi Induk Gelombang Berdiri</span>
+                  <div class="tree-root-math">\[f_n = \frac{v}{\lambda_n}\]</div>
+                </div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">Dawai Terikat Kedua Ujung</span>
+                      <span class="branch-cond">N — ... — N</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[\lambda_n = \frac{2L}{n}, \quad f_n = n\frac{\sqrt{F_T/\mu}}{2L}\]</div>
+                        <p class="child-note">Semua \(n = 1,2,3,\dots\); \(v\) milik tali.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head">
+                      <span class="branch-title">Pipa Terbuka Kedua Ujung</span>
+                      <span class="branch-cond">A — ... — A</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[\lambda_n = \frac{2L}{n}, \quad f_n = n\frac{v}{2L}\]</div>
+                        <p class="child-note">Overtone ke-1,2,3 = \(2f_1, 3f_1, 4f_1\).</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-rose">
+                    <div class="branch-head">
+                      <span class="branch-title">Pipa Tertutup Satu Ujung</span>
+                      <span class="branch-cond">A — ... — N</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[\lambda_n = \frac{4L}{n}, \quad f_n = n\frac{v}{4L}\]</div>
+                        <p class="child-note">\(n\) ganjil; Overtone ke-1,2,3 = \(3f_1, 5f_1, 7f_1\).</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="condition-box">
+                <strong>Mengapa Harmonik Genap Hilang pada Pipa Tertutup?</strong> Jarak simpul ke perut berdekatan adalah \(\frac{1}{4}\lambda\), dan tiap tambahan simpul–perut menambah \(\frac{1}{2}\lambda = \frac{2}{4}\lambda\). Maka panjang tabung hanya boleh \(L = \frac{1}{4}\lambda, \frac{3}{4}\lambda, \frac{5}{4}\lambda, \dots = n\frac{\lambda_n}{4}\) dengan \(n\) ganjil.
+              </div>
+            </div>
+
+            <div class="card-checkpoint">
+              <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 4</span></div>
+              <div class="checkpoint-body">
+                <p>Sebuah seruling (<em>flute</em>, pipa terbuka kedua ujung) dirancang memainkan nada C tengah (\(262\text{ Hz}\)) sebagai frekuensi dasar ketika semua lubang tertutup (Slide 66 Tugas 3). Kira-kira berapakah jarak \(L\) dari corong ke ujung seruling pada suhu \(20^\circ\text{C}\) (\(v = 343\text{ m/s}\))?</p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Jawaban:</strong> Pakai pipa terbuka: \(f_1 = \frac{v}{2L} \implies L = \frac{v}{2f_1} = \frac{343}{2(262)} = \frac{343}{524} \approx \mathbf{0{,}655\text{ m} = 65{,}5\text{ cm}}\). Panjang seruling asli sekitar \(66\text{ cm}\) (hanya perkiraan karena perut udara berada sedikit di luar lubang tiup).</p>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 5: Senar Biola &amp; Gelombang Bunyi di Udara (Bertingkat)</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 30) &amp; Giancoli Bab 12</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah senar biola sepanjang \(L = 0{,}32\text{ m}\) disetel untuk memainkan nada A di atas C tengah pada frekuensi \(440\text{ Hz}\). Tentukan:<br />
+                  <strong>(a)</strong> panjang gelombang getaran dawai dasar,<br />
+                  <strong>(b)</strong> frekuensi dan panjang gelombang bunyi yang dihasilkan di udara (\(v = 343\text{ m/s}\)), dan<br />
+                  <strong>(c)</strong> mengapa panjang gelombang di dawai berbeda dengan panjang gelombang bunyi di udara?
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Getaran dawai memaksa badan biola dan udara bergetar pada <strong>frekuensi yang sama</strong> (\(440\text{ Hz}\)), tetapi <strong>kecepatan rambatnya berbeda</strong> di dawai dan di udara—sehingga \(\lambda = v/f\) ikut berbeda.</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Untuk dawai terikat kedua ujung pada nada dasar (\(n=1\)), panjang senar \(L\) hanya menampung setengah panjang gelombang (\(\frac{1}{2}\lambda_{\text{dawai}}\)). Di udara, gelombang merambat keluar dari kotak resonansi dengan kecepatan bunyi di udara \(343\text{ m/s}\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(a)</strong> Panjang gelombang pada dawai: \(\lambda_{\text{dawai}} = 2L = 2(0{,}32\text{ m}) = \mathbf{0{,}64\text{ m}}\).<br />
+                    <strong>(b)</strong> Frekuensi bunyi di udara \(f = \mathbf{440\text{ Hz}}\); panjang gelombang bunyi di udara:
+                    \[\lambda_{\text{udara}} = \frac{v_{\text{udara}}}{f} = \frac{343\text{ m/s}}{440\text{ Hz}} \approx \mathbf{0{,}780\text{ m}}\]
+                    <strong>(c)</strong> Kecepatan rambat gelombang pada dawai hanya \(v_{\text{dawai}} = \lambda_{\text{dawai}} f = 0{,}64 \times 440 = 281{,}6\text{ m/s}\), lebih lambat daripada bunyi di udara (\(343\text{ m/s}\)). Karena \(\lambda = v/f\) dan \(f\) sama, \(\lambda_{\text{udara}} \gt \lambda_{\text{dawai}}\).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Senar \(32\text{ cm}\) bisa menghasilkan gelombang bunyi \(78\text{ cm}\) karena udara menghantarkan usikan lebih cepat dari senar itu sendiri—dan badan kayu biola berperan penting memperkuat radiasi bunyinya lewat resonansi. ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 6: Pipa Organa Terbuka vs Tertutup</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 31)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah pipa organa memiliki panjang \(L = 26\text{ cm}\) dan berada pada suhu \(20^\circ\text{C}\) (anggap \(v = 343\text{ m/s}\)).<br />
+                  <strong>(1)</strong> Jika kedua ujung pipa terbuka, tentukan frekuensi dasar dan tiga nada atas (<em>overtone</em>) pertama.<br />
+                  <strong>(2)</strong> Jika salah satu ujung pipa tertutup, tentukan frekuensi dasar dan tiga nada atas (<em>overtone</em>) pertama.
+                </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 112" class="svg-diagram" role="img" aria-label="Pipa organa 26 cm terbuka kedua ujung versus tertutup satu ujung dengan rasio harmonik yang berbeda">
+                    <rect x="8" y="8" width="256" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="136" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">(1) Terbuka (L = 0,26 m)</text>
+                    <line x1="46" y1="42" x2="226" y2="42" stroke="#0284c7" stroke-width="2.5" />
+                    <line x1="46" y1="68" x2="226" y2="68" stroke="#0284c7" stroke-width="2.5" />
+                    <path d="M 46 44 Q 136 66 226 44" fill="none" stroke="#be123c" stroke-width="1.8" />
+                    <path d="M 46 66 Q 136 44 226 66" fill="none" stroke="#be123c" stroke-width="1.8" />
+                    <text x="136" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Harmonik: 1f₁, 2f₁, 3f₁, 4f₁</text>
+
+                    <rect x="276" y="8" width="256" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="404" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">(2) Tertutup 1 Ujung (L = 0,26 m)</text>
+                    <path d="M 314 42 L 494 42 L 494 68 L 314 68" fill="none" stroke="#0284c7" stroke-width="2.5" />
+                    <path d="M 314 44 Q 404 55 494 55" fill="none" stroke="#7c3aed" stroke-width="1.8" />
+                    <path d="M 314 66 Q 404 55 494 55" fill="none" stroke="#7c3aed" stroke-width="1.8" />
+                    <text x="404" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">Hanya Ganjil: 1f₁', 3f₁', 5f₁', 7f₁'</text>
+                  </svg>
+                  <figcaption>Panjang \(L = 0{,}26\text{ m}\) sama, tetapi syarat batas berbeda menggandakan \(\lambda_1\) pipa tertutup menjadi \(4L\).</figcaption>
+                </figure>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Pipa terbuka memakai pembagi \(2L\) dan berisi seluruh kelipatan (\(1, 2, 3, 4\)), sedangkan pipa tertutup memakai pembagi \(4L\) dan hanya berisi kelipatan ganjil (\(1, 3, 5, 7\)).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Ubah \(L = 26\text{ cm} = 0{,}26\text{ m}\) ke meter terlebih dulu. Karena \(f_1(\text{tertutup}) = \frac{v}{4L} = \frac{1}{2}f_1(\text{terbuka})\), cukup hitung dasar masing-masing lalu kalikan indeks harmoniknya.</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(1) Kedua ujung terbuka:</strong>
+                    \[f_1 = \frac{v}{2L} = \frac{343}{2(0{,}26)} = \frac{343}{0{,}52} = 659{,}6 \approx \mathbf{660\text{ Hz}}\]
+                    Tiga overtone pertama (\(n = 2, 3, 4\)): \(f_2 = 2(659{,}6) \approx \mathbf{1319\text{ Hz}}\), \(f_3 = 3(659{,}6) \approx \mathbf{1979\text{ Hz}}\), \(f_4 = 4(659{,}6) \approx \mathbf{2638\text{ Hz}}\) (atau dengan pembulatan \(660\text{ Hz}\): \(1320, 1980, 2640\text{ Hz}\)).<br />
+                    <strong>(2) Satu ujung tertutup:</strong>
+                    \[f_1' = \frac{v}{4L} = \frac{343}{4(0{,}26)} = \frac{343}{1{,}04} = 329{,}8 \approx \mathbf{330\text{ Hz}}\]
+                    Tiga overtone pertama (\(n = 3, 5, 7\)): \(f_3' = 3(329{,}8) \approx \mathbf{989\text{ Hz}}\), \(f_5' = 5(329{,}8) \approx \mathbf{1649\text{ Hz}}\), \(f_7' = 7(329{,}8) \approx \mathbf{2309\text{ Hz}}\) (dengan \(330\text{ Hz}\): \(990, 1650, 2310\text{ Hz}\)).<br />
+                    <em>Cek jebakan:</em> pada pipa tertutup, jangan mengalikan \(f_1'\) dengan \(2, 3, 4\)! Overtone ke-1 = \(3f_1'\), ke-2 = \(5f_1'\), ke-3 = \(7f_1'\).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Menutup satu ujung pipa sepanjang \(26\text{ cm}\) menurunkan nada dasarnya dari \(660\text{ Hz}\) ke \(330\text{ Hz}\) (tepat 1 oktaf lebih rendah)—itu sebabnya instrumen tiup tertutup bisa dibuat lebih pendek untuk nada rendah yang sama. ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Pengertian &amp; Konsep</span>
+                    <span class="qa-group-badge">Konsep</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini. Ajukan pertanyaan di chat untuk ditambahkan setelah disetujui.</p>
+                  </div>
+                </div>
+                <div class="qa-group is-kasus">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span>
+                    <span class="qa-group-badge">Kasus</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 5.4">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">Apa bedanya "harmonik ke-3" dan "nada atas (overtone) ke-3" pada pipa tertutup?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Harmonik ke-3 adalah \(3f_1\) (nada atas ke-1!). Sedangkan <em>nada atas ke-3</em> pada pipa tertutup adalah frekuensi ketiga di atas nada dasar, yakni \(7f_1\) (harmonik ke-7), karena harmonik genap tidak muncul.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Mengapa di ujung pipa terbuka terdapat "simpul tekanan" sekaligus "perut simpangan"?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena ujung terbuka langsung bertemu udara luar bertekanan tetap (\(1\text{ atm}\)), variasi tekanan \(\Delta p\) selalu nol di ujung (simpul tekanan). Justru karena mudah keluar-masuk tanpa tertahan dinding, molekul di mulut pipa berayun paling jauh (perut simpangan).</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">INTUISI</span>
+                  <p class="cue-question">Bagaimana kita tahu piano atau biola hanya dari mendengar 1 nada?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Dari <strong>timbre</strong> (kualitas bunyi). Meski frekuensi dasarnya \(f_1\) identik, kombinasi kekuatan harmonik ke-2, ke-3, ke-4, dst. membentuk bentuk gelombang majemuk dan spektrum frekuensi yang berbeda untuk tiap alat musik.</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Harmonik &amp; Overtone</span>
+              <span class="kw-pill">Pipa Terbuka</span>
+              <span class="kw-pill">Pipa Tertutup</span>
+              <span class="kw-pill">Timbre</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 5.5
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-5" data-subbab="5.5 Resonansi &amp; Percobaan Kolom Udara">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">5.5</span>
+              <h2>Resonansi &amp; Percobaan Kolom Udara</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🎵 Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Letakkan dua garpu tala berfrekuensi sama berdekatan di atas meja (Slide 33). Pukul garpu tala 1 agar berbunyi, lalu pegang hingga diam—ternyata garpu tala 2 masih berbunyi nyaring! Fenomena yang sama terjadi pada dua ayunan bertali sama panjang, atau badan gitar yang menguatkan getaran senarnya. Peristiwa ikut bergetarnya suatu benda karena terpengaruh getaran benda lain di dekatnya disebut <strong>resonansi</strong>.
+              </p>
+              <p>
+                Di laboratorium Fisika Dasar, resonansi dipakai untuk mengukur cepat rambat bunyi di udara tanpa alat elektronik: sebuah garpu tala berfrekuensi \(f\) digetarkan di atas tabung berisi air yang permukaannya bisa dinaik-turunkan. Kolom udara di atas permukaan air bertindak sebagai <em>pipa tertutup satu ujung</em> yang panjangnya \(L\) dapat diubah-ubah. Setiap kali panjang \(L\) pas membentuk gelombang berdiri yang frekuensi alaminya tepat menyamai \(f\) garpu tala, suara terdengar mendadak keras!
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Resonansi Kolom Udara:</strong> Resonansi hanya terjadi bila frekuensi sumber sama dengan frekuensi alami kolom udara. Karena permukaan air bertindak sebagai ujung tertutup (simpul simpangan) dan mulut tabung terbuka (perut simpangan), suara keras berulang muncul setiap penambahan panjang kolom udara sebesar setengah panjang gelombang (\(\frac{1}{2}\lambda\)).
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Syarat Panjang Kolom Udara pada Resonansi</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Di sini \(n = 1, 2, 3, \dots\) menyatakan <strong>nomor urut peristiwa resonansi</strong> (resonansi ke-1, ke-2, ke-3), <em>bukan</em> nomor harmonik! Jadi kelipatan \(\frac{1}{4}\lambda\)-nya adalah \(2n-1\) (bilangan ganjil \(1, 3, 5, \dots\)): jangan sekali-kali menulis \(L_2 = \frac{2}{4}\lambda\).
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[L_n = h_n = \frac{2n - 1}{4}\lambda \qquad (n = 1, 2, 3, \dots)\]</div>
+                  <p class="formula-caption">Urutan tinggi kolom udara saat resonansi ke-\(n\): \(\frac{1}{4}\lambda,\ \frac{3}{4}\lambda,\ \frac{5}{4}\lambda,\ \frac{7}{4}\lambda, \dots\)</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[\Delta L = L_{n+1} - L_n = \frac{1}{2}\lambda \implies v = 2\,\Delta L\,f\]</div>
+                  <p class="formula-caption">Selisih dua posisi resonansi berurutan (metode akurat di lab).</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(L_n, h_n\) = panjang/tinggi kolom udara pada resonansi ke-\(n\) (\(\text{m}\))</span>
+                <span class="symbol-chip">\(\Delta L\) = selisih tinggi kolom antar-resonansi berurutan (\(\text{m}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Uji Pola &amp; Tips Cepat:</strong> Masukkan \(n=1 \to L_1 = \frac{1}{4}\lambda\); \(n=2 \to L_2 = \frac{3}{4}\lambda = 3 L_1\); \(n=3 \to L_3 = \frac{5}{4}\lambda = 5 L_1\). Jika di soal hanya diketahui resonansi pertama \(L_1\), maka \(\lambda = 4L_1\) dan cepat rambat bunyi langsung dihitung dengan \(v = \lambda f = 4 L_1 f\).
+              </div>
+              <div class="aside-box">
+                <strong>An Aside — Trik Praktikum (<em>End Correction</em>):</strong> Dalam kenyataan di lab, perut gelombang berdiri di mulut tabung terbentuk sedikit di atas tepi tabung (sekitar \(e \approx 0{,}6\,r_{\text{tabung}}\)), sehingga \(L_1 + e = \frac{1}{4}\lambda\). Jika kita mengukur dua resonansi berturutan \(L_1\) dan \(L_2\), lalu mengurangkannya (\(\Delta L = L_2 - L_1 = \frac{1}{2}\lambda\)), koreksi ujung \(e\) saling meniadakan secara otomatis!
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Tiga Resonansi Pertama Kolom Udara Tertutup Air</div>
+              <svg class="svg-diagram" viewBox="0 0 640 235" role="img" aria-label="Tiga tabung kolom udara dengan permukaan air yang diturunkan menghasilkan resonansi ke-1 L1=1/4 lambda, resonansi ke-2 L2=3/4 lambda, dan resonansi ke-3 L3=5/4 lambda">
+                <defs>
+                  <marker id="arw-45" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Tube 1: L1 = 1/4 lambda -->
+                <rect x="65" y="65" width="46" height="145" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <rect x="66" y="102" width="44" height="107" fill="#bae6fd" />
+                <rect x="78" y="34" width="20" height="8" rx="2" fill="#64748b" />
+                <path d="M 78 38 L 54 38 M 78 42 L 54 42" stroke="#64748b" stroke-width="2.2" />
+                <path d="M 69 65 Q 88 102 88 102 Q 88 102 107 65" fill="none" stroke="#be123c" stroke-width="2" />
+                <line x1="122" y1="65" x2="122" y2="102" stroke="#0f766e" stroke-width="1.6" marker-start="url(#arw-45)" marker-end="url(#arw-45)" />
+                <text x="128" y="88" font-size="10.5" font-weight="700" fill="#0f766e">L₁ = ¼λ</text>
+                <text x="52" y="226" font-size="10.5" font-weight="700" fill="#0f172a">Resonansi Ke-1 (n=1)</text>
+
+                <!-- Tube 2: L2 = 3/4 lambda -->
+                <rect x="265" y="65" width="46" height="145" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <rect x="266" y="155" width="44" height="54" fill="#bae6fd" />
+                <rect x="278" y="34" width="20" height="8" rx="2" fill="#64748b" />
+                <path d="M 278 38 L 254 38 M 278 42 L 254 42" stroke="#64748b" stroke-width="2.2" />
+                <path d="M 269 65 Q 288 95 288 95 Q 269 125 288 155" fill="none" stroke="#be123c" stroke-width="2" />
+                <path d="M 307 65 Q 288 95 288 95 Q 307 125 288 155" fill="none" stroke="#be123c" stroke-width="2" />
+                <line x1="322" y1="65" x2="322" y2="155" stroke="#0f766e" stroke-width="1.6" marker-start="url(#arw-45)" marker-end="url(#arw-45)" />
+                <text x="328" y="114" font-size="10.5" font-weight="700" fill="#0f766e">L₂ = ¾λ</text>
+                <text x="252" y="226" font-size="10.5" font-weight="700" fill="#0f172a">Resonansi Ke-2 (n=2)</text>
+
+                <!-- Tube 3: L3 = 5/4 lambda -->
+                <rect x="465" y="65" width="46" height="145" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <rect x="466" y="192" width="44" height="17" fill="#bae6fd" />
+                <rect x="478" y="34" width="20" height="8" rx="2" fill="#64748b" />
+                <path d="M 478 38 L 454 38 M 478 42 L 454 42" stroke="#64748b" stroke-width="2.2" />
+                <path d="M 469 65 Q 488 90 488 90 Q 469 116 488 141 Q 469 167 488 192" fill="none" stroke="#be123c" stroke-width="2" />
+                <path d="M 507 65 Q 488 90 488 90 Q 507 116 488 141 Q 507 167 488 192" fill="none" stroke="#be123c" stroke-width="2" />
+                <line x1="522" y1="65" x2="522" y2="192" stroke="#0f766e" stroke-width="1.6" marker-start="url(#arw-45)" marker-end="url(#arw-45)" />
+                <text x="528" y="132" font-size="10.5" font-weight="700" fill="#0f766e">L₃ = ⁵⁄₄λ</text>
+                <text x="452" y="226" font-size="10.5" font-weight="700" fill="#0f172a">Resonansi Ke-3 (n=3)</text>
+
+                <!-- Callouts -->
+                <rect x="135" y="14" width="380" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b" />
+                <text x="145" y="29" font-size="10" font-weight="600" fill="#92400e">Mulut tabung terbuka = PERUT (A) | Permukaan air = SIMPUL (N) | Jarak antardua resonansi = ½λ</text>
+              </svg>
+              <figcaption>
+                Dengan garpu tala berfrekuensi tetap, \(\lambda\) di udara ikut tetap. Menurunkan air memperpanjang kolom udara sehingga secara berurutan memuat \(\frac{1}{4}\lambda\), \(\frac{3}{4}\lambda\), dan \(\frac{5}{4}\lambda\).
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">🧬 Peta Turunan: Menemukan \(L_n\) dan Cepat Rambat \(v\)</div>
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    Ujung atas terbuka wajib berupa <strong>perut</strong> dan permukaan air tertutup wajib berupa <strong>simpul</strong>. Jarak terdekat antara perut dan simpul adalah seperempat panjang gelombang:
+                    <div class="math-block">\[L_1 = \frac{1}{4}\lambda\]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    Setiap simpul berikutnya berjarak \(\frac{1}{2}\lambda = \frac{2}{4}\lambda\) ke bawah. Maka untuk resonansi ke-\(n\) (\(n=1,2,3,\dots\)):
+                    <div class="math-block">\[L_n = \frac{1}{4}\lambda + (n-1)\frac{2}{4}\lambda = \frac{2n - 1}{4}\lambda\]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">3</span>
+                  <div class="step-body">
+                    Gabungkan dengan \(v = \lambda f\): dari pengukuran \(L_1\) diperoleh \(\lambda = 4L_1\) (atau dari dua resonansi berturutan \(\lambda = 2(L_2 - L_1)\)), lalu kalikan dengan frekuensi garpu tala \(f\).
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box">
+                <strong>Syarat Berlaku:</strong> Frekuensi garpu tala \(f\) tetap sepanjang percobaan dan suhu udara di dalam tabung dianggap seragam. Jika tabung dipakai terbalik atau terbuka di kedua ujungnya, kelipatannya berubah menjadi kelipatan \(\frac{1}{2}\lambda\).
+              </div>
+            </div>
+
+            <div class="card-checkpoint">
+              <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 5</span></div>
+              <div class="checkpoint-body">
+                <p>Sebuah garpu tala didekatkan pada tabung udara yang salah satu ujungnya tertutup air (Slide 36 Resitasi). Resonansi pertama terjadi ketika panjang kolom udara di atas air \(20\text{ cm}\). Jika cepat rambat bunyi di udara \(340\text{ m/s}\), tentukan frekuensi garpu tala tersebut, dan pada panjang kolom berapakah resonansi kedua akan terjadi?</p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Jawaban:</strong> Pada resonansi pertama (\(n=1\)), \(L_1 = \frac{1}{4}\lambda \implies \lambda = 4(0{,}20\text{ m}) = 0{,}80\text{ m}\). Frekuensi garpu tala: \(f = \frac{v}{\lambda} = \frac{340}{0{,}80} = \mathbf{425\text{ Hz}}\). Resonansi kedua terjadi pada \(L_2 = \frac{3}{4}\lambda = 3 L_1 = \mathbf{60\text{ cm}}\).</p>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 7: Mengukur Cepat Rambat Bunyi Lewat Resonansi</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 35)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah garpu tala memiliki frekuensi \(f = 512\text{ Hz}\). Resonansi pertama pada tabung udara tertutup terjadi saat panjang kolom udara \(L_1 = 16{,}5\text{ cm}\). Hitunglah:<br />
+                  <strong>(1)</strong> panjang gelombang bunyi \(\lambda\), dan<br />
+                  <strong>(2)</strong> kecepatan rambat bunyi di udara \(v\).
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Resonansi pertama pada tabung tertutup berarti panjang kolom udara tepat seperempat panjang gelombang (\(L_1 = \frac{1}{4}\lambda\)), kemudian gunakan \(v = \lambda f\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Konversi \(L_1 = 16{,}5\text{ cm} = 0{,}165\text{ m}\). Di mulut tabung ada perut dan di permukaan air ada simpul—jarak antara keduanya \(\frac{1}{4}\lambda\), sehingga satu gelombang penuh panjangnya 4 kali panjang kolom udara tersebut.</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(1)</strong> \(\lambda = 4 L_1 = 4(0{,}165\text{ m}) = \mathbf{0{,}660\text{ m}}\) (\(66{,}0\text{ cm}\)).<br />
+                    <strong>(2)</strong> \(v = \lambda f = (0{,}660\text{ m})(512\text{ Hz}) = 337{,}92\text{ m/s} \approx \mathbf{338\text{ m/s}}\).<br />
+                    <em>Cek jebakan:</em> jangan lupa konversi cm ke meter sebelum menghitung \(v\); memakai \(0{,}165\text{ m}\) sebagai \(\lambda\) langsung akan memberi \(v = 84{,}5\text{ m/s}\) yang jelas tidak masuk akal untuk bunyi di udara!
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Kecepatan \(338\text{ m/s}\) sesuai dengan udara bersuhu sekitar \(T \approx (338 - 331)/0{,}6 \approx 11{,}7^\circ\text{C}\) (ruangan dingin/ber-AC). Resonansi berikutnya akan terdengar saat air diturunkan lagi hingga \(L_2 = 3(16{,}5) = 49{,}5\text{ cm}\). ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Pengertian &amp; Konsep</span>
+                    <span class="qa-group-badge">Konsep</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini. Ajukan pertanyaan di chat untuk ditambahkan setelah disetujui.</p>
+                  </div>
+                </div>
+                <div class="qa-group is-kasus">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span>
+                    <span class="qa-group-badge">Kasus</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 5.5">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Jika garpu tala \(f_A\) dipukul di dekat \(f_B\) yang frekuensinya beda jauh, mengapa \(f_B\) tidak ikut berbunyi?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Dorongan tekanan udara dari \(f_A\) cepat keluar fase dengan ayunan alami \(f_B\): sebentar mendorong seirama, sesaat kemudian justru mengeremnya. Energi gagal menumpuk karena syarat resonansi (\(f_A = f_B\)) tidak terpenuhi.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">Mengapa di rumus kolom udara \(L_n = \frac{2n-1}{4}\lambda\), resonansi kedua punya \(L_2 = \frac{3}{4}\lambda\) bukan \(\frac{2}{4}\lambda\)?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Karena di panjang \(\frac{2}{4}\lambda = \frac{1}{2}\lambda\), kedua ujung harus simpul semua atau perut semua—bertentangan dengan syarat tabung yang satu ujungnya terbuka (perut) dan ujung lain tertutup air (simpul).</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">APLIKASI</span>
+                  <p class="cue-question">Mengapa di lab lebih baik mengukur selisih \(L_2 - L_1\) daripada \(L_1\) saja?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Perut gelombang berdiri di mulut tabung sebenarnya terletak sedikit di luar bibir tabung (<em>end correction</em>). Dengan mengambil selisih \(L_2 - L_1 = \frac{1}{2}\lambda\), faktor koreksi di mulut tabung otomatis tereliminasi.</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Resonansi</span>
+              <span class="kw-pill">Kolom Udara</span>
+              <span class="kw-pill">Kelipatan Ganjil ¼λ</span>
+              <span class="kw-pill">End Correction</span>
+            </div>
+          </aside>
+        </section>
+
+
+        <!-- ================================================================
+             SUBBAB 5.6
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-6" data-subbab="5.6 Interferensi, Pelayangan &amp; Pembiasan Bunyi">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num is-emerald">5.6</span>
+              <h2>Interferensi Ruang, Pelayangan (Beats) &amp; Pembiasan Bunyi</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">〰️ Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Nyalakan dua pengeras suara identik yang memutar satu nada murni di ruangan terbuka (Slide 39). Berjalanlah melintas di depannya: aneh, ada titik-titik suara terdengar sangat keras, dan beberapa langkah di sebelahnya suara hampir lenyap! Itu adalah <strong>interferensi ruang</strong>: puncak bertemu puncak saling menguatkan (<em>konstruktif</em>), sedangkan puncak bertemu lembah saling meniadakan (<em>destruktif</em>). Sifat gelombang yang sama (Slide 13) juga melahirkan <strong>difraksi</strong>—alasan mengapa suara orang di balik pintu sedikit terbuka tetap terdengar membelok masuk ke ruangan.
+              </p>
+              <p>
+                Bagaimana jika dua sumber berdiri di tempat yang sama, tetapi frekuensinya berbeda sedikit (misal \(50\text{ Hz}\) dan \(60\text{ Hz}\), Slide 40)? Di satu saat keduanya sefase (keras), sepersekian detik kemudian gelombangnya saling berlawanan fase (lemah), lalu sefase lagi—terdengar denyut berirama *wuuu-wuuu-wuuu* yang disebut <strong>pelayangan (<em>beats</em>)</strong>. Selain itu, kecepatan bunyi yang bergantung pada suhu udara menyebabkan <strong>pembiasan (<em>refraksi</em>) bunyi</strong> (Slide 52): pada malam hari di atas danau, udara dekat air lebih dingin (\(v\) lebih lambat) dibanding udara di atasnya (\(v\) lebih cepat), sehingga muka gelombang membelok ke bawah dan suara dari seberang danau terdengar sangat jelas!
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Interferensi &amp; Layangan:</strong> Interferensi di ruang ditentukan oleh <em>selisih jarak tempuh</em> kedua gelombang (kelipatan bulat \(\lambda\) → menguat; kelipatan ganjil \(\frac{1}{2}\lambda\) → melemah). Sebaliknya, pelayangan adalah interferensi dalam <em>waktu</em>: jumlah denyut keras per detik tepat sama dengan selisih frekuensi kedua sumber.
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Beda Lintasan Interferensi &amp; Frekuensi Pelayangan</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Syarat beda lintasan \(\Delta r\) di bawah mengasumsikan kedua sumber <strong>koheren, sefase, dan berfrekuensi sama</strong> (bila sumber terbalik fase \(180^\circ\), syarat konstruktif dan destruktif bertukar!). Untuk pelayangan, telinga manusia hanya dapat menghitung denyut individual jika \(f_{\text{layang}} \lesssim 10\text{–}15\text{ Hz}\); di atas itu terdengar sebagai bunyi kasar/disonan.
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[\Delta r = |r_1 - r_2| = \begin{cases} m\lambda &amp; \text{(konstruktif)} \\ \left(m + \frac{1}{2}\right)\lambda &amp; \text{(destruktif)} \end{cases}\]</div>
+                  <p class="formula-caption">Syarat interferensi dua sumber sefase dengan \(m = 0, 1, 2, \dots\)</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[f_{\text{layang}} = |f_1 - f_2|, \qquad T_{\text{layang}} = \frac{1}{f_{\text{layang}}}\]</div>
+                  <p class="formula-caption">Frekuensi dan periode amplop pelayangan dua sumber berdekatan frekuensi.</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(\Delta r = |r_1 - r_2|\) = selisih jarak dari dua sumber (\(\text{m}\))</span>
+                <span class="symbol-chip">\(m\) = bilangan orde interferensi (\(0, 1, 2, \dots\))</span>
+                <span class="symbol-chip">\(f_{\text{layang}}\) = frekuensi pelayangan (\(\text{Hz}\))</span>
+                <span class="symbol-chip">\(T_{\text{layang}}\) = periode pelayangan (\(\text{s}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Uji Kasus Cepat:</strong> Jika Anda berdiri di garis tengah persis di antara dua speaker identik (\(r_1 = r_2\)), maka \(\Delta r = 0\) (\(m=0\)) → pasti interferensi konstruktif. Untuk pelayangan, bila dua senar sudah tepat setem (\(f_1 = f_2\)), \(f_{\text{layang}} = 0\) (denyut lenyap!).
+              </div>
+              <div class="aside-box">
+                <strong>An Aside — Mengapa Suara Jauh Lebih Jelas di Malam Hari?</strong> Gelombang bunyi membelok menuju daerah bersuhu lebih rendah karena cepat rambatnya lebih lambat (analog dengan pembiasan cahaya menuju indeks bias besar). Malam hari lapisan udara dekat tanah/danau dingin, maka gelombang yang terarah ke atas dibelokkan kembali ke bawah menuju pendengar. Siang hari terjadi kebalikannya: udara dekat aspal panas membuat gelombang membelok ke atas, menciptakan "zona bayangan" sunyi.
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Amplop Pelayangan &amp; Pembiasan Bunyi Malam Hari</div>
+              <svg class="svg-diagram" viewBox="0 0 640 230" role="img" aria-label="Panel A superposisi dua gelombang membentuk amplop pelayangan periodik; Panel B pembiasan bunyi malam hari melengkung ke pendengar karena udara atas lebih hangat">
+                <defs>
+                  <marker id="arw-46" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                </defs>
+                <!-- Panel A: Beats -->
+                <rect x="10" y="10" width="320" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="22" y="30" font-size="11.5" font-weight="700" fill="#0f172a">A. Amplop Pelayangan (f_A = 50 Hz, f_B = 60 Hz)</text>
+                <line x1="25" y1="72" x2="315" y2="72" stroke="#94a3b8" />
+                <path d="M 25 72 Q 39 50 53 72 T 81 72 T 109 72 T 137 72 T 165 72 T 193 72 T 221 72 T 249 72 T 277 72 T 305 72" fill="none" stroke="#0284c7" stroke-width="1.5" />
+                <path d="M 25 72 Q 37 50 49 72 T 73 72 T 97 72 T 121 72 T 145 72 T 169 72 T 193 72 T 217 72 T 241 72 T 265 72 T 289 72 T 313 72" fill="none" stroke="#be185d" stroke-width="1.3" stroke-dasharray="3 2" />
+                <text x="25" y="48" font-size="9.5" fill="#0284c7">gelombang A &amp; B berpadu</text>
+
+                <!-- Sum wave with envelope -->
+                <line x1="25" y1="152" x2="315" y2="152" stroke="#94a3b8" />
+                <path d="M 25 112 Q 70 112 105 152 Q 140 192 185 192 Q 230 192 265 152 Q 290 120 315 114" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3" />
+                <path d="M 25 192 Q 70 192 105 152 Q 140 112 185 112 Q 230 112 265 152 Q 290 184 315 190" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3" />
+                <path d="M 25 114 L 38 188 L 51 120 L 64 180 L 77 132 L 91 164 L 105 152 L 119 164 L 133 132 L 146 180 L 159 120 L 172 188 L 185 114 L 198 188 L 211 122 L 224 178 L 238 134 L 252 162 L 265 152 L 279 165 L 293 132 L 308 184" fill="none" stroke="#be123c" stroke-width="1.8" />
+                <line x1="25" y1="205" x2="185" y2="205" stroke="#0f766e" stroke-width="1.6" marker-start="url(#arw-46)" marker-end="url(#arw-46)" />
+                <text x="52" y="216" font-size="9.5" font-weight="700" fill="#0f766e">T_layang = 0,10 s (keras → pelan → keras)</text>
+                <text x="90" y="138" font-size="9" font-weight="700" fill="#b45309">simpul amplop (0,05 s)</text>
+
+                <!-- Panel B: Refraction at night -->
+                <rect x="340" y="10" width="290" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="352" y="30" font-size="11.5" font-weight="700" fill="#0f172a">B. Pembiasan Bunyi di Malam Hari</text>
+                <line x1="355" y1="190" x2="615" y2="190" stroke="#0284c7" stroke-width="4" />
+                <circle cx="372" cy="182" r="5" fill="#e11d48" />
+                <text x="355" y="172" font-size="9.5" font-weight="700" fill="#e11d48">Sumber</text>
+                <circle cx="598" cy="182" r="5" fill="#0f766e" />
+                <text x="565" y="172" font-size="9.5" font-weight="700" fill="#0f766e">Pendengar</text>
+                <!-- Curved wavefronts bending down -->
+                <path d="M 385 150 Q 405 168 412 188" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2" />
+                <path d="M 412 118 Q 436 150 442 188" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2" />
+                <path d="M 448 92 Q 468 140 472 188" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2" />
+                <path d="M 490 88 Q 505 138 502 188" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2" />
+                <path d="M 535 102 Q 542 144 532 188" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2" />
+                <path d="M 575 128 Q 574 156 560 188" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2" />
+                <!-- Curved sound ray -->
+                <path d="M 374 178 Q 485 88 594 178" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arw-46)" />
+                <rect x="405" y="45" width="165" height="32" rx="5" fill="#fef3c7" stroke="#f59e0b" />
+                <text x="412" y="59" font-size="9.5" font-weight="700" fill="#92400e">Udara atas hangat → v cepat</text>
+                <text x="412" y="71" font-size="9.5" fill="#78350f">muka gelombang miring ke bawah</text>
+                <text x="430" y="160" font-size="9.5" font-weight="700" fill="#0369a1">Udara bawah dingin → v lambat</text>
+              </svg>
+              <figcaption>
+                (A) Dua gelombang \(50\text{ Hz}\) dan \(60\text{ Hz}\) saling berpotongan dan membentuk amplop pelayangan dengan \(T_{\text{layang}} = 0{,}10\text{ s}\) (Slide 40). (B) Bagian atas muka gelombang di udara hangat melaju lebih cepat, membelokkan arah rambat ke bawah menuju pendengar (Slide 52).
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">🧬 Peta Turunan: Identitas Trigonometri Pelayangan</div>
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    Jumlahkan dua gelombang beramplitudo sama \(A_0\) dengan frekuensi \(f_1\) dan \(f_2\) memakai identitas \(\cos a + \cos b = 2\cos\frac{a-b}{2}\cos\frac{a+b}{2}\):
+                    <div class="math-block">\[y = A_0\cos(2\pi f_1 t) + A_0\cos(2\pi f_2 t) = \underbrace{\left[2A_0\cos\!\left(2\pi\frac{f_1 - f_2}{2}t\right)\right]}_{\text{amplop lambat}} \cos\!\left(2\pi\frac{f_1 + f_2}{2}t\right)\]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    Frekuensi amplop adalah \(\frac{|f_1 - f_2|}{2}\). Karena bunyi terdengar <strong>keras dua kali</strong> dalam satu siklus kosinus (baik saat amplop \(+2A_0\) maupun \(-2A_0\), sebab intensitas \(I \propto A^2\)), maka frekuensi denyut keras yang terdengar adalah dua kalinya:
+                    <div class="math-block">\[f_{\text{layang}} = 2 \cdot \frac{|f_1 - f_2|}{2} = |f_1 - f_2|\]</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box">
+                <strong>Syarat Berlaku:</strong> Rumus \(f_{\text{layang}} = |f_1 - f_2|\) tetap benar walau amplitudo kedua gelombang sedikit berbeda (hanya bagian pelannya tidak turun hingga nol sempurna, tetap ada puncak dan lembah keras–pelan).
+              </div>
+            </div>
+
+            <div class="card-checkpoint">
+              <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 6</span></div>
+              <div class="checkpoint-body">
+                <p>Saat menyetem senar gitar terhadap garpu tala \(440\text{ Hz}\), terdengar \(4\) layangan per detik. Berapa kemungkinan frekuensi senar? Jika senar lalu dikencangkan sedikit dan layangan turun menjadi \(2\text{ Hz}\), berapakah frekuensi awal senar tadi?</p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Jawaban:</strong> Awalnya \(|f_{\text{senar}} - 440| = 4 \implies 436\text{ Hz}\) atau \(444\text{ Hz}\). Saat senar dikencangkan (\(F_T\) naik), frekuensinya ikut <em>naik</em>; karena selisihnya mengecil menjadi \(2\text{ Hz}\), frekuensi senar bergerak mendekati \(440\text{ Hz}\). Jadi frekuensi awalnya pasti \(\mathbf{436\text{ Hz}}\) (naik ke \(438\text{ Hz}\)).</p>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 8: Pelayangan &amp; Interferensi Dua Speaker (Bertingkat)</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 39–40) &amp; Giancoli Bab 12</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  <strong>(a)</strong> Seperti grafik pada Slide 40, dua gelombang \(f_A = 50\text{ Hz}\) dan \(f_B = 60\text{ Hz}\) diputar bersamaan. Hitung frekuensi pelayangan dan periode pelayangannya.<br />
+                  <strong>(b)</strong> Sekarang kedua speaker (A dan B) dibuat koheren dan sefase pada frekuensi tunggal \(f = 343\text{ Hz}\) di udara (\(v = 343\text{ m/s}\)). Seorang pendengar berdiri di titik D berjarak \(3{,}5\text{ m}\) dari speaker A dan \(4{,}0\text{ m}\) dari speaker B. Jenis interferensi apa yang terdengar di D?<br />
+                  <strong>(c)</strong> Pendengar lalu berpindah ke titik C yang berjarak sama dari A dan B. Apa yang terjadi pada bunyi yang didengarnya?
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Pelayangan mengukur selisih frekuensi (\(f_{\text{layang}} = |f_1 - f_2|\)), sedangkan interferensi ruang oleh dua sumber sefase ditentukan oleh rasio selisih jarak \(\Delta r / \lambda\) (bilangan bulat = konstruktif, setengah-ganjil = destruktif).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Untuk bagian (b)–(c), cari dulu panjang gelombang \(\lambda = v/f\), lalu bandingkan \(\Delta r = |r_B - r_A|\) dengan \(\lambda\). Jika beda jarak tepat setengah panjang gelombang, puncak dari satu speaker selalu tiba bersamaan dengan lembah dari speaker lainnya.</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(a)</strong> \(f_{\text{layang}} = |50 - 60| = \mathbf{10\text{ Hz}}\); \(\quad T_{\text{layang}} = \frac{1}{10\text{ Hz}} = \mathbf{0{,}10\text{ s}}\) (cocok persis dengan grafik Slide 40!).<br />
+                    <strong>(b)</strong> \(\lambda = \frac{343\text{ m/s}}{343\text{ Hz}} = 1{,}0\text{ m}\). Beda lintasan di D: \(\Delta r = |4{,}0 - 3{,}5| = 0{,}5\text{ m} = \frac{1}{2}\lambda\). Karena sesuai \((m + \frac{1}{2})\lambda\) untuk \(m=0\), terjadi <strong>interferensi destruktif</strong> (bunyi sangat lemah/minimum).<br />
+                    <strong>(c)</strong> Di titik C, \(r_A = r_B \implies \Delta r = 0 = 0\cdot\lambda\), terjadi <strong>interferensi konstruktif</strong> (bunyi terdengar kuat/maksimum).<br />
+                    <em>Cek jebakan:</em> pada (a) jangan membagi dua menjadi \(5\text{ Hz}\); \(5\text{ Hz}\) adalah frekuensi amplop kosinus yang menghasilkan \(10\) puncak intensitas per detik!
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Prinsip yang sama dipakai pada <em>noise-canceling headphones</em>: mikrofon luar menangkap suara bising, lalu speaker kecil memancarkan gelombang "anti-bising" yang digeser \(\frac{1}{2}\lambda\) agar berinterferensi destruktif tepat di telinga. ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Pengertian &amp; Konsep</span>
+                    <span class="qa-group-badge">Konsep</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini. Ajukan pertanyaan di chat untuk ditambahkan setelah disetujui.</p>
+                  </div>
+                </div>
+                <div class="qa-group is-kasus">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span>
+                    <span class="qa-group-badge">Kasus</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 5.6">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Mengapa interferensi destruktif tidak melanggar kekekalan energi?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Energi tidak lenyap, melainkan <strong>terdistribusi ulang</strong>: energi yang hilang dari titik-titik destruktif berpindah menguatkan titik-titik konstruktif (di mana amplitudo \(2A \implies\) intensitas \(4\times\)). Total energi di seluruh ruang tetap sama.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">Jika hanya terdengar \(f_{\text{layang}} = 4\text{ Hz}\), apakah kita bisa tahu pasti senar terlalu rendah atau terlalu tinggi?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Belum! \(|f_1 - f_2| = 4\) memberi dua jawaban (\(f_2 \pm 4\)). Kita harus mengubah sedikit tegangan senar (atau menempelkan pemberat kecil) dan melihat apakah pelayangannya makin cepat atau makin lambat.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-intuisi">INTUISI</span>
+                  <p class="cue-question">Apa bedanya pelayangan (beats) dan difraksi?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Pelayangan lahir dari penjumlahan dua gelombang berfrekuensi agak berbeda seiring waktu; difraksi adalah melenturnya satu gelombang ketika melewati celah sempit atau tepi penghalang yang ukurannya sebanding dengan \(\lambda\).</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Beda Lintasan</span>
+              <span class="kw-pill">Pelayangan</span>
+              <span class="kw-pill">Refraksi Udara</span>
+              <span class="kw-pill">Difraksi</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 5.7
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-7" data-subbab="5.7 Efek Doppler">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num">5.7</span>
+              <h2>Efek Doppler (Pergeseran Frekuensi Gerak Relatif)</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">🚒 Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Berdirilah di trotoar saat truk pemadam atau ambulans melintas kencang membunyikan sirene (Slides 41–42): saat mendekat nada sirenenya melengking tinggi, lalu tepat ketika berpapasan nadanya anjlok rendah seketika (<em>ngiiiuuung!</em>). Pengemudi di dalam ambulans tidak mendengar perubahan apa pun, tetapi Anda mendengar pergeseran frekuensi—itulah <strong>efek Doppler</strong> (ditemukan Christian Doppler, 1842).
+              </p>
+              <p>
+                <em>Zoom-in</em> dua mekanisme yang berbeda di balik layar: (1) Ketika <strong>sumber bergerak mendekat</strong>, setiap puncak gelombang baru dipancarkan dari posisi yang lebih maju, sehingga puncak-puncak gelombang di depan <em>terdesak merapat</em> (\(\lambda'\) memendek) dan merenggang di belakang (\(\lambda'\) memanjang), sementara cepat rambat bunyi di udara tetap \(v\). (2) Sebaliknya, ketika <strong>pengamat bergerak menyongsong sumber diam</strong>, \(\lambda\) di udara tidak berubah sama sekali—melainkan pengamat menyapu muka gelombang dengan kecepatan relatif lebih besar (\(v + v_p\)), sehingga lebih banyak puncak gelombang menabrak telinga tiap detik!
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Doppler:</strong> Gerak relatif yang membuat sumber dan pendengar <strong>saling mendekat</strong> selalu menaikkan frekuensi teramati (\(f_p \gt f_s\)); gerak yang membuat keduanya <strong>saling menjauh</strong> selalu menurunkan frekuensi teramati (\(f_p \lt f_s\)).
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Persamaan Umum Efek Doppler &amp; Aturan Tanda</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Berlaku untuk gerak sepanjang garis lurus penghubung sumber–pendengar (tanpa angin) dan kelajuan sumber <strong>subsonik</strong> (\(v_s \lt v\)). Wajib konversi seluruh kecepatan dari \(\text{km/jam}\) ke \(\text{m/s}\) (\(\div 3{,}6\)) sebelum dimasukkan!
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[f_p = \frac{v \pm v_p}{v \pm v_s}\,f_s\]</div>
+                  <p class="formula-caption">Rumus gabungan standar (Slide 47) untuk semua kombinasi gerak pendengar &amp; sumber.</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[f' = \frac{f}{1 \mp v_s/v}\ (\text{sumber}), \qquad f' = \left(1 \pm \frac{v_p}{v}\right)f\ (\text{pengamat})\]</div>
+                  <p class="formula-caption">Bentuk khusus Giancoli Eq. 12-2 &amp; 12-3 bila salah satu diam.</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(f_p, f'\) = frekuensi yang didengar pendengar (\(\text{Hz}\))</span>
+                <span class="symbol-chip">\(f_s\) = frekuensi asli yang dipancarkan sumber (\(\text{Hz}\))</span>
+                <span class="symbol-chip">\(v_p\) = kelajuan pendengar/pengamat (\(\text{m/s}\))</span>
+                <span class="symbol-chip">\(v_s\) = kelajuan sumber bunyi (\(\text{m/s}\))</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Aturan Tanda Anti-Lupa (Pakai Logika Pembilang–Penyebut!):</strong><br />
+                • <strong>Pendengar (\(v_p\), pembilang):</strong> mendekati sumber → <strong>\(+\)</strong> (pembilang besar → \(f_p\) naik!); menjauhi sumber → <strong>\(-\)</strong>; diam → \(0\).<br />
+                • <strong>Sumber (\(v_s\), penyebut):</strong> mendekati pendengar → <strong>\(-\)</strong> (penyebut kecil → \(f_p\) naik!); menjauhi pendengar → <strong>\(+\)</strong>; diam → \(0\).
+              </div>
+              <div class="aside-box">
+                <strong>An Aside — Doppler Tidak Simetris!</strong> Coba uji \(v_s = 100\text{ m/s}\) vs \(v_p = 100\text{ m/s}\) mendekat pada \(v = 340\text{ m/s}\): jika pengamat mendekat, \(f_p = \frac{440}{340}f_s \approx 1{,}29\,f_s\); jika sumber mendekat, \(f_p = \frac{340}{240}f_s \approx 1{,}42\,f_s\)! Berbeda karena bunyi punya medium udara sebagai acuan mutlak (berbeda dengan efek Doppler cahaya/relativistik). Radar polisi dan alat ukur kecepatan aliran darah (<em>Doppler ultrasound</em>) memanfaatkan efek ini lewat pantulan ganda!
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Muka Gelombang Truk Pemadam &amp; Peta Tanda</div>
+              <svg class="svg-diagram" viewBox="0 0 640 230" role="img" aria-label="Sumber bergerak ke kanan memampatkan panjang gelombang di depan dan meregangkannya di belakang, disertai aturan tanda Doppler">
+                <defs>
+                  <marker id="arw-47v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+                  </marker>
+                </defs>
+                <!-- Wave circles shifted right -->
+                <rect x="10" y="10" width="620" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <circle cx="300" cy="85" r="70" fill="none" stroke="#38bdf8" stroke-width="1.6" />
+                <circle cx="322" cy="85" r="56" fill="none" stroke="#0284c7" stroke-width="1.7" />
+                <circle cx="344" cy="85" r="42" fill="none" stroke="#0284c7" stroke-width="1.8" />
+                <circle cx="366" cy="85" r="28" fill="none" stroke="#0369a1" stroke-width="2" />
+                <circle cx="388" cy="85" r="14" fill="none" stroke="#075985" stroke-width="2.2" />
+                <!-- Moving source box -->
+                <rect x="372" y="75" width="32" height="20" rx="3" fill="#e11d48" />
+                <text x="377" y="89" font-size="9" font-weight="700" fill="#ffffff">S</text>
+                <line x1="406" y1="85" x2="438" y2="85" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arw-47v)" />
+                <text x="412" y="76" font-size="10" font-weight="700" fill="#16a34a">v_s</text>
+
+                <!-- Observers left and right -->
+                <circle cx="155" cy="96" r="8" fill="#fbbf24" stroke="#b45309" stroke-width="1.6" />
+                <text x="122" y="122" font-size="10" font-weight="700" fill="#0369a1">Pengamat Belakang</text>
+                <text x="115" y="136" font-size="10" fill="#334155">λ' renggang → f_p &lt; f_s</text>
+                <text x="118" y="149" font-size="9.5" font-weight="700" fill="#0369a1">(penyebut pakai +v_s)</text>
+
+                <circle cx="485" cy="96" r="8" fill="#fbbf24" stroke="#b45309" stroke-width="1.6" />
+                <text x="456" y="122" font-size="10" font-weight="700" fill="#be123c">Pengamat Depan</text>
+                <text x="450" y="136" font-size="10" fill="#334155">λ' rapat → f_p &gt; f_s</text>
+                <text x="453" y="149" font-size="9.5" font-weight="700" fill="#be123c">(penyebut pakai −v_s)</text>
+
+                <!-- Sign summary strip -->
+                <rect x="10" y="170" width="305" height="50" rx="8" fill="#ffe4e6" stroke="#fb7185" />
+                <text x="22" y="189" font-size="10.5" font-weight="700" fill="#9f1239">v_p (Pembilang): + mendekati | − menjauhi</text>
+                <text x="22" y="206" font-size="10" fill="#881337">Mengubah kecepatan relatif gelombang terhadap telinga</text>
+
+                <rect x="325" y="170" width="305" height="50" rx="8" fill="#ccfbf1" stroke="#2dd4bf" />
+                <text x="337" y="189" font-size="10.5" font-weight="700" fill="#115e59">v_s (Penyebut): − mendekati | + menjauhi</text>
+                <text x="337" y="206" font-size="10" fill="#134e4a">Mengubah panjang gelombang λ' di udara (λ' = λ − v_s T_p)</text>
+              </svg>
+              <figcaption>
+                Karena sumber terus mengejar muka gelombang yang sudah dipancarkannya, panjang gelombang di depan memendek (\(\lambda' \lt \lambda\)) sehingga frekuensi terdengar lebih tinggi; di belakang panjang gelombang memanjang.
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">🧬 Peta Turunan: Menurunkan Rumus Doppler dari Muka Gelombang</div>
+              <div class="formula-tree">
+                <div class="tree-root">
+                  <span class="tree-badge">Persamaan Induk Doppler</span>
+                  <div class="tree-root-math">\[f_p = \frac{v \pm v_p}{v \pm v_s}\,f_s\]</div>
+                </div>
+                <div class="tree-branches">
+                  <div class="tree-branch is-teal">
+                    <div class="branch-head">
+                      <span class="branch-title">Sumber Bergerak (\(v_p = 0\))</span>
+                      <span class="branch-cond">Eq. 12-2a / 12-2b</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[f' = \frac{v}{v \mp v_s}f_s = \frac{f_s}{1 \mp v_s/v}\]</div>
+                        <p class="child-note">Mendekat pakai \(-\), menjauh pakai \(+\).</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tree-branch is-violet">
+                    <div class="branch-head">
+                      <span class="branch-title">Pengamat Bergerak (\(v_s = 0\))</span>
+                      <span class="branch-cond">Eq. 12-3a / 12-3b</span>
+                    </div>
+                    <div class="branch-children">
+                      <div class="child-formula">
+                        <div class="child-math">\[f' = \frac{v \pm v_p}{v}f_s = \left(1 \pm \frac{v_p}{v}\right)f_s\]</div>
+                        <p class="child-note">Mendekat pakai \(+\), menjauh pakai \(-\).</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <strong>Sumber mendekat:</strong> dalam satu periode \(T_p\), muka gelombang pertama sudah menempuh \(\lambda = v T_p\), sedangkan sumber maju sejauh \(d_s = v_s T_p\). Maka panjang gelombang baru di depan sumber (Slide 43):
+                    <div class="math-block">\[\lambda' = \lambda - v_s T_p = \lambda - v_s\frac{\lambda}{v} = \lambda\!\left(1 - \frac{v_s}{v}\right)\]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    Masukkan \(\lambda'\) ke \(f' = v/\lambda'\) (dan jika pengamat bergerak dengan laju relatif \(v \pm v_p\) terhadap gelombang berjarak \(\lambda'\), ganti pembilang \(v \to v \pm v_p\)):
+                    <div class="math-block">\[f_p = \frac{v \pm v_p}{\lambda'} = \frac{v \pm v_p}{\frac{v \pm v_s}{f_s}} = \frac{v \pm v_p}{v \pm v_s}\,f_s\]</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box">
+                <strong>Catatan Arah Kecepatan:</strong> Jika angin berembus searah perambatan bunyi dengan kelajuan \(v_{\text{angin}}\), kelajuan bunyi efektif terhadap tanah berubah menjadi \(v + v_{\text{angin}}\) (dan \(v - v_{\text{angin}}\) bila berlawanan arah).
+              </div>
+            </div>
+
+            <div class="card-checkpoint">
+              <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 7</span></div>
+              <div class="checkpoint-body">
+                <p>Yuri berdiri di tepi jalan (diam). Sebuah mobil ambulans melaju konstan \(20\text{ m/s}\) dengan frekuensi sirene \(f_s = 8640\text{ Hz}\) dan \(v = 340\text{ m/s}\) (Slide 49 Resitasi). Tentukan frekuensi yang didengar Yuri ketika ambulans (1) mendekati dan (2) menjauhi Yuri!</p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Jawaban:</strong> \(v_p = 0\). (1) Mendekati (penyebut \(-\)): \(f_p = \frac{340}{340 - 20}(8640) = \frac{340}{320}(8640) = \mathbf{9180\text{ Hz}}\). (2) Menjauhi (penyebut \(+\)): \(f_p = \frac{340}{340 + 20}(8640) = \frac{340}{360}(8640) = \mathbf{8160\text{ Hz}}\).</p>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 9: Sirene Mobil Polisi</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 48)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Sebuah sirene mobil polisi memancarkan frekuensi dominan \(f_s = 1600\text{ Hz}\). Kecepatan rambat bunyi di udara \(v = 343\text{ m/s}\). Anda diam di trotoar, sedangkan mobil polisi melaju dengan kecepatan \(v_s = 25{,}0\text{ m/s}\). Hitung frekuensi teramati jika mobil bergerak <strong>(1) mendekati</strong> Anda dan <strong>(2) menjauhi</strong> Anda.
+                </p>
+                <figure class="example-visual">
+                  <svg viewBox="0 0 540 100" class="svg-diagram" role="img" aria-label="Sketsa dua situasi mobil polisi berkecepatan 25 m/s mendekati lalu menjauhi pengamat diam di trotoar">
+                    <defs>
+                      <marker id="arw-ex9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c" />
+                      </marker>
+                    </defs>
+                    <rect x="8" y="8" width="256" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="136" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">(1) Mendekati (penyebut −v_s)</text>
+                    <rect x="30" y="42" width="44" height="20" rx="3" fill="#e11d48" />
+                    <text x="52" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Polisi</text>
+                    <line x1="78" y1="52" x2="122" y2="52" stroke="#be123c" stroke-width="2" marker-end="url(#arw-ex9)" />
+                    <text x="98" y="44" font-size="9" font-weight="700" fill="#be123c">25 m/s</text>
+                    <circle cx="215" cy="52" r="8" fill="#fde68a" stroke="#d97706" stroke-width="1.6" />
+                    <text x="215" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Anda (v_p = 0)</text>
+
+                    <rect x="276" y="8" width="256" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+                    <text x="404" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">(2) Menjauhi (penyebut +v_s)</text>
+                    <circle cx="315" cy="52" r="8" fill="#fde68a" stroke="#d97706" stroke-width="1.6" />
+                    <text x="315" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Anda (v_p = 0)</text>
+                    <rect x="405" y="42" width="44" height="20" rx="3" fill="#e11d48" />
+                    <text x="427" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Polisi</text>
+                    <line x1="453" y1="52" x2="498" y2="52" stroke="#be123c" stroke-width="2" marker-end="url(#arw-ex9)" />
+                    <text x="475" y="44" font-size="9" font-weight="700" fill="#be123c">25 m/s</text>
+                  </svg>
+                  <figcaption>Pada (1) jarak mengecil sehingga \(f_p \gt 1600\text{ Hz}\); pada (2) jarak membesar sehingga \(f_p \lt 1600\text{ Hz}\).</figcaption>
+                </figure>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Pengamat diam (\(v_p = 0\)) dan hanya sumber bergerak: gunakan \(f_p = \frac{v}{v \mp v_s} f_s\) (tanda \(-\) saat mendekat agar hasil lebih besar, \(+\) saat menjauh).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Karena \(v_s = 25\text{ m/s}\) sekitar \(7\%\) dari kecepatan bunyi \(343\text{ m/s}\), perubahan frekuensinya harus sekitar \(7\%\) dari \(1600\text{ Hz}\) (\(\approx \pm 110\text{–}125\text{ Hz}\)).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(1) Mendekati:</strong> \(f_p = \frac{343}{343 - 25{,}0}(1600\text{ Hz}) = \frac{343}{318}(1600) = 1725{,}8 \approx \mathbf{1726\text{ Hz}}\).<br />
+                    <strong>(2) Menjauhi:</strong> \(f_p = \frac{343}{343 + 25{,}0}(1600\text{ Hz}) = \frac{343}{368}(1600) = 1491{,}3 \approx \mathbf{1491\text{ Hz}}\).<br />
+                    <em>Cek jebakan:</em> sering terjadi salah balik tanda (\(+\) untuk mendekat); segera cek kewajaran: mendekat wajib lebih tinggi dari \(1600\text{ Hz}\)!
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Perhatikan kenaikan saat mendekat (\(+126\text{ Hz}\)) sedikit lebih besar daripada penurunan saat menjauh (\(-109\text{ Hz}\))—ciri khas ketidaksimetrian penyebut \(v \mp v_s\). ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 10: Peluit Stasiun &amp; Kereta Tanjung Karang (Jebakan km/jam)</span>
+                <span class="ref-badge">📚 Ref: PPT Materi Kuliah (Slide 50)</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  Deretan gerbong kereta api bergerak meninggalkan stasiun Tanjung Karang dengan kecepatan \(36\text{ km/jam}\). Seorang petugas yang berdiri diam di stasiun meniup peluit berfrekuensi \(1700\text{ Hz}\). Jika cepat rambat bunyi di udara \(340\text{ m/s}\), tentukan frekuensi peluit yang didengar oleh pengamat di dalam kereta api!
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Petugas peniup peluit adalah <strong>sumber diam</strong> (\(v_s = 0\)), sedangkan penumpang di kereta adalah <strong>pendengar bergerak menjauhi sumber</strong> (\(v_p\) pada pembilang bertanda minus). Konversi \(36\text{ km/jam}\) ke \(\text{m/s}\) terlebih dulu!</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Kereta menjauhi stasiun, jadi pendengar berlari searah rambat bunyi dan lebih jarang bertemu puncak gelombang → frekuensi harus turun di bawah \(1700\text{ Hz}\). Gunakan \(f_p = \frac{v - v_p}{v}f_s\).</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    Konversi satuan: \(v_p = 36\text{ km/jam} = \frac{36\,000\text{ m}}{3600\text{ s}} = 10\text{ m/s}\).<br />
+                    Substitusi dengan \(v_s = 0\):
+                    \[f_p = \frac{340 - 10}{340}(1700\text{ Hz}) = \frac{330}{340}(1700\text{ Hz}) = 330 \times 5 = \mathbf{1650\text{ Hz}}\]
+                    <em>Cek jebakan:</em> dua kesalahan fatal pada soal ini adalah (1) memasukkan \(36\) langsung tanpa dibagi \(3{,}6\) dan (2) menganggap petugas/kereta terbalik perannya sebagai sumber \(v_s\).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Kelajuan kereta \(10\text{ m/s}\) hanyalah \(\frac{10}{340} \approx 2{,}94\%\) kecepatan bunyi, sehingga frekuensi turun sebesar \(2{,}94\% \times 1700 = 50\text{ Hz}\) tepat menjadi \(1650\text{ Hz}\). ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Pengertian &amp; Konsep</span>
+                    <span class="qa-group-badge">Konsep</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini. Ajukan pertanyaan di chat untuk ditambahkan setelah disetujui.</p>
+                  </div>
+                </div>
+                <div class="qa-group is-kasus">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span>
+                    <span class="qa-group-badge">Kasus</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 5.7">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">Bagaimana jika ambulans mengejar mobil Anda, dan Anda juga ikut ngebut menjauh?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Tangani pembilang dan penyebut satu per satu terhadap <em>arah gerak masing-masing</em>: ambulans (sumber) bergerak <em>mendekati</em> Anda → penyebut \(v - v_s\); Anda (pendengar) bergerak <em>menjauhi</em> ambulans → pembilang \(v - v_p\). Jadi \(f_p = \frac{v - v_p}{v - v_s}f_s\).</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Mengapa saat mobil melaju dengan sirene, pengemudi mendengar nada asli \(f_s\)?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Di kerangka udara, mobil dan pengemudi bergerak bersamaan dengan kecepatan sama (\(v_p = v_s\)) ke arah yang sama (satu menjauh dari posisi gelombang, satu mendekat dengan nilai sama) sehingga \(\frac{v - v_s}{v - v_s} = 1 \implies f_p = f_s\).</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">APLIKASI</span>
+                  <p class="cue-question">Apakah arah frekuensi berubah perlahan saat mobil melintas tepat di depan kita?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Ya! Jika Anda berdiri agak di samping jalan (bukan di jalur tabrak), komponen kecepatan sepanjang garis pandang \(v_s\cos\theta\) meluncur mulus dari \(+v_s\) melalui \(0\) (saat tepat di depan Anda, \(f_p = f_s\)) menuju \(-v_s\).</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Efek Doppler</span>
+              <span class="kw-pill">Gerak Relatif</span>
+              <span class="kw-pill">Pembilang vp</span>
+              <span class="kw-pill">Penyebut vs</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ================================================================
+             SUBBAB 5.8
+             ================================================================ -->
+        <section class="subbab-row" id="subbab-8" data-subbab="5.8 Gelombang Kejut &amp; Aplikasi Akustik Biosistem">
+          <div class="col-content">
+            <div class="subbab-heading">
+              <span class="subbab-num is-emerald">5.8</span>
+              <h2>Gelombang Kejut, Dentuman Sonik &amp; Aplikasi Akustik Biosistem</h2>
+            </div>
+
+            <div class="card-feynman">
+              <div class="card-eyebrow">✈️ Hook Fenomena &amp; Intuisi Feynman</div>
+              <p>
+                Di Subbab 5.7 kita berhenti di \(v_s \lt v\). Apa yang terjadi kalau pesawat jet nekat melaju <strong>sama cepat</strong> atau <strong>lebih cepat</strong> daripada bunyi yang ia pancarkan sendiri (\(v_{\text{obj}} \gt v\))? Sama seperti bebek yang berenang atau perahu motor yang melaju lebih cepat dari riak air dan meninggalkan <strong>gelombang haluan (<em>bow wave</em>) berbentuk huruf V</strong> di belakangnya (Slide 57), pesawat supersonik berlari mendahului bunyinya sendiri!
+              </p>
+              <p>
+                Semua bola muka gelombang yang dipancarkan sebelumnya saling menumpuk membentuk garis selubung kerucut tajam yang disebut <strong>gelombang kejut (<em>shock wave</em>)</strong> (Slides 56 &amp; 58). Sepanjang tepi kerucut ini tekanan melonjak ekstrem. Ketika kerucut itu menyapu pendengar di darat, telinga menerima akumulasi energi dalam sekejap sebagai ledakan menggelegar—<strong>dentuman sonik (<em>sonic boom</em>)</strong>! Bahkan pesawat menghasilkan <em>dua</em> dentuman sangat rapat: satu dari kerucut depan (hidung) dan satu dari kerucut belakang (ekor).
+              </p>
+              <div class="rule-star">
+                <span class="rule-star-icon">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif Supersonik:</strong> Pesawat supersonik tidak berbunyi sebelum kerucut gelombangnya menyentuh kita—ketika pesawat terlihat sudah melintas lewat, barulah dentuman sonik tiba! Makin besar kelajuan pesawat di atas laju bunyi, makin <em>runcing (sempit)</em> sudut kerucut kejutnya.
+                </div>
+              </div>
+            </div>
+
+            <div class="card-formula">
+              <div class="card-eyebrow">📐 Sudut Kerucut Mach &amp; Bilangan Mach</div>
+              <div class="caution-pre">
+                ⚠️ <strong>Batas Pakai Sebelum Rumus:</strong> Persamaan \(\sin\theta = v/v_{\text{obj}}\) <strong>hanya berlaku untuk gerak supersonik</strong> (\(v_{\text{obj}} \gt v\), yaitu \(M \gt 1\)), karena nilai sinus tidak mungkin melebihi \(1\). Ingat pula: <em>sonic boom</em> tidak hanya terjadi sekali saat pesawat "menembus batas suara", melainkan terseret terus di belakang pesawat sepanjang penerbangan supersoniknya!
+              </div>
+              <div class="formula-grid">
+                <div class="formula-item">
+                  <div class="formula-math">\[\sin\theta = \frac{v}{v_{\text{obj}}} = \frac{1}{M}\]</div>
+                  <p class="formula-caption">Sudut setengah-kerucut gelombang kejut (Eq. 12-5 pada Slide 56).</p>
+                </div>
+                <div class="formula-item">
+                  <div class="formula-math">\[M = \frac{v_{\text{obj}}}{v}\]</div>
+                  <p class="formula-caption">Bilangan Mach: rasio kelajuan objek terhadap cepat rambat bunyi setempat.</p>
+                </div>
+              </div>
+              <div class="symbol-legend">
+                <div class="symbol-legend-title">Keterangan Lambang Baru</div>
+                <span class="symbol-chip">\(v_{\text{obj}}\) = kelajuan objek / pesawat supersonik (\(\text{m/s}\))</span>
+                <span class="symbol-chip">\(\theta\) = sudut setengah-kerucut gelombang kejut (\(^\circ\) atau \(\text{rad}\))</span>
+                <span class="symbol-chip">\(M\) = bilangan Mach (tanpa satuan)</span>
+              </div>
+              <div class="formula-sign-check">
+                <strong>Uji Batas Ekstrem:</strong> Saat tepat menembus suara (\(v_{\text{obj}} = v \implies M = 1\)), \(\sin\theta = 1 \implies \theta = 90^\circ\): kerucutnya rata membentuk bidang tegak lurus di hidung pesawat ("dinding suara"). Saat \(v_{\text{obj}} \to 2v\) (\(M = 2\)), \(\sin\theta = 0{,}5 \implies \theta = 30^\circ\).
+              </div>
+              <div class="aside-box">
+                <strong>An Aside — Aplikasi Kasus Teknik Pertanian &amp; Biosistem Unpad (Riset Deteksi Rayap Non-Destruktif, Slides 62–65):</strong><br />
+                Seluruh konsep bab ini—kecepatan rambat bergantung suhu, filter bising, analisis waktu, dan spektrum frekuensi—hadir nyata dalam riset <em>M. Achirul Nanda dkk.</em> untuk mendeteksi serangan rayap tanah (<em>Coptotermes curvignathus</em>) di dalam kayu tanpa merusaknya:<br />
+                1. <strong>Emisi Akustik &amp; Suhu:</strong> aktivitas rayap menimbulkan getaran akustik mikro serta menghangatkan papan kayu (rata-rata naik \(0{,}101^\circ\text{C}\)). Karena bunyi lebih cepat pada suhu lebih tinggi (persamaan di slide: \(v = 331{,}5 + 0{,}61\,T\)), suhu mempercepat rambat gelombang akustik di dalam kayu, disertai interaksi <em>reflectance, absorbance</em>, dan <em>transmittance</em>.<br />
+                2. <strong>Penyaringan Bising &amp; Domain Waktu:</strong> sinyal akustik mentah dipisahkan dari <em>environmental noise</em> lewat <em>noise filter</em> &amp; normalisasi, lalu diekstrak fitur temporalnya (seperti energi temporal, entropi, dan <em>temporal zero crossing rate</em>).<br />
+                3. <strong>Domain Frekuensi (FFT) &amp; Kecerdasan Buatan:</strong> seperti analisis timbre overtone di 5.4, transformasi <strong>FFT (Fast Fourier Transform)</strong> mengubah sinyal domain waktu menjadi spektrum frekuensi (Hz). Fitur <em>zero moment power</em> dari spektrum frekuensi dipadukan dengan kadar air kayu dan algoritma klasifikasi (SVM/ANN/Boruta) mampu mendeteksi keberadaan rayap hingga akurasi \(\approx 91{,}8\%\text{–}97{,}2\%\) serta memprediksi ukuran populasinya!
+              </div>
+            </div>
+
+            <figure class="card-visual">
+              <div class="visual-header">🖼️ Diagram Bicara: Kerucut Gelombang Kejut Mach &amp; Pipeline Akustik Rayap</div>
+              <svg class="svg-diagram" viewBox="0 0 640 245" role="img" aria-label="Panel A kerucut gelombang kejut supersonik dengan sudut theta sin theta = v per v_obj dan front-tail shock wave; Panel B alur deteksi akustik rayap">
+                <defs>
+                  <marker id="arw-48" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                  </marker>
+                  <marker id="arw-48r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+                  </marker>
+                </defs>
+                <!-- Panel A: Shock cone -->
+                <rect x="10" y="10" width="370" height="225" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="22" y="30" font-size="11.5" font-weight="700" fill="#0f172a">A. Pembentukan Kerucut Gelombang Kejut (v_obj &gt; v)</text>
+                <!-- Wave circles -->
+                <circle cx="115" cy="115" r="56" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+                <circle cx="195" cy="115" r="36" fill="none" stroke="#0284c7" stroke-width="1.6" />
+                <circle cx="275" cy="115" r="16" fill="none" stroke="#0369a1" stroke-width="1.8" />
+                <!-- Flight axis -->
+                <line x1="50" y1="115" x2="350" y2="115" stroke="#64748b" stroke-dasharray="4 3" />
+                <!-- Cone envelope lines tangent to circles from nose (318,115) -->
+                <line x1="318" y1="115" x2="78" y2="42" stroke="#e11d48" stroke-width="2.4" />
+                <line x1="318" y1="115" x2="78" y2="188" stroke="#e11d48" stroke-width="2.4" />
+                <!-- Radius vt perpendicular -->
+                <line x1="115" y1="115" x2="99" y2="54" stroke="#0f766e" stroke-width="2" marker-end="url(#arw-48)" />
+                <text x="80" y="88" font-size="10.5" font-weight="700" fill="#0f766e">vt</text>
+                <text x="200" y="130" font-size="10.5" font-weight="700" fill="#334155">v_obj · t</text>
+                <!-- Angle arc -->
+                <path d="M 278 115 A 40 40 0 0 1 281 103" fill="none" stroke="#be123c" stroke-width="2" />
+                <text x="262" y="106" font-size="11" font-weight="700" fill="#be123c">θ</text>
+                <!-- Jet dot -->
+                <polygon points="318,115 304,109 308,115 304,121" fill="#e11d48" />
+                <text x="322" y="118" font-size="9.5" font-weight="700" fill="#e11d48">Jet</text>
+                <!-- Ground boom strip -->
+                <line x1="25" y1="205" x2="365" y2="205" stroke="#475569" stroke-width="2" />
+                <text x="30" y="222" font-size="9.5" fill="#334155">A: dentuman lewat | B: tepat kena sonic boom | C: masih sunyi!</text>
+                <circle cx="95" cy="200" r="4" fill="#94a3b8" />
+                <circle cx="170" cy="200" r="4" fill="#e11d48" />
+                <circle cx="335" cy="200" r="4" fill="#16a34a" />
+                <text x="83" y="196" font-size="9" fill="#64748b">A</text>
+                <text x="158" y="196" font-size="9" font-weight="700" fill="#e11d48">B</text>
+                <text x="323" y="196" font-size="9" font-weight="700" fill="#16a34a">C</text>
+
+                <!-- Panel B: Bioacoustic pipeline -->
+                <rect x="390" y="10" width="240" height="225" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="402" y="30" font-size="11" font-weight="700" fill="#0f172a">B. Deteksi Akustik Rayap (Unpad)</text>
+                <rect x="415" y="45" width="190" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" />
+                <text x="510" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">1. Emisi Akustik + Suhu Kayu</text>
+                <line x1="510" y1="77" x2="510" y2="95" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arw-48)" />
+
+                <rect x="415" y="96" width="190" height="32" rx="6" fill="#e0f2fe" stroke="#0284c7" />
+                <text x="510" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#075985">2. Noise Filter &amp; Fitur Waktu</text>
+                <line x1="510" y1="128" x2="510" y2="146" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arw-48)" />
+
+                <rect x="415" y="147" width="190" height="32" rx="6" fill="#ede9fe" stroke="#7c3aed" />
+                <text x="510" y="167" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">3. FFT → Spektrum Frekuensi (Hz)</text>
+                <line x1="510" y1="179" x2="510" y2="196" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arw-48)" />
+
+                <rect x="415" y="197" width="190" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" />
+                <text x="510" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">4. Klasifikasi Normal vs Terserang</text>
+              </svg>
+              <figcaption>
+                (A) Segitiga siku-siku antara titik pancar lama dan hidung pesawat saat ini memberikan \(\sin\theta = vt / (v_{\text{obj}} t) = v / v_{\text{obj}}\). Pengamat C di depan pesawat belum mendengar apa pun sampai tepi kerucut mencapainya. (B) Alur pemrosesan sinyal akustik–termal untuk diagnosis rayap kayu non-destruktif (Slides 62–65).
+              </figcaption>
+            </figure>
+
+            <div class="card-derivation">
+              <div class="card-eyebrow">🧬 Peta Turunan: Geometri Kerucut Gelombang Kejut</div>
+              <ol class="step-list">
+                <li class="step-item">
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    Dalam selang waktu \(t\) sejak memancarkan pulsa dari titik lama, pesawat maju sejauh sisi miring (hipotenusa) segitiga siku-siku:
+                    <div class="math-block">\[s_{\text{obj}} = v_{\text{obj}}\,t\]</div>
+                  </div>
+                </li>
+                <li class="step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    Sementara itu, bola muka gelombang dari titik lama hanya mengembang dengan jari-jari \(r = v\,t\) yang tegak lurus terhadap garis selubung kerucut (sisi depan sudut \(\theta\)):
+                    <div class="math-block">\[\sin\theta = \frac{\text{sisi depan}}{\text{sisi miring}} = \frac{v\,t}{v_{\text{obj}}\,t} = \frac{v}{v_{\text{obj}}} = \frac{1}{M}\]</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="condition-box">
+                <strong>Syarat Berlaku:</strong> Kerucut Mach hanya terbentuk jika \(v_{\text{obj}} \gt v\) (\(M \gt 1\)) dan medium seragam sepanjang ketinggian. Jika pesawat mendaki atau udara di atas jauh lebih dingin, kerucut sedikit melengkung.
+              </div>
+            </div>
+
+            <div class="card-checkpoint">
+              <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 8</span></div>
+              <div class="checkpoint-body">
+                <p>Jika sebuah pesawat jet tempur mempercepat lajunya dari Mach \(1{,}5\) menjadi Mach \(2{,}5\), apakah sudut kerucut gelombang kejut \(\theta\) menjadi lebih lebar atau lebih sempit (runcing)?</p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+              <div class="checkpoint-answer">
+                <p><strong>Jawaban:</strong> Menjadi <strong>lebih sempit / runcing</strong>! Karena \(\sin\theta = 1/M\), saat \(M\) naik dari \(1{,}5 \to 2{,}5\), nilai \(\sin\theta\) turun dari \(0{,}667 \to 0{,}400\), sehingga sudut \(\theta\) mengecil dari \(41{,}8^\circ\) menjadi \(23{,}6^\circ\).</p>
+              </div>
+            </div>
+
+            <div class="card-example">
+              <div class="card-eyebrow">
+                <span>🧪 Contoh Soal 11: Pesawat Supersonik &amp; Efek Suhu Akustik Biosistem (Bertingkat)</span>
+                <span class="ref-badge">📚 Ref: Giancoli Bab 12 (Slide 56) &amp; Slide 63</span>
+              </div>
+              <div class="example-problem">
+                <p>
+                  <strong>(a)</strong> Sebuah pesawat jet terbang mendatar dengan bilangan Mach \(M = 2{,}0\) di udara \(20^\circ\text{C}\) (\(v = 343\text{ m/s}\)). Tentukan kelajuan pesawat \(v_{\text{obj}}\) dan sudut setengah-kerucut gelombang kejut \(\theta\).<br />
+                  <strong>(b)</strong> Pesawat terbang pada ketinggian \(h = 3000\text{ m}\). Seberapa jauh ke depan (jarak horizontal \(x\)) pesawat sudah melintas melampaui pengamat tepat saat <em>sonic boom</em> pertama menyapu pengamat?<br />
+                  <strong>(c)</strong> Cek kasus aplikasi biosistem (Slide 63): dengan persamaan \(v = 331{,}5 + 0{,}61\,T\), hitung perubahan cepat rambat bunyi di udara sekitar papan kayu ketika suhu naik dari \(25^\circ\text{C}\) ke \(30^\circ\text{C}\).
+                </p>
+              </div>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Untuk kerucut kejut, \(\sin\theta = 1/M\) mengunci sudut kerucut, lalu geometri segitiga siku-siku \(\tan\theta = h/x\) menghubungkan ketinggian \(h\) dengan posisi horizontal pesawat \(x\). Untuk perubahan suhu, pakai relasi linear \(v(T)\).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Pada saat selubung kerucut menyentuh pengamat di tanah, garis selubung kerucut membentuk sudut \(\theta\) terhadap lintasan horizontal pesawat (dan terhadap permukaan tanah). Maka tinggi \(h\) adalah sisi depan sudut \(\theta\), sedangkan jarak horizontal \(x\) adalah sisi sampingnya.</p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p>
+                    <strong>(a)</strong> \(v_{\text{obj}} = M\cdot v = 2{,}0(343\text{ m/s}) = \mathbf{686\text{ m/s}}\); \(\quad \sin\theta = \frac{1}{2{,}0} = 0{,}50 \implies \theta = \mathbf{30^\circ}\).<br />
+                    <strong>(b)</strong> Dari segitiga siku-siku kerucut di atas pengamat:
+                    \[x = \frac{h}{\tan\theta} = \frac{3000\text{ m}}{\tan 30^\circ} = 3000\sqrt{3}\text{ m} \approx \mathbf{5196\text{ m}} \approx 5{,}20\text{ km}.\]
+                    <strong>(c)</strong> Pada \(T = 25^\circ\text{C}\): \(v_{25} = 331{,}5 + 0{,}61(25) = \mathbf{346{,}75\text{ m/s}}\). Pada \(T = 30^\circ\text{C}\): \(v_{30} = 331{,}5 + 0{,}61(30) = \mathbf{349{,}80\text{ m/s}}\) (meningkat \(\Delta v = +3{,}05\text{ m/s}\)).<br />
+                    <em>Cek jebakan:</em> di (b), jangan menulis \(x = h\tan\theta\)! Sudut \(\theta = 30^\circ\) berada di puncak kerucut (hidung pesawat) menghadap sumbu horizontal, sehingga jarak horizontal \(x\) lebih <em>panjang</em> daripada \(h\).
+                  </p>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Jet sudah melesat lebih dari \(5\text{ km}\) di depan kita sebelum suara dentumannya jatuh dari ketinggian \(3\text{ km}\)—tidak heran saat suara terdengar, pesawatnya tampak sudah jauh di ufuk depan. Pada kasus kayu, kenaikan \(5^\circ\text{C}\) menambah laju rambat sekitar \(3\text{ m/s}\), sejalan dengan \(0{,}61 \times 5 = 3{,}05\). ✓</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-qa">
+              <div class="card-eyebrow">💬 Pojok Diskusi &amp; Q&amp;A Saya</div>
+              <div class="qa-split">
+                <div class="qa-group is-konsep">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Pengertian &amp; Konsep</span>
+                    <span class="qa-group-badge">Konsep</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan diskusi konsep untuk subbab ini. Ajukan pertanyaan di chat untuk ditambahkan setelah disetujui.</p>
+                  </div>
+                </div>
+                <div class="qa-group is-kasus">
+                  <div class="qa-group-head">
+                    <span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span>
+                    <span class="qa-group-badge">Kasus</span>
+                  </div>
+                  <div class="qa-list">
+                    <p class="qa-empty">Belum ada catatan kasus nyata atau hitungan tambahan untuk subbab ini.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-cornell" aria-label="Pemantik Cornell Subbab 5.8">
+            <div class="cornell-header">Pemantik Cornell</div>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-jebakan">JEBAKAN</span>
+                  <p class="cue-question">Apakah dentuman sonik hanya terjadi tepat sekali saat pesawat menyentuh Mach 1?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Salah! Itu mitos umum. Selama pesawat terbang supersonik (\(M \gt 1\)), ia terus-menerus menyeret kerucut gelombang kejut di belakangnya—jadi setiap orang di sepanjang jalur daratnya mendengar dentuman sonik tepat saat tepi kerucut melintasinya.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-logika">LOGIKA</span>
+                  <p class="cue-question">Mengapa FFT penting sekali dalam sistem deteksi rayap berbasis akustik?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Di domain waktu, suara rayap tercampur bising lingkungan (angin, lalu lintas). Dengan <em>noise filter</em> dan FFT ke domain frekuensi (Hz), perbedaan pola spektrum frekuensi antara kayu normal dan kayu terserang rayap tampak jauh lebih jelas untuk klasifikasi.</p>
+              </div>
+            </article>
+            <article class="cornell-cue">
+              <button type="button" class="cue-trigger" aria-expanded="false">
+                <div class="cue-meta">
+                  <span class="cue-badge is-aplikasi">APLIKASI</span>
+                  <p class="cue-question">Mengapa sensor suhu ikut dipasang bersama sensor akustik di detektor rayap?</p>
+                </div>
+                <span class="cue-chevron">▼</span>
+              </button>
+              <div class="cue-answer">
+                <p>Aktivitas koloni rayap menghasilkan panas metabolik yang sedikit menaikkan suhu papan kayu (rata-rata \(+0{,}101^\circ\text{C}\)), memengaruhi cepat rambat akustik, sekaligus memberi fitur tambahan untuk memprediksi ukuran populasi rayap secara akurat.</p>
+              </div>
+            </article>
+            <div class="cornell-keywords">
+              <span class="kw-pill">Gelombang Kejut</span>
+              <span class="kw-pill">Sonic Boom</span>
+              <span class="kw-pill">Bilangan Mach</span>
+              <span class="kw-pill">FFT Bioakustik</span>
+            </div>
+          </aside>
+        </section>
+      </div>
+
+      <footer class="note-summary">
+        <div class="summary-title-row">
+          <span class="summary-pill">📌 Ringkasan Utama Bab 05: Bunyi</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card is-teal">
+            <h3>1. Rambat, Gema &amp; Desibel</h3>
+            <p>Bunyi adalah gelombang longitudinal bermedium dengan \(v = \lambda f\) (\(v_{\text{udara}} \approx 331 + 0{,}6\,T\)). Gema/sonar/USG memakai lintasan pulang-pergi \(t = 2d/v\). Skala desibel \(\beta = 10\log_{10}(I/I_0)\) mengubah rentang triliunan intensitas; batas aman kerja \(85\text{ dB}\) (8 jam) menyusut separuh tiap \(+3\text{ dB}\).</p>
+          </div>
+          <div class="summary-card is-violet">
+            <h3>2. Dawai, Pipa Organa &amp; Resonansi</h3>
+            <p>Dawai dan pipa terbuka memiliki semua harmonik \(f_n = n\frac{v}{2L}\), sedangkan pipa tertutup hanya menghasilkan harmonik ganjil \(f_n = n\frac{v}{4L}\) (\(n=1,3,5,\dots\)). Resonansi kolom udara terjadi di \(L_n = \frac{2n-1}{4}\lambda\), dan <em>timbre</em> lahir dari superposisi overtone.</p>
+          </div>
+          <div class="summary-card is-rose">
+            <h3>3. Pelayangan, Doppler &amp; Kejut</h3>
+            <p>Dua frekuensi berdekatan menghasilkan pelayangan \(f_{\text{layang}} = |f_1 - f_2|\). Gerak relatif menggeser frekuensi sesuai \(f_p = \frac{v \pm v_p}{v \pm v_s}f_s\). Gerak supersonik membentuk kerucut kejut \(\sin\theta = v/v_{\text{obj}}\), dan analisis spektrum FFT + suhu dimanfaatkan dalam deteksi bioakustik modern.</p>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
