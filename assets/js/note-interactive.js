@@ -24,16 +24,16 @@
     }
   }
 
-  function syncToggleAllButton(toggleAllBtn, cues) {
+  function syncToggleAllButton(toggleAllBtn, items) {
     if (!toggleAllBtn) {
       return;
     }
-    if (cues.length === 0) {
+    if (items.length === 0) {
       toggleAllBtn.disabled = true;
       return;
     }
-    var allOpen = cues.every(function (cue) {
-      return cue.classList.contains("is-open");
+    var allOpen = items.every(function (el) {
+      return el.classList.contains("is-open");
     });
     toggleAllBtn.setAttribute("aria-pressed", allOpen ? "true" : "false");
     toggleAllBtn.classList.toggle("is-active", allOpen);
@@ -50,8 +50,21 @@
     }
   }
 
+  function setCheckpointState(cp, open) {
+    cp.classList.toggle("is-open", open);
+    var btn = cp.querySelector(".checkpoint-toggle");
+    if (btn) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open
+        ? "🙈 Tutup Jawaban Checkpoint"
+        : "👁️ Cek Jawaban Checkpoint";
+    }
+  }
+
   function setupCornellToggles() {
     var cues = Array.prototype.slice.call(document.querySelectorAll(".cornell-cue"));
+    var checkpoints = Array.prototype.slice.call(document.querySelectorAll(".card-checkpoint"));
+    var allItems = cues.concat(checkpoints);
     var toggleAllBtn = document.getElementById("btn-toggle-all-cues");
 
     cues.forEach(function (cue) {
@@ -62,24 +75,39 @@
       trigger.addEventListener("click", function () {
         var nextState = !cue.classList.contains("is-open");
         setCueState(cue, nextState);
-        syncToggleAllButton(toggleAllBtn, cues);
+        syncToggleAllButton(toggleAllBtn, allItems);
+      });
+    });
+
+    checkpoints.forEach(function (cp) {
+      var btn = cp.querySelector(".checkpoint-toggle");
+      if (!btn) {
+        return;
+      }
+      btn.addEventListener("click", function () {
+        var nextState = !cp.classList.contains("is-open");
+        setCheckpointState(cp, nextState);
+        syncToggleAllButton(toggleAllBtn, allItems);
       });
     });
 
     if (toggleAllBtn) {
       toggleAllBtn.addEventListener("click", function () {
-        var allOpen = cues.every(function (cue) {
-          return cue.classList.contains("is-open");
+        var allOpen = allItems.every(function (el) {
+          return el.classList.contains("is-open");
         });
         var nextState = !allOpen;
         cues.forEach(function (cue) {
           setCueState(cue, nextState);
         });
-        syncToggleAllButton(toggleAllBtn, cues);
+        checkpoints.forEach(function (cp) {
+          setCheckpointState(cp, nextState);
+        });
+        syncToggleAllButton(toggleAllBtn, allItems);
       });
     }
 
-    syncToggleAllButton(toggleAllBtn, cues);
+    syncToggleAllButton(toggleAllBtn, allItems);
   }
 
   function setupDotGridToggle() {

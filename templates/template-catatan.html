@@ -86,37 +86,73 @@
       </header>
 
       <!-- =====================================================================
+           1b. PEMBUKA BAB: TARGET BELAJAR & KEY IDEAS (KERANGKA HALLIDAY)
+           ===================================================================== -->
+      <section class="chapter-opener" aria-label="Target Belajar dan Inti Cepat">
+        <div class="opener-grid">
+          <div class="opener-col">
+            <div class="opener-head">🎯 Target Belajar (Learning Objectives)</div>
+            <ol class="opener-list">
+              <li>Membedakan posisi \(x\), kecepatan \(v\), dan percepatan \(a\) dari fenomena nyata maupun kemiringan grafik.</li>
+              <li>Mengenali syarat mutlak berlakunya rumus GLBB dan kapan harus kembali ke definisi integral.</li>
+              <li>Menjelaskan makna geometris faktor \(\frac{1}{2}\) pada \(\frac{1}{2}at^2\) lewat luas area grafik \(v\text{--}t\).</li>
+              <li>Menyelesaikan soal pengereman bertingkat lewat 4 tahap: <strong>KEY IDEA → Reasoning → Hitungan → Makna Fisis</strong>.</li>
+            </ol>
+          </div>
+          <div class="opener-col is-key-ideas">
+            <div class="opener-head">💡 Inti Cepat (Key Ideas)</div>
+            <ul class="opener-list">
+              <li><strong>Turunan (Kemiringan):</strong> \(v = \frac{dx}{dt}\) dan \(a = \frac{dv}{dt}\) bekerja pada semua jenis gerak.</li>
+              <li><strong>Integral (Luas Area):</strong> perpindahan \(\Delta x\) sama persis dengan luas di bawah grafik \(v\text{--}t\).</li>
+              <li><strong>Rumus Kunci GLBB</strong> (hanya sah bila \(a\) konstan): \(v = v_0 + at\), \(\Delta x = v_0 t + \frac{1}{2}at^2\), dan \(v^2 = v_0^2 + 2a\Delta x\).</li>
+              <li><strong>Uji Arah:</strong> \(v\) dan \(a\) searah berarti <em>dipercepat</em>; berlawanan arah berarti <em>diperlambat</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
            2. BODY: BARIS SUBBAB 2-KOLOM (KIRI ~67% MATERI | KANAN ~33% CORNELL)
            ===================================================================== -->
       <div class="subbab-list">
 
         <!-- SUBBAB 0.1 -->
         <section class="subbab-row" id="subbab-1" data-subbab="0.1 Kenapa Rumus Jarak Ada Angka 1/2?">
-          <!-- KOLOM KIRI: FEYNMAN + RUMUS DASAR + VISUAL + ELABORASI -->
+          <!-- KOLOM KIRI: HOOK FEYNMAN + ATURAN ★ + RUMUS (CAUTION + UJI TANDA + ASIDE) + DIAGRAM BICARA + PETA TURUNAN + CHECKPOINT + CONTOH 4-TAHAP -->
           <div class="col-content">
             <div class="subbab-heading">
               <span class="subbab-num">0.1</span>
               <h2>Kenapa Rumus Jarak Ada Angka <span class="highlighter-rose">½</span>-nya?</h2>
             </div>
 
-            <!-- BLOK TEAL: INTUISI FEYNMAN -->
+            <!-- BLOK TEAL: HOOK FENOMENA + CERITA FEYNMAN + ★ ATURAN KUALITATIF -->
             <div class="card-feynman">
               <div class="card-eyebrow">
-                <span>🧠 Intuisi Feynman (Bayangkan Dulu!)</span>
+                <span>🧠 Hook Fenomena &amp; Intuisi Feynman (Galileo s.d. Lampu Merah)</span>
+                <span class="card-tag">Cerita → Aturan ★</span>
               </div>
               <p>
-                Bayangkan kamu naik motor dari lampu merah: di detik awal kecepatanmu \(v_0\), lalu kamu tarik gas secara konstan sehingga tiap detik kecepatan bertambah sebesar \(a\).
+                Pada abad ke-17 sebelum ada <em>stopwatch</em> digital, <strong>Galileo Galilei</strong> kesulitan mengukur gerak benda jatuh karena terlalu cepat. Trik jeniusnya adalah memperlambat jatuh dengan menggelindingkan bola di bidang miring landai sambil menakar waktu memakai tetesan air! Ia menemukan bahwa gerak dipercepat bukanlah benda yang langsung melesat tetap, melainkan benda yang lajunya bertambah <strong>rata</strong> setiap detik.
               </p>
               <p>
-                Jika kamu <em>tidak menambah gas</em>, jarak tempuhmu hanya \(v_0 t\) (berbentuk <strong>persegi panjang</strong>). Karena kamu mengegas rata, ada <strong>tambahan jarak berbentuk segitiga</strong> — dan luas segitiga selalu membawa faktor <strong>\(\frac{1}{2} \times \text{alas} \times \text{tinggi}\)</strong>!
+                Bayangkan sekarang kamu mengendarai motor dari lampu merah dengan laju awal \(v_0\), lalu menarik gas tetap rata sehingga tiap detik kecepatan bertambah \(a\). Kalau tidak mengegas, jarakmu hanya \(v_0 t\) (persegi panjang). Karena lajumu mendaki rata dari \(v_0\) ke \(v_0 + at\), muncul <strong>tambahan jarak berbentuk segitiga</strong> — dan luas segitiga selalu membawa faktor <strong>\(\frac{1}{2} \times \text{alas} \times \text{tinggi}\)</strong>!
               </p>
+              <div class="rule-star">
+                <span class="rule-star-icon" aria-hidden="true">★</span>
+                <div class="rule-star-body">
+                  <strong>Aturan Kualitatif:</strong> Gerak baru boleh disebut berubah beraturan (GLBB) jika perubahan kecepatan per detik (\(a\)) tetap konstan. Bila arah percepatan \(a\) searah dengan kecepatan \(v\), laju membesar; bila berlawanan, benda melambat.
+                </div>
+              </div>
             </div>
 
-            <!-- BLOK CORAL/ROSE: RUMUS DASAR (AKAR KONSEP) -->
+            <!-- BLOK CORAL/ROSE: CAUTION SEBELUM RUMUS + RUMUS DASAR + UJI TANDA + AN ASIDE -->
             <div class="card-formula">
               <div class="card-eyebrow">
                 <span>🔑 Rumus Dasar (Cukup Pegang 2 Definisi Ini)</span>
                 <span class="card-tag">Akar Konsep</span>
+              </div>
+              <div class="caution-pre">
+                <strong>⚠️ Peringatan Batas Pakai (Baca Sebelum Memakai Rumus!):</strong> Rumus dasar turunan \(v = dx/dt\) dan \(a = dv/dt\) berlaku universal untuk semua benda. Sebaliknya, rumus instan GLBB (\(\Delta x = v_0 t + \frac{1}{2}at^2\)) <em>hanya berlaku jika percepatan \(a\) konstan</em> — bukan untuk mobil yang gas dan remnya berubah-ubah tiap detik!
               </div>
               <div class="formula-grid">
                 <div class="formula-item">
@@ -136,66 +172,87 @@
                 <span class="symbol-chip">\(a\) = percepatan (\(\text{m/s}^2\))</span>
                 <span class="symbol-chip">\(t\) = waktu (\(\text{s}\))</span>
               </div>
+              <div class="formula-sign-check">
+                <strong>🧭 Uji Tanda &amp; Tips Pengerjaan (<em>Working a Problem</em>):</strong> Cek tanda \(v\) dan \(a\)! Jika keduanya bertanda sama (\(v \cdot a \gt 0\)), benda <strong>dipercepat</strong>; jika berlawanan tanda (\(v \cdot a \lt 0\)), benda <strong>diperlambat</strong>. Selalu tetapkan arah sumbu \(+\) di sketsa <em>sebelum</em> memasukkan angka agar tanda minus tidak tertukar!
+              </div>
+              <div class="aside-box">
+                <strong>📌 An Aside (Koneksi Lintas Bab):</strong> Pola rantai turunan \(\text{posisi} \to \text{laju} \to \text{percepatan}\) muncul berulang di Fisika! Di <strong>Gerak Rotasi</strong>, bentuknya kembar persis sama (\(\theta \xrightarrow{d/dt} \omega \xrightarrow{d/dt} \alpha\)), dan di <strong>Listrik Dinamis</strong> arus listrik pun didefinisikan dengan pola laju yang sama (\(I = dq/dt\)).
+              </div>
             </div>
 
-            <!-- BLOK PUTIH: VISUAL DIAGRAM SVG PRESISI -->
+            <!-- BLOK PUTIH: DIAGRAM BICARA (SVG DENGAN CALLOUT ANOTASI) -->
             <figure class="card-visual">
               <div class="visual-header">
-                <span>📐 Visual Fisika (SVG Presisi): Luas di Bawah Grafik \(v\text{--}t\) = Perpindahan \(\Delta x\)</span>
-                <span class="visual-type">Diagram Teknis</span>
+                <span>📐 Diagram Bicara (SVG Presisi): Luas di Bawah Grafik \(v\text{--}t\) = Perpindahan \(\Delta x\)</span>
+                <span class="visual-type">Diagram Ber-Anotasi</span>
               </div>
-              <svg viewBox="0 0 580 225" class="svg-diagram" role="img" aria-label="Grafik kecepatan terhadap waktu dengan luas persegi panjang v0 kali t dan segitiga setengah a t kuadrat">
+              <svg viewBox="0 0 580 245" class="svg-diagram" role="img" aria-label="Grafik kecepatan terhadap waktu dengan callout Diagram Bicara yang menunjuk ke kemiringan konstan dan area segitiga asal faktor setengah">
                 <defs>
                   <marker id="arrow-demo-01" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
                   </marker>
+                  <marker id="arrow-demo-callout" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                  </marker>
                 </defs>
 
-                <!-- Shaded areas -->
-                <rect x="74" y="118" width="266" height="66" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.5" />
-                <polygon points="74,118 340,118 340,42" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5" />
+                <!-- Shaded areas (shifted +20px in Y for top callout room) -->
+                <rect x="74" y="138" width="256" height="66" fill="#ccfbf1" stroke="#14b8a6" stroke-width="1.5" />
+                <polygon points="74,138 330,138 330,62" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5" />
 
                 <!-- Coordinate axes -->
-                <line x1="74" y1="184" x2="395" y2="184" stroke="#334155" stroke-width="2" marker-end="url(#arrow-demo-01)" />
-                <line x1="74" y1="184" x2="74" y2="18" stroke="#334155" stroke-width="2" marker-end="url(#arrow-demo-01)" />
+                <line x1="74" y1="204" x2="376" y2="204" stroke="#334155" stroke-width="2" marker-end="url(#arrow-demo-01)" />
+                <line x1="74" y1="204" x2="74" y2="34" stroke="#334155" stroke-width="2" marker-end="url(#arrow-demo-01)" />
 
                 <!-- Velocity line -->
-                <line x1="74" y1="118" x2="340" y2="42" stroke="#e11d48" stroke-width="3" />
-                <circle cx="74" cy="118" r="4.5" fill="#e11d48" />
-                <circle cx="340" cy="42" r="4.5" fill="#e11d48" />
+                <line x1="74" y1="138" x2="330" y2="62" stroke="#e11d48" stroke-width="3" />
+                <circle cx="74" cy="138" r="4.5" fill="#e11d48" />
+                <circle cx="330" cy="62" r="4.5" fill="#e11d48" />
 
                 <!-- Dashed projection -->
-                <line x1="74" y1="42" x2="340" y2="42" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
+                <line x1="74" y1="62" x2="330" y2="62" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
 
                 <!-- Axis & value labels -->
-                <text x="403" y="188" font-size="12.5" font-weight="700" fill="#334155">t (waktu)</text>
-                <text x="61" y="15" font-size="13" font-weight="700" fill="#334155">v</text>
-                <text x="48" y="122" font-size="12.5" font-weight="700" fill="#0f766e">v₀</text>
-                <text x="24" y="46" font-size="12" font-weight="700" fill="#be123c">v₀ + at</text>
-                <text x="336" y="203" font-size="12.5" font-weight="700" fill="#334155">t</text>
-                <text x="66" y="203" font-size="12" fill="#64748b">0</text>
+                <text x="384" y="208" font-size="12.5" font-weight="700" fill="#334155">t</text>
+                <text x="61" y="30" font-size="13" font-weight="700" fill="#334155">v</text>
+                <text x="48" y="142" font-size="12.5" font-weight="700" fill="#0f766e">v₀</text>
+                <text x="23" y="66" font-size="12" font-weight="700" fill="#be123c">v₀ + at</text>
+                <text x="326" y="223" font-size="12.5" font-weight="700" fill="#334155">t</text>
+                <text x="66" y="223" font-size="12" fill="#64748b">0</text>
 
                 <!-- Area annotations -->
-                <text x="207" y="155" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Luas 1 = v₀ · t</text>
-                <text x="255" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">Luas 2 = ½ · t · (at)</text>
-                <text x="172" y="69" font-size="11.5" font-weight="700" fill="#be123c" transform="rotate(-16 172 69)">kemiringan = a (konstan)</text>
+                <text x="202" y="175" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Luas 1 = v₀ · t</text>
+                <text x="250" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">Luas 2 = ½ · t · (at)</text>
+                <text x="166" y="90" font-size="11" font-weight="700" fill="#be123c" transform="rotate(-16 166 90)">kemiringan = a (konstan)</text>
 
                 <!-- Delta v bracket -->
-                <line x1="352" y1="42" x2="352" y2="118" stroke="#7c3aed" stroke-width="1.5" />
-                <line x1="347" y1="42" x2="357" y2="42" stroke="#7c3aed" stroke-width="1.5" />
-                <line x1="347" y1="118" x2="357" y2="118" stroke="#7c3aed" stroke-width="1.5" />
-                <text x="364" y="84" font-size="12" font-weight="700" fill="#6d28d9">Δv = at</text>
+                <line x1="342" y1="62" x2="342" y2="138" stroke="#7c3aed" stroke-width="1.5" />
+                <line x1="337" y1="62" x2="347" y2="62" stroke="#7c3aed" stroke-width="1.5" />
+                <line x1="337" y1="138" x2="347" y2="138" stroke="#7c3aed" stroke-width="1.5" />
+                <text x="352" y="104" font-size="11.5" font-weight="700" fill="#6d28d9">Δv = at</text>
+
+                <!-- Callout 1 (Top): Diagram Bicara -->
+                <rect x="108" y="8" width="186" height="24" rx="5" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" />
+                <text x="201" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Garis lurus = percepatan tetap</text>
+                <line x1="201" y1="32" x2="210" y2="88" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arrow-demo-callout)" />
 
                 <!-- Summary box inside SVG -->
-                <rect x="424" y="34" width="144" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
-                <text x="435" y="54" font-size="11.5" font-weight="700" fill="#334155">Total Perpindahan:</text>
-                <text x="435" y="76" font-size="12" font-weight="700" fill="#0f766e">■ Luas 1 = v₀t</text>
-                <text x="435" y="96" font-size="12" font-weight="700" fill="#6d28d9">▲ Luas 2 = ½at²</text>
-                <line x1="435" y1="108" x2="555" y2="108" stroke="#cbd5e1" />
-                <text x="435" y="130" font-size="12.5" font-weight="800" fill="#0f172a">Δx = v₀t + ½at²</text>
+                <rect x="414" y="24" width="154" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="425" y="44" font-size="11.5" font-weight="700" fill="#334155">Total Perpindahan:</text>
+                <text x="425" y="66" font-size="12" font-weight="700" fill="#0f766e">■ Luas 1 = v₀t</text>
+                <text x="425" y="86" font-size="12" font-weight="700" fill="#6d28d9">▲ Luas 2 = ½at²</text>
+                <line x1="425" y1="98" x2="555" y2="98" stroke="#cbd5e1" />
+                <text x="425" y="120" font-size="12.5" font-weight="800" fill="#0f172a">Δx = v₀t + ½at²</text>
+
+                <!-- Callout 2 (Bottom-Right): Diagram Bicara -->
+                <rect x="414" y="152" width="154" height="50" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="1.2" />
+                <text x="491" y="171" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">Faktor ½ lahir di sini!</text>
+                <text x="491" y="187" text-anchor="middle" font-size="10" font-weight="600" fill="#713f12">Bukan angka hafalan, melainkan</text>
+                <text x="491" y="198" text-anchor="middle" font-size="10" font-weight="600" fill="#713f12">luas segitiga ½ × alas × tinggi.</text>
+                <line x1="414" y1="168" x2="318" y2="128" stroke="#ca8a04" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arrow-demo-callout)" />
               </svg>
               <figcaption>
-                Faktor \(\frac{1}{2}\) bukan angka hafalan ajaib — ia lahir langsung dari bentuk <strong>segitiga</strong> tambahan kecepatan pada grafik \(v\text{--}t\).
+                <strong>Diagram Bicara:</strong> Kotak anotasi langsung menunjuk bagian penting grafik—faktor \(\frac{1}{2}\) lahir dari <strong>segitiga</strong> tambahan kecepatan saat garis \(v\text{--}t\) naik lurus konstan.
               </figcaption>
             </figure>
 
@@ -333,18 +390,38 @@
               </div>
             </div>
 
-            <!-- BLOK EMERALD: LANGSUNG CONTOH SOAL BERGAMBAR TIPE UJIAN DI AKHIR SUBBAB BERUMUS -->
+            <!-- BLOK KREM GOLD: CHECKPOINT UJI LOGIKA / RANKING (CLICK-TO-REVEAL) -->
+            <div class="card-checkpoint">
+              <div class="checkpoint-head">
+                <span class="checkpoint-badge">✓ Checkpoint 1 · Uji Logika Cepat</span>
+              </div>
+              <div class="checkpoint-body">
+                <p>
+                  Tiga kendaraan bergerak selama \(4\text{ s}\): <strong>Mobil P</strong> mulai diam (\(v_0 = 0\)) dengan \(a = 2\text{ m/s}^2\), <strong>Mobil Q</strong> mulai diam dengan \(a = 4\text{ m/s}^2\), sedangkan <strong>Mobil R</strong> melaju konstan \(v = 8\text{ m/s}\) sejak awal (\(a = 0\)). Tanpa menghitung angka akhir terlebih dahulu, urutkan jarak tempuh \(\Delta x\) ketiganya dari terbesar ke terkecil!
+                </p>
+              </div>
+              <button type="button" class="checkpoint-toggle" aria-expanded="false">
+                👁️ Cek Jawaban Checkpoint
+              </button>
+              <div class="checkpoint-answer">
+                <p>
+                  <strong>Urutan: \(\text{Q} = \text{R} \gt \text{P}\)!</strong> (1) <strong>Mobil R</strong> melaju tetap \(8\text{ m/s}\) sehingga grafiknya persegi panjang penuh (\(8 \times 4 = 32\text{ m}\)). (2) <strong>Mobil Q</strong> mencapai \(v_{\text{akhir}} = 16\text{ m/s}\) sehingga luas segitiganya \(\frac{1}{2}(4)(16) = 32\text{ m}\) — sama persis dengan R! (3) <strong>Mobil P</strong> hanya mencapai \(8\text{ m/s}\) di detik ke-4, sehingga luas segitiganya hanya separuh R (\(16\text{ m}\)).
+                </p>
+              </div>
+            </div>
+
+            <!-- BLOK EMERALD: CONTOH SOAL 4-TAHAP ALA HALLIDAY (KEY IDEA -> REASONING -> HITUNGAN -> MAKNA FISIS) -->
             <div class="card-example">
               <div class="card-eyebrow">
-                <span>✅ Contoh Soal 1 — Soal Bergambar Tipe Ujian (Langsung Setelah Rumus)</span>
+                <span>✅ Contoh Soal 1 (Bertingkat a → b) — Pengereman Kereta &amp; Skala Kecepatan</span>
                 <span class="ref-badge">📚 Ref: Halliday, Resnick &amp; Walker (Ed. 10, Bab 2) / PPT Kuliah</span>
               </div>
               <div class="example-problem">
                 <p>
-                  Perhatikan sketsa pengereman kereta pada gambar berikut. Kereta bergerak ke kanan dengan \(v_0 = 20\text{ m/s}\), lalu direm dengan perlambatan konstan \(4\text{ m/s}^2\) hingga berhenti total (\(v_{\text{akhir}} = 0\)). Berapa jarak pengereman \(\Delta x\)?
+                  Perhatikan sketsa pengereman kereta pada gambar berikut. <strong>(a)</strong> Kereta bergerak ke kanan dengan \(v_0 = 20\text{ m/s}\), lalu direm dengan perlambatan konstan \(4\text{ m/s}^2\) hingga berhenti total (\(v_{\text{akhir}} = 0\)). Berapa jarak pengereman \(\Delta x_a\)? <strong>(b)</strong> Jika di rel yang sama masinis melaju \(2\times\) lebih cepat (\(v_0 = 40\text{ m/s}\)) dengan gaya rem yang sama, berapa jarak pengereman barunya \(\Delta x_b\)?
                 </p>
                 <figure class="example-visual">
-                  <svg viewBox="0 0 540 155" class="svg-diagram" role="img" aria-label="Sketsa soal ujian: kereta melaju ke kanan dengan kecepatan awal 20 meter per sekon lalu direm dengan perlambatan 4 meter per sekon kuadrat ke kiri hingga berhenti">
+                  <svg viewBox="0 0 540 165" class="svg-diagram" role="img" aria-label="Sketsa Diagram Bicara soal ujian: kereta melaju ke kanan dengan kecepatan awal 20 meter per sekon lalu direm dengan perlambatan 4 meter per sekon kuadrat ke kiri hingga berhenti">
                     <defs>
                       <marker id="arrow-ex1-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                         <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857" />
@@ -357,44 +434,65 @@
                       </marker>
                     </defs>
 
+                    <!-- Axis convention badge -->
+                    <rect x="16" y="10" width="122" height="22" rx="5" fill="#f1f5f9" stroke="#cbd5e1" />
+                    <text x="77" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Arah kanan = +x</text>
+
                     <!-- Deceleration vector pointing left -->
-                    <line x1="322" y1="38" x2="232" y2="38" stroke="#be123c" stroke-width="2.5" marker-end="url(#arrow-ex1-a)" />
-                    <text x="277" y="25" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">rem: a = −4 m/s² (arah ke kiri)</text>
+                    <line x1="322" y1="44" x2="232" y2="44" stroke="#be123c" stroke-width="2.5" marker-end="url(#arrow-ex1-a)" />
+                    <text x="277" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">rem: a = −4 m/s²</text>
+                    <text x="277" y="34" text-anchor="middle" font-size="10" font-weight="600" fill="#9f1239">(melawan v₀ ⇒ tanda minus!)</text>
 
                     <!-- Dashed motion path -->
-                    <line x1="130" y1="84" x2="408" y2="84" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" />
+                    <line x1="130" y1="92" x2="408" y2="92" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" />
 
                     <!-- Initial train box -->
-                    <rect x="46" y="66" width="82" height="34" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
-                    <text x="87" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Kereta</text>
+                    <rect x="46" y="74" width="82" height="34" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+                    <text x="87" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Kereta</text>
 
                     <!-- Initial velocity arrow -->
-                    <line x1="134" y1="74" x2="216" y2="74" stroke="#047857" stroke-width="2.5" marker-end="url(#arrow-ex1-v)" />
-                    <text x="175" y="63" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">v₀ = 20 m/s</text>
+                    <line x1="134" y1="82" x2="216" y2="82" stroke="#047857" stroke-width="2.5" marker-end="url(#arrow-ex1-v)" />
+                    <text x="175" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">v₀ = +20 m/s</text>
 
-                    <!-- Stopped train box -->
-                    <rect x="412" y="66" width="82" height="34" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="2" stroke-dasharray="5 3" />
-                    <text x="453" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Berhenti</text>
-                    <text x="453" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">v_akhir = 0</text>
+                    <!-- Stopped train box + Diagram Bicara badge -->
+                    <rect x="412" y="74" width="82" height="34" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="2" stroke-dasharray="5 3" />
+                    <text x="453" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Berhenti</text>
+                    <rect x="394" y="42" width="122" height="22" rx="5" fill="#fffbeb" stroke="#f59e0b" />
+                    <text x="455" y="57" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Berhenti ⇒ v_akhir = 0</text>
 
                     <!-- Ground rail line -->
-                    <line x1="28" y1="102" x2="512" y2="102" stroke="#334155" stroke-width="2" />
+                    <line x1="28" y1="110" x2="512" y2="110" stroke="#334155" stroke-width="2" />
 
                     <!-- Dimension drop lines & distance span -->
-                    <line x1="87" y1="104" x2="87" y2="138" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
-                    <line x1="453" y1="104" x2="453" y2="138" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
-                    <line x1="92" y1="128" x2="448" y2="128" stroke="#0f766e" stroke-width="1.8" marker-start="url(#arrow-ex1-d)" marker-end="url(#arrow-ex1-d)" />
-                    <rect x="218" y="116" width="104" height="22" rx="4" fill="#f8fafc" />
-                    <text x="270" y="131" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">Δx = ... ?</text>
+                    <line x1="87" y1="112" x2="87" y2="146" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <line x1="453" y1="112" x2="453" y2="146" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+                    <line x1="92" y1="136" x2="448" y2="136" stroke="#0f766e" stroke-width="1.8" marker-start="url(#arrow-ex1-d)" marker-end="url(#arrow-ex1-d)" />
+                    <rect x="218" y="124" width="104" height="22" rx="4" fill="#f8fafc" />
+                    <text x="270" y="139" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">Δx = ... ?</text>
                   </svg>
-                  <figcaption>Gambar sketsa khas soal ujian: tanda minus pada \(a\) terlihat jelas karena arah panah rem berlawanan dengan \(v_0\).</figcaption>
+                  <figcaption>Gambar sketsa khas soal ujian dengan anotasi <em>Diagram Bicara</em>: arah panah \(a\) melawan \(v_0\) memaksa kita memakai tanda minus.</figcaption>
                 </figure>
               </div>
               <!-- Catatan: Karena lambang v0, a, t, dan Δx sudah dijelaskan di atas dalam bab yang sama, tidak perlu diberi .symbol-legend ulang di soal ini. -->
-              <div class="solution-steps">
-                <p><strong>1. Cek Arah &amp; Syarat:</strong> Perlambatan konstan berarti \(a = -4\text{ m/s}^2\) (berlawanan arah gerak), dan berhenti artinya \(v_{\text{akhir}} = 0\).</p>
-                <p><strong>2. Logika Waktu Berhenti:</strong> Tiap detik kecepatan berkurang \(4\text{ m/s}\), sehingga dari \(20\text{ m/s}\) menuju \(0\) butuh waktu \(t = \frac{20}{4} = 5\text{ s}\).</p>
-                <p><strong>3. Luas Segitiga \(v\text{--}t\):</strong> Jarak pengereman adalah luas segitiga dari \(20\text{ m/s}\) ke \(0\) selama \(5\text{ s}\): \(\Delta x = \frac{1}{2}(5)(20) = \mathbf{50\text{ m}}\). <span class="sanity-check">(Cek rumus: \(v_0 t + \frac{1}{2}at^2 = 20(5) + \frac{1}{2}(-4)(5^2) = 100 - 50 = 50\text{ m}\) ✓)</span></p>
+              <div class="sp-stages">
+                <div class="sp-stage is-key-idea">
+                  <span class="sp-label">🔑 KEY IDEA</span>
+                  <p>Pengereman konstan adalah kasus <strong>GLBB satu dimensi</strong>. Karena arah rem melawan gerak awal, jarak berhenti ditentukan oleh luas segitiga \(v\text{--}t\) (atau hubungan langsung tanpa waktu \(v^2 = v_0^2 + 2a\Delta x\)).</p>
+                </div>
+                <div class="sp-stage is-reasoning">
+                  <span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span>
+                  <p>Tetapkan arah ke kanan sebagai \(+x\), sehingga \(v_0 = +20\text{ m/s}\). Agar melambat sampai \(v_{\text{akhir}} = 0\), vektor percepatan harus mengarah ke kiri: \(a = -4\text{ m/s}^2\). <em>(Jangan lupa membaca tanda dari sketsa sebelum menghitung!)</em></p>
+                </div>
+                <div class="sp-stage is-calc">
+                  <span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span>
+                  <p><strong>(a)</strong> Tiap detik laju berkurang \(4\text{ m/s}\), sehingga waktu berhenti \(t = \frac{20}{4} = 5\text{ s}\). Dari luas segitiga \(v\text{--}t\), jarak pengereman adalah \(\Delta x_a = \frac{1}{2}(5)(20) = \mathbf{50\text{ m}}\) (cocok dengan \(20(5) + \frac{1}{2}(-4)(5^2) = 50\text{ m}\)).</p>
+                  <p><strong>(b)</strong> Saat \(v_0 = 40\text{ m/s}\), pakai \(0 = v_0^2 + 2a\Delta x_b\):</p>
+                  <div class="math-block">\[ \Delta x_b = \frac{-v_0^2}{2a} = \frac{-(40)^2}{2(-4)} = \frac{1600}{8} = \mathbf{200\text{ m}} \]</div>
+                </div>
+                <div class="sp-stage is-meaning">
+                  <span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span>
+                  <p>Menggandakan kecepatan \(2\times\) membuat waktu rem ikut \(2\times\) <em>sekaligus</em> kecepatan rata-rata naik \(2\times\), sehingga jarak rem melonjak <strong>\(4\times\) lipat (\(50\text{ m} \to 200\text{ m}\))</strong>, bukan \(2\times\)! Ini menjelaskan kenapa batas kecepatan kendaraan di jalan raya sangat menentukan keselamatan. ✓</p>
+                </div>
               </div>
             </div>
           </div>
@@ -435,7 +533,7 @@
             <article class="cornell-cue">
               <button type="button" class="cue-trigger" aria-expanded="false">
                 <div class="cue-meta">
-                  <span class="cue-badge is-intuisi">CEK INTUISI</span>
+                  <span class="cue-badge is-checkpoint">✓ CHECKPOINT</span>
                   <p class="cue-question">Jika \(v_0 = 0\) dan \(a\) konstan, apakah jarak tempuh dalam \(4\text{ s}\) sama dengan \(2\times\) jarak dalam \(2\text{ s}\)?</p>
                 </div>
                 <span class="cue-chevron" aria-hidden="true">▼</span>
@@ -462,12 +560,12 @@
               <button type="button" class="cue-trigger" aria-expanded="false">
                 <div class="cue-meta">
                   <span class="cue-badge is-aplikasi">APLIKASI</span>
-                  <p class="cue-question">Pada Contoh Soal 1, jika kecepatan awal kereta \(2\times\) lipat (\(40\text{ m/s}\)) dengan rem sama, jarak rem jadi berapa kali lipat?</p>
+                  <p class="cue-question">Pada Contoh Soal 1a (\(v_0 = 20\text{ m/s}\), \(a = -4\text{ m/s}^2\)), jika masinis hanya mengerem sampai \(10\text{ m/s}\) lalu melepas rem, berapa jarak yang sudah ditempuh selama mengerem?</p>
                 </div>
                 <span class="cue-chevron" aria-hidden="true">▼</span>
               </button>
               <div class="cue-answer">
-                <p><strong>\(4\times\) lipat (\(200\text{ m}\))!</strong> Waktu rem jadi \(2\times\) lipat (\(10\text{ s}\)) <em>dan</em> tinggi segitiga \(v_0\) juga \(2\times\) lipat, sehingga luasnya menjadi \(2 \times 2 = 4\times\) lipat (selaras dengan \(v^2 = v_0^2 + 2a\Delta x\)).</p>
+                <p><strong>\(37{,}5\text{ m}\) (75% dari jarak total)!</strong> Pakai \(v^2 = v_0^2 + 2a\Delta x\): \(\Delta x = \frac{10^2 - 20^2}{2(-4)} = \frac{-300}{-8} = 37{,}5\text{ m}\). Separuh penurunan kecepatan memakan tiga perempat jarak rem!</p>
               </div>
             </article>
 

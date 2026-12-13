@@ -52,10 +52,10 @@ window.STUDY_CATALOG = [
     chapter: "Panduan Utama",
     title: "Master Template: Catatan Feynman + Cornell Kanan",
     subtitle:
-      "Contoh demo siap uji coba: 6 warna semantik, rumus KaTeX, diagram SVG presisi, click-to-reveal Cornell, Pojok Q&A, dan siap cetak PDF A4.",
+      "Demo kerangka lengkap Halliday × Feynman × Cornell: Target Belajar & Key Ideas, Hook → ★ Aturan Kualitatif → Uji Tanda & An Aside → Peta Turunan → Checkpoint → Contoh 4-Tahap (KEY IDEA → Reasoning → Hitungan → Makna Fisis), Q&A 2 Bagian, dan cetak PDF A4.",
     path: "templates/template-catatan.html",
     references: ["Halliday Ed.10", "Mikrajuddin ITB"],
-    tags: ["Demo Interaktif", "Feynman", "Cornell", "Print PDF"],
+    tags: ["Key Ideas", "Checkpoint", "4-Tahap Sample", "Q&A 2 Bagian"],
     qaCount: 2,
     updatedAt: "2026-12-13",
     isTemplate: true
