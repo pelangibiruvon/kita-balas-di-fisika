@@ -1,0 +1,638 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Cahaya dan Optik — Kita Balas di Fisika</title>
+  <link rel="stylesheet" href="../assets/css/note-theme.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/note-interactive.js"></script>
+</head>
+<body>
+<nav class="note-toolbar" aria-label="Navigasi Catatan">
+<div class="toolbar-inner">
+<div class="toolbar-group">
+<a href="../index.html" class="toolbar-btn">← Rak Buku</a>
+<select id="toc-jump" class="toolbar-select" aria-label="Lompat ke Subbab"><option value="">Lompat ke Subbab...</option></select>
+</div>
+<div class="toolbar-group">
+<button id="btn-toggle-all-cues" type="button" class="toolbar-btn">Buka Semua Cue</button>
+<button id="btn-toggle-grid" type="button" class="toolbar-btn">Grid Titik</button>
+<button id="btn-print-pdf" type="button" class="toolbar-btn is-primary">Cetak PDF</button>
+</div>
+</div>
+<div id="offline-math-banner" class="offline-math-banner">Rumus KaTeX butuh internet untuk tampil rapi.</div>
+</nav>
+
+<main class="note-shell">
+<article class="note-sheet has-dot-grid">
+
+<header class="note-header">
+  <div class="header-top-row">
+    <div class="badge-group"><span class="subject-badge is-fisika">Fisika Dasar</span><span class="chapter-badge">Bab 04</span></div>
+    <span class="header-refs">PPT Unpad (M. A. Nanda) · Halliday Ed.10 · Giancoli</span>
+  </div>
+  <h1 class="note-title">Cahaya dan Optik</h1>
+  <p class="note-subtitle">Dari hakikat cahaya (gelombang EM + foton), pemantulan, pembiasan, cermin &amp; lensa, instrumen optik, hingga interferensi, difraksi, polarisasi, hamburan — dan pemakaiannya untuk menilai mutu produk pertanian.</p>
+  <div class="color-legend">
+    <span class="legend-pill is-teal">Intuisi / ★ Aturan</span><span class="legend-pill is-rose">Rumus &amp; Peringatan</span><span class="legend-pill is-violet">Peta Turunan</span>
+    <span class="legend-pill is-amber">Cornell / Checkpoint</span><span class="legend-pill is-emerald">Contoh Soal</span><span class="legend-pill is-sky">Q&amp;A Saya</span>
+  </div>
+</header>
+
+<section class="chapter-opener" aria-label="Target Belajar dan Inti Cepat"><div class="opener-grid">
+  <div class="opener-col"><div class="opener-head">🎯 Target Belajar (Learning Objectives)</div><ol class="opener-list">
+    <li>Menjelaskan cahaya sebagai gelombang EM sekaligus foton, dan memakai \(c=\lambda f\), \(E=hf\).</li>
+    <li>Menganalisis pemantulan &amp; pembiasan (Snellius, sudut kritis, kedalaman semu).</li>
+    <li>Membentuk bayangan pada cermin &amp; lensa dengan \(\tfrac1f=\tfrac1{d_o}+\tfrac1{d_i}\).</li>
+    <li>Menghitung perbesaran lup, mikroskop, teleskop; memahami mata &amp; kamera.</li>
+    <li>Menerapkan interferensi, difraksi, dispersi, polarisasi, hamburan, dan aplikasinya di Teknik Pertanian.</li>
+  </ol></div>
+  <div class="opener-col is-key-ideas"><div class="opener-head">💡 Inti Cepat (Key Ideas)</div><ul class="opener-list">
+    <li>Cahaya tampak = EM dengan \(\lambda\approx 400\text{–}750\) nm.</li>
+    <li>Saat berpindah medium: <strong>frekuensi tetap</strong>, \(v\) dan \(\lambda\) berubah.</li>
+    <li>Optik geometris (sinar) vs optik fisis (gelombang).</li>
+    <li>Tanda: \(f&gt;0\) konvergen, \(d_i&gt;0\) bayangan nyata.</li>
+    <li>Gelombang: beda lintasan \(\Delta L\) menentukan terang/gelap.</li>
+  </ul></div>
+</div></section>
+
+<div class="subbab-list">
+
+<!-- ============ 1 ============ -->
+<section class="subbab-row" id="subbab-1" data-subbab="1. Hakikat Cahaya, Dualisme &amp; Spektrum EM">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num">1</span><h2>Hakikat Cahaya, Dualisme &amp; Spektrum EM</h2></div>
+
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena &amp; Mini-Sejarah</div>
+    <p>Kita melihat apel karena apel <em>memantulkan</em> cahaya lampu ke mata; lampu sendiri <em>memancarkan</em> cahaya. Apa sebenarnya cahaya itu? Newton (±1700) menyebutnya aliran partikel (korpuskula); Huygens (±1678) menyebutnya gelombang; Maxwell (±1865) menunjukkan ia gelombang elektromagnetik (medan \(\vec E\) dan \(\vec B\) saling tegak lurus dan tegak lurus arah rambat \(\vec k\)); Einstein (±1905) menambahkan bahwa ia datang dalam paket energi (foton). Keduanya benar: <strong>dualisme gelombang–partikel</strong>.</p>
+    <p>Bukti gelombang: interferensi celah ganda Young &amp; difraksi celah tunggal (pola gelap-terang). Bukti partikel: efek fotolistrik — elektron lepas dari logam hanya bila frekuensi cahaya melewati ambang \(f_0\); energi kinetik elektron bergantung pada frekuensi, <em>bukan</em> intensitas.</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> makin pendek \(\lambda\) (makin tinggi \(f\)) → makin besar energi foton. Radio paling lemah, gamma paling energetik.</div></div>
+  </div>
+
+  <div class="card-formula">
+    <div class="card-eyebrow">Rumus Dasar</div>
+    <div class="caution-pre">⚠️ Pakai \(\lambda\) dalam <strong>meter</strong> (nm × 10⁻⁹) sebelum menghitung \(f\) atau \(E\). Di vakum \(c=3{,}00\times10^8\) m/s.</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[c=\lambda f\]</div><p class="formula-caption">Cepat rambat gelombang</p></div>
+      <div class="formula-item"><div class="formula-math">\[E=hf=\frac{hc}{\lambda}\]</div><p class="formula-caption">Energi satu foton</p></div>
+    </div>
+    <div class="symbol-legend"><div class="symbol-legend-title">Lambang baru</div>
+      <span class="symbol-chip">\(E\): energi foton (J)</span><span class="symbol-chip">\(h\): konstanta Planck \(6{,}626\times10^{-34}\) J·s</span><span class="symbol-chip">\(f\): frekuensi (Hz)</span><span class="symbol-chip">\(c\): kecepatan cahaya (m/s)</span><span class="symbol-chip">\(\lambda\): panjang gelombang (m)</span>
+    </div>
+    <div class="formula-sign-check"><strong>Uji arah:</strong> \(\lambda\) mengecil → \(f\) dan \(E\) membesar. Jika hasilmu terbalik, cek satuan nm→m.</div>
+  </div>
+
+  <figure class="card-visual">
+    <div class="visual-header">Spektrum EM &amp; Cahaya Tampak</div>
+    <svg class="svg-diagram" viewBox="0 0 560 120" role="img" aria-label="Spektrum elektromagnetik">
+      <defs><linearGradient id="spekGrad" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".2" stop-color="#2563eb"/><stop offset=".4" stop-color="#16a34a"/><stop offset=".6" stop-color="#eab308"/><stop offset=".8" stop-color="#f97316"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs>
+      <g font-size="11" text-anchor="middle" fill="#1f2937">
+        <rect x="10" y="30" width="70" height="30" fill="#c4b5fd"/><text x="45" y="49">Radio</text>
+        <rect x="80" y="30" width="70" height="30" fill="#93c5fd"/><text x="115" y="49">Mikro</text>
+        <rect x="150" y="30" width="70" height="30" fill="#fca5a5"/><text x="185" y="49">Inframerah</text>
+        <rect x="220" y="30" width="80" height="30" fill="url(#spekGrad)"/><text x="260" y="49" fill="#fff">Tampak</text>
+        <rect x="300" y="30" width="70" height="30" fill="#c4b5fd"/><text x="335" y="49">UV</text>
+        <rect x="370" y="30" width="70" height="30" fill="#93c5fd"/><text x="405" y="49">Sinar-X</text>
+        <rect x="440" y="30" width="70" height="30" fill="#a78bfa"/><text x="475" y="49">Gamma</text>
+        <text x="260" y="85">400 – 750 nm (ungu → merah)</text>
+        <text x="10" y="15" text-anchor="start">← λ makin besar</text><text x="510" y="15" text-anchor="end">f &amp; E makin besar →</text>
+        <text x="280" y="108" font-size="10">Ungu 400–450 · Biru 450–495 · Hijau 495–570 · Kuning 570–590 · Oranye 590–620 · Merah 620–750 nm</text>
+      </g>
+    </svg>
+    <figcaption>Diagram bicara: cahaya tampak hanyalah irisan sempit spektrum EM. Pemanfaatan: IR (termografi, kematangan buah), UV (sterilisasi), sinar-X (CT buah), gamma (iradiasi pangan).</figcaption>
+  </figure>
+
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh Soal: Laser Merah 650 nm <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>Laser memancarkan cahaya merah \(\lambda=650\) nm. Tentukan (a) frekuensi dan (b) energi satu foton.</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>\(\lambda\) dan \(f\) dihubungkan oleh \(c\); energi foton oleh \(h\).</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>Ubah 650 nm → \(6{,}5\times10^{-7}\) m; cari \(f=c/\lambda\), lalu \(E=hf\).</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>\(f=\dfrac{3\times10^8}{6{,}5\times10^{-7}}\approx 4{,}6\times10^{14}\) Hz. \(E=6{,}626\times10^{-34}\times4{,}6\times10^{14}\approx 3{,}06\times10^{-19}\) J.</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>≈ 1,9 eV: energi tipikal foton cahaya tampak (kecil sekali per foton, tapi laser memancarkan miliaran per detik). ✓</p></div>
+    </div>
+  </div>
+
+  <div class="card-qa"><div class="card-eyebrow">Pojok Diskusi &amp; Q&amp;A Saya</div><div class="qa-split">
+    <div class="qa-group is-konsep"><div class="qa-group-head"><span class="qa-group-title">Pengertian &amp; Konsep</span><span class="qa-group-badge">0</span></div><div class="qa-list"><p class="qa-empty">Belum ada diskusi.</p></div></div>
+    <div class="qa-group is-kasus"><div class="qa-group-head"><span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span><span class="qa-group-badge">0</span></div><div class="qa-list"><p class="qa-empty">Belum ada diskusi.</p></div></div>
+  </div></div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-logika">LOGIKA</span><p class="cue-question">Mengapa cahaya disebut "dua wajah"?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Interferensi/difraksi hanya bisa dijelaskan gelombang; fotolistrik hanya bisa dijelaskan foton. Eksperimen berbeda menonjolkan sifat berbeda.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Fotolistrik: terang dinaikkan, elektron lepas?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Tidak bila \(f&lt;f_0\). Intensitas hanya menambah <em>jumlah</em> foton, bukan energi per foton.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Kenapa IR cocok untuk mutu buah?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Molekul air/gula menyerap IR tertentu → dasar spektroskopi Vis–NIR &amp; termografi nondestruktif.</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> radiasi EM · dualisme · foton · \(E=hf\) · spektrum</div>
+</aside>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="subbab-row" id="subbab-2" data-subbab="2. Pemantulan Cahaya">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num">2</span><h2>Model Sinar &amp; Hukum Pemantulan</h2></div>
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena</div>
+    <p>Danau tenang menampilkan bayangan gunung dengan jelas, sedangkan tembok kasar hanya tampak terang tanpa bayangan. Untuk menganalisis, kita ganti cahaya dengan <strong>sinar</strong> (garis lurus arah rambat); kumpulan sinar disebut <strong>berkas</strong> (sejajar, konvergen, atau divergen).</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> permukaan halus → pantulan teratur (<em>spekular</em>); kasar → pantulan menyebar (<em>difus</em>). Tiap sinar tetap patuh hukum yang sama; hanya normal lokalnya berbeda-beda.</div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Hukum Pemantulan</div>
+    <div class="caution-pre">⚠️ Sudut selalu diukur terhadap <strong>garis normal</strong>, bukan terhadap permukaan cermin.</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[\theta_i=\theta_r\]</div><p class="formula-caption">Sinar datang, pantul, dan normal sebidang</p></div>
+      <div class="formula-item"><div class="formula-math">\[\Delta\theta=2\,\Delta\alpha\]</div><p class="formula-caption">Cermin diputar \(\Delta\alpha\) → sinar pantul berputar \(2\Delta\alpha\)</p></div>
+    </div>
+    <div class="symbol-legend"><div class="symbol-legend-title">Lambang baru</div><span class="symbol-chip">\(\theta_i,\theta_r\): sudut datang/pantul (°)</span><span class="symbol-chip">\(\Delta\alpha\): rotasi cermin</span><span class="symbol-chip">\(\Delta\theta\): perubahan arah sinar pantul</span></div>
+    <div class="aside-box"><strong>An Aside:</strong> faktor 2 muncul karena normal ikut berputar \(\Delta\alpha\), sehingga sudut datang berubah \(\Delta\alpha\) <em>dan</em> sudut pantul berubah \(\Delta\alpha\). Dasar galvanometer cermin &amp; pemindai laser.</div>
+  </div>
+  <figure class="card-visual">
+    <div class="visual-header">Diagram Pemantulan</div>
+    <svg class="svg-diagram" viewBox="0 0 320 170" role="img" aria-label="Hukum pemantulan">
+      <defs><marker id="arrRef" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#dc2626"/></marker><marker id="arrRef2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2563eb"/></marker></defs>
+      <line x1="40" y1="130" x2="280" y2="130" stroke="#334155" stroke-width="4"/>
+      <line x1="160" y1="20" x2="160" y2="130" stroke="#64748b" stroke-dasharray="5 4"/>
+      <line x1="70" y1="30" x2="158" y2="128" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrRef)"/>
+      <line x1="160" y1="130" x2="250" y2="32" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrRef2)"/>
+      <text x="168" y="28" font-size="11" fill="#475569">normal</text>
+      <text x="115" y="92" font-size="13" fill="#dc2626">θi</text><text x="180" y="92" font-size="13" fill="#2563eb">θr</text>
+      <text x="40" y="22" font-size="11" fill="#dc2626">sinar datang</text><text x="215" y="22" font-size="11" fill="#2563eb">sinar pantul</text>
+      <text x="125" y="152" font-size="11" fill="#334155">cermin</text>
+    </svg>
+    <figcaption>θi = θr, keduanya dari normal. Spekular (cermin, air tenang) vs difus (kertas, beton).</figcaption>
+  </figure>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh Soal: Cermin Diputar <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>(a) Sinar datang 30° terhadap normal; berapa sudut pantul? (b) Cermin datar diputar 10°; berapa perubahan arah sinar pantul?</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>\(\theta_r=\theta_i\); rotasi cermin diperbesar dua kali.</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>Gambar normal, ukur sudut dari normal. Pada (b) normal ikut berputar 10°.</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>(a) \(\theta_r=30^\circ\). (b) \(\Delta\theta=2(10^\circ)=20^\circ\). Jebakan: jangan jawab 10°.</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>Cermin kecil memutar bintik laser jauh lebih besar → pemindai sensitif. ✓</p></div>
+    </div>
+  </div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Kenapa bayangan di tembok kasar tak terlihat?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Tiap titik punya normal berbeda → sinar pantul tersebar ke segala arah (difus), tak membentuk bayangan.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Sudut dari permukaan atau normal?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Selalu dari <strong>normal</strong>. Jika soal memberi sudut terhadap permukaan, ubah dulu: \(\theta=90^\circ-\) sudut itu.</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> sinar · normal · spekular · difus · \(\Delta\theta=2\Delta\alpha\)</div>
+</aside>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="subbab-row" id="subbab-3" data-subbab="3. Pembiasan, Snellius &amp; Pemantulan Internal Total">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num">3</span><h2>Pembiasan, Indeks Bias, Snellius &amp; PIT</h2></div>
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena</div>
+    <p>Sedotan di gelas tampak patah. Barisan tentara yang berjalan dari aspal ke lumpur: sisi yang lebih dulu masuk lumpur melambat, barisan pun membelok. Begitu juga cahaya: ketika kecepatan berubah di batas medium, <strong>arah rambat membelok</strong> — itulah pembiasan.</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> masuk medium lebih rapat (\(n_2&gt;n_1\)) → mendekati normal; masuk medium kurang rapat → menjauhi normal. Yang <em>tidak</em> berubah: frekuensi.</div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Rumus Dasar</div>
+    <div class="caution-pre">⚠️ Sudut kritis hanya ada bila cahaya berasal dari medium <strong>lebih rapat</strong> (\(n_1&gt;n_2\)). Kalau tidak, \(\sin\theta_c&gt;1\) (mustahil).</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[n=\frac{c}{v}\]</div><p class="formula-caption">Indeks bias mutlak</p></div>
+      <div class="formula-item"><div class="formula-math">\[n_1\sin\theta_1=n_2\sin\theta_2\]</div><p class="formula-caption">Hukum Snellius</p></div>
+      <div class="formula-item"><div class="formula-math">\[\lambda_n=\frac{\lambda_0}{n},\quad f_1=f_2\]</div><p class="formula-caption">\(\lambda\) mengecil, \(f\) tetap</p></div>
+      <div class="formula-item"><div class="formula-math">\[\sin\theta_c=\frac{n_2}{n_1}\]</div><p class="formula-caption">Sudut kritis (\(n_1&gt;n_2\))</p></div>
+    </div>
+    <div class="symbol-legend"><div class="symbol-legend-title">Lambang baru</div><span class="symbol-chip">\(n\): indeks bias (tanpa satuan)</span><span class="symbol-chip">\(v\): laju di medium (m/s)</span><span class="symbol-chip">\(\theta_c\): sudut kritis</span></div>
+    <div class="formula-sign-check"><strong>Indeks bias:</strong> udara ≈ 1,0003 · air 1,333 · etanol 1,361 · kaca crown ≈ 1,52 · kaca flint ≈ 1,62 · akrilik ≈ 1,49 · intan ≈ 2,42.</div>
+  </div>
+  <figure class="card-visual">
+    <div class="visual-header">Tiga Kondisi pada Batas Medium Rapat → Renggang</div>
+    <svg class="svg-diagram" viewBox="0 0 540 150" role="img" aria-label="Pembiasan dan PIT">
+      <defs><marker id="arrB1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#dc2626"/></marker></defs>
+      <g stroke="#334155" stroke-width="2"><line x1="10" y1="70" x2="170" y2="70"/><line x1="190" y1="70" x2="350" y2="70"/><line x1="370" y1="70" x2="530" y2="70"/></g>
+      <g stroke="#94a3b8" stroke-dasharray="4 3"><line x1="90" y1="15" x2="90" y2="135"/><line x1="270" y1="15" x2="270" y2="135"/><line x1="450" y1="15" x2="450" y2="135"/></g>
+      <g stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrB1)" fill="none">
+        <line x1="50" y1="130" x2="88" y2="72"/><line x1="90" y1="70" x2="130" y2="22"/>
+        <line x1="225" y1="130" x2="268" y2="72"/><line x1="270" y1="70" x2="345" y2="70"/>
+        <line x1="400" y1="130" x2="448" y2="72"/><line x1="450" y1="70" x2="500" y2="130"/>
+      </g>
+      <g font-size="11" fill="#1f2937" text-anchor="middle"><text x="90" y="145">θi &lt; θc: dibiaskan</text><text x="270" y="145">θi = θc: sejajar permukaan</text><text x="450" y="145">θi &gt; θc: PIT</text><text x="30" y="62">n₂ (renggang)</text><text x="30" y="90">n₁ (rapat)</text></g>
+    </svg>
+    <figcaption>Serat optik memakai kondisi ketiga: inti (n₁) berindeks lebih besar dari selubung (n₂), cahaya terperangkap oleh pantulan sempurna berulang.</figcaption>
+  </figure>
+  <div class="card-checkpoint">
+    <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 1</span></div>
+    <div class="checkpoint-body"><p>Cahaya merah masuk dari udara ke kaca. Mana yang berkurang: \(f\), \(\lambda\), atau \(v\)?</p></div>
+    <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+    <div class="checkpoint-answer"><p><strong>Jawaban:</strong> \(\lambda\) dan \(v\) berkurang; \(f\) tetap.</p></div>
+  </div>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh 1: Udara → Air <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>Cahaya dari udara (\(n_1=1{,}00\)) ke air (\(n_2=1{,}33\)), sudut datang 30°. Tentukan sudut bias.</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>Snellius: \(n_1\sin\theta_1=n_2\sin\theta_2\).</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>\(n_2&gt;n_1\) → sinar mendekati normal, jadi \(\theta_2&lt;30^\circ\).</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>\(\sin\theta_2=\dfrac{1{,}00\times0{,}5}{1{,}33}=0{,}376\) → \(\theta_2\approx22{,}1^\circ\).</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>22° &lt; 30° sesuai prediksi. ✓</p></div>
+    </div>
+  </div>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh 2: Sudut Kritis Serat Optik <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>Inti \(n_1=1{,}50\), selubung \(n_2=1{,}46\). Hitung sudut kritis.</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>\(\sin\theta_c=n_2/n_1\) karena \(n_1&gt;n_2\).</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>Syarat pemanduan: \(\theta_i&gt;\theta_c\) di batas inti–selubung.</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>\(\sin\theta_c=\dfrac{1{,}46}{1{,}50}=0{,}9733\) → \(\theta_c\approx76{,}7^\circ\).</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>Selisih indeks kecil → sudut kritis besar: hanya sinar hampir sejajar sumbu yang terpandu. ✓</p></div>
+    </div>
+  </div>
+  <div class="card-qa"><div class="card-eyebrow">Pojok Diskusi &amp; Q&amp;A Saya</div><div class="qa-split">
+    <div class="qa-group is-konsep"><div class="qa-group-head"><span class="qa-group-title">Pengertian &amp; Konsep</span><span class="qa-group-badge">0</span></div><div class="qa-list"><p class="qa-empty">Belum ada diskusi.</p></div></div>
+    <div class="qa-group is-kasus"><div class="qa-group-head"><span class="qa-group-title">Soal Hitungan &amp; Kasus Nyata</span><span class="qa-group-badge">0</span></div><div class="qa-list"><p class="qa-empty">Belum ada diskusi.</p></div></div>
+  </div></div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-logika">LOGIKA</span><p class="cue-question">Mengapa frekuensi tidak berubah saat membias?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Sumber menentukan frekuensi; di batas, puncak gelombang yang tiba harus sama banyaknya dengan yang pergi. Maka \(v=\lambda f\) hanya mengubah \(\lambda\).</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Refraktometer &amp; serat optik?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Refraktometer mengukur \(n\) larutan → kadar padatan terlarut (°Brix). Serat optik: PIT di inti–selubung.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-checkpoint">✓ CHECKPOINT</span><p class="cue-question">Dari air ke udara, berapa maksimal sudut yang masih keluar?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Sampai \(\theta_c=\sin^{-1}(1/1{,}33)\approx48{,}8^\circ\).</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> Snellius · \(n=c/v\) · sudut kritis · PIT · serat optik</div>
+</aside>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="subbab-row" id="subbab-4" data-subbab="4. Kaca Plan Paralel &amp; Kedalaman Semu">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num">4</span><h2>Kaca Plan Paralel &amp; Kedalaman Semu</h2></div>
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena</div>
+    <p>Kolam jernih tampak lebih dangkal dari sebenarnya, dan benda yang dilihat lewat kaca tebal tampak bergeser. Sinar keluar kaca sejajar sinar masuk, tetapi <strong>tergeser</strong> ke samping (pergeseran lateral \(s\)); dan mata menarik lurus sinar bias sehingga benda tampak di kedalaman semu.</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> \(s\) makin besar bila kaca makin tebal, \(n\) makin besar, dan sudut datang makin besar. Benda di medium rapat selalu tampak <em>lebih dekat ke permukaan</em>.</div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Rumus Dasar</div>
+    <div class="caution-pre">⚠️ Rumus kedalaman semu berlaku untuk pandangan hampir tegak lurus (sudut kecil).</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[s=t\,\frac{\sin(\theta_i-\theta_t)}{\cos\theta_t}\]</div><p class="formula-caption">Pergeseran lateral</p></div>
+      <div class="formula-item"><div class="formula-math">\[\frac{d_{semu}}{d_{nyata}}\approx\frac{n_{pengamat}}{n_{benda}}\]</div><p class="formula-caption">Kedalaman semu</p></div>
+    </div>
+    <div class="symbol-legend"><div class="symbol-legend-title">Lambang baru</div><span class="symbol-chip">\(t\): tebal kaca (m)</span><span class="symbol-chip">\(\theta_t\): sudut bias dalam kaca</span><span class="symbol-chip">\(s\): pergeseran lateral (m)</span></div>
+  </div>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh 1: Pergeseran Lateral <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>Kaca \(n=1{,}50\), \(t=5\) mm, \(\theta_i=30^\circ\). Hitung \(s\).</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>Cari \(\theta_t\) via Snellius, lalu masukkan ke rumus \(s\).</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>Masuk kaca → mendekati normal, jadi \(\theta_t&lt;30^\circ\).</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>\(\sin\theta_t=0{,}5/1{,}5=0{,}333\) → \(\theta_t=19{,}47^\circ\). \(s=5\times\dfrac{\sin 10{,}53^\circ}{\cos19{,}47^\circ}=5\times\dfrac{0{,}1827}{0{,}9428}\approx0{,}97\) mm.</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>Hampir 1 mm &lt; \(t\): wajar untuk kaca tipis. ✓</p></div>
+    </div>
+  </div>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh 2: Kedalaman Semu <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>Benda di dalam air (\(n=1{,}33\)) pada kedalaman nyata 30 cm. Berapa kedalaman semu dari udara?</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>\(d_{semu}=d_{nyata}\,n_{udara}/n_{air}\).</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>Pengamat di udara (\(n=1\)), benda di air (\(n=1{,}33\)).</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>\(d_{semu}=30\times\dfrac{1{,}00}{1{,}33}\approx22{,}6\) cm.</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>Lebih dangkal dari 30 cm, sesuai pengalaman. ✓</p></div>
+    </div>
+  </div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Rasio kedalaman: siapa di atas?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Pembilang = indeks medium <em>pengamat</em>, penyebut = indeks medium <em>benda</em>.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Menombak ikan dengan benar?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Ikan tampak lebih dangkal, jadi bidik sedikit lebih dalam dari posisi tampak.</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> plan paralel · pergeseran lateral · kedalaman semu</div>
+</aside>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="subbab-row" id="subbab-5" data-subbab="5. Cermin &amp; Pembentukan Bayangan">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num">5</span><h2>Cermin &amp; Pembentukan Bayangan</h2></div>
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena</div>
+    <p>Cermin kamar mandi membesarkan wajah (cekung), spion motor memperluas pandangan (cembung), cermin dinding menampilkan bayangan sama besar (datar). Perbedaannya hanya lengkung permukaan: cekung <em>mengumpulkan</em> sinar ke fokus, cembung <em>menyebarkan</em>.</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> bayangan <strong>nyata</strong> = perpotongan sinar pantul sungguhan (bisa ditangkap layar); <strong>maya</strong> = perpotongan perpanjangan sinar (di belakang cermin).</div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Rumus &amp; Sinar Istimewa</div>
+    <div class="caution-pre">⚠️ Berlaku untuk sinar paraksial (dekat sumbu utama).</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[d_i=-d_o\ \text{(datar)}\]</div><p class="formula-caption">Bayangan maya, sejauh benda</p></div>
+      <div class="formula-item"><div class="formula-math">\[f=\frac{R}{2}\]</div><p class="formula-caption">Cermin sferis</p></div>
+    </div>
+    <div class="symbol-legend"><div class="symbol-legend-title">Lambang baru</div><span class="symbol-chip">\(d_o,d_i\): jarak benda/bayangan (m)</span><span class="symbol-chip">\(f\): jarak fokus (m)</span><span class="symbol-chip">\(R\): jari-jari kelengkungan (m)</span></div>
+    <div class="formula-sign-check"><strong>3 sinar istimewa (cekung):</strong> (1) sejajar sumbu → lewat F; (2) lewat F → sejajar sumbu; (3) menuju C → kembali lewat jalur sama. Cembung: dipantulkan seolah-olah dari F / menuju F / menuju C.</div>
+  </div>
+  <div class="card-formula"><div class="card-eyebrow">Tabel Bayangan Cermin Cekung</div>
+    <div class="qa-answer" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9em" border="1" cellpadding="4">
+      <tr><th>Posisi benda</th><th>Letak bayangan</th><th>Sifat</th></tr>
+      <tr><td>\(d_o&gt;C\)</td><td>antara F dan C</td><td>nyata, terbalik, diperkecil</td></tr>
+      <tr><td>\(d_o=C\)</td><td>di C</td><td>nyata, terbalik, sama besar</td></tr>
+      <tr><td>\(F&lt;d_o&lt;C\)</td><td>di luar C</td><td>nyata, terbalik, diperbesar</td></tr>
+      <tr><td>\(d_o=F\)</td><td>tak hingga</td><td>—</td></tr>
+      <tr><td>\(d_o&lt;F\)</td><td>di belakang cermin</td><td>maya, tegak, diperbesar</td></tr>
+    </table></div></div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Kapan cekung membesarkan?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Saat benda lebih dekat dari F (cermin rias): bayangan maya, tegak, besar.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Mengapa spion pakai cembung?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Selalu menghasilkan bayangan maya, tegak, diperkecil → medan pandang luas.</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> cekung · cembung · F, C, V · nyata vs maya</div>
+</aside>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="subbab-row" id="subbab-6" data-subbab="6. Lensa Tipis &amp; Kombinasi Lensa">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num">6</span><h2>Lensa Tipis, Kekuatan &amp; Kombinasi Lensa</h2></div>
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena</div>
+    <p>Kaca pembesar menyalakan kertas dengan memusatkan sinar matahari. Lensa adalah benda transparan berpermukaan lengkung yang membiaskan cahaya dua kali. Lensa <strong>cembung</strong> (tebal di tengah, \(f&gt;0\)) mengumpulkan; lensa <strong>cekung</strong> (tipis di tengah, \(f&lt;0\)) menyebarkan.</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> benda di luar \(f\) pada lensa cembung → bayangan nyata terbalik; di dalam \(f\) → maya tegak diperbesar (lup). Lensa cekung selalu maya, tegak, diperkecil.</div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Rumus Dasar</div>
+    <div class="caution-pre">⚠️ Konvensi tanda: \(f&gt;0\) cembung, \(f&lt;0\) cekung; \(d_o&gt;0\) benda nyata; \(d_i&gt;0\) bayangan nyata (di belakang lensa), \(d_i&lt;0\) maya; \(M&gt;0\) tegak, \(M&lt;0\) terbalik.</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[\frac1f=\frac1{d_o}+\frac1{d_i}\]</div><p class="formula-caption">Persamaan lensa tipis</p></div>
+      <div class="formula-item"><div class="formula-math">\[M=-\frac{d_i}{d_o}=\frac{h_i}{h_o}\]</div><p class="formula-caption">Perbesaran</p></div>
+      <div class="formula-item"><div class="formula-math">\[P=\frac1f\ \text{(dioptri)}\]</div><p class="formula-caption">Kekuatan lensa</p></div>
+      <div class="formula-item"><div class="formula-math">\[\frac1f=(n-1)\Big(\frac1{R_1}-\frac1{R_2}\Big)\]</div><p class="formula-caption">Pembuat lensa</p></div>
+    </div>
+    <div class="symbol-legend"><div class="symbol-legend-title">Lambang baru</div><span class="symbol-chip">\(M\): perbesaran</span><span class="symbol-chip">\(h_o,h_i\): tinggi benda/bayangan</span><span class="symbol-chip">\(P\): kekuatan (D = m⁻¹)</span><span class="symbol-chip">\(R_1,R_2\): jari-jari permukaan</span></div>
+  </div>
+  <figure class="card-visual">
+    <div class="visual-header">Sinar Istimewa Lensa Cembung (\(d_o&gt;2f\))</div>
+    <svg class="svg-diagram" viewBox="0 0 520 190" role="img" aria-label="Lensa cembung">
+      <defs><marker id="arrL" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker></defs>
+      <line x1="10" y1="95" x2="510" y2="95" stroke="#64748b"/>
+      <ellipse cx="260" cy="95" rx="12" ry="70" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+      <g fill="#1f2937" font-size="11"><circle cx="170" cy="95" r="3"/><circle cx="350" cy="95" r="3"/><text x="165" y="112">F₁</text><text x="346" y="112">F₂</text><text x="255" y="176">O</text></g>
+      <line x1="60" y1="95" x2="60" y2="45" stroke="#f59e0b" stroke-width="5" marker-end="url(#arrL)"/><text x="40" y="38" font-size="11">benda</text>
+      <line x1="60" y1="45" x2="260" y2="45" stroke="#dc2626" stroke-width="2"/><line x1="260" y1="45" x2="420" y2="125" stroke="#dc2626" stroke-width="2"/>
+      <line x1="60" y1="45" x2="420" y2="125" stroke="#16a34a" stroke-width="2"/>
+      <line x1="60" y1="45" x2="260" y2="75" stroke="#2563eb" stroke-width="2" opacity=".0"/>
+      <line x1="420" y1="95" x2="420" y2="125" stroke="#f59e0b" stroke-width="5"/><text x="428" y="130" font-size="11">bayangan nyata, terbalik</text>
+    </svg>
+    <figcaption>Sinar sejajar sumbu → lewat F₂; sinar lewat pusat O → lurus. Keduanya berpotongan di bayangan (nyata, terbalik, diperkecil).</figcaption>
+  </figure>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh 1: Lensa Cembung &amp; Cekung <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>(a) Lensa cembung \(f=10\) cm, benda 30 cm di depan lensa. (b) Lensa cekung \(f=-20\) cm, benda 40 cm. Tentukan letak bayangan &amp; perbesaran.</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>Pakai \(1/f=1/d_o+1/d_i\) dengan tanda \(f\) yang benar, lalu \(M=-d_i/d_o\).</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>(a) \(d_o=3f&gt;2f\) → nyata, terbalik, kecil. (b) cekung → maya, tegak, kecil.</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>(a) \(\tfrac1{d_i}=\tfrac1{10}-\tfrac1{30}=\tfrac1{15}\) → \(d_i=15\) cm, \(M=-0{,}5\). (b) \(\tfrac1{d_i}=-\tfrac1{20}-\tfrac1{40}=-\tfrac3{40}\) → \(d_i=-13{,}3\) cm, \(M=+0{,}33\).</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>Tanda \(M\) dan \(d_i\) cocok dengan prediksi kualitatif. ✓</p></div>
+    </div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Kombinasi Lensa</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[d_{o2}=L-d_{i1}\]</div><p class="formula-caption">Bayangan lensa 1 = benda lensa 2</p></div>
+      <div class="formula-item"><div class="formula-math">\[M_{total}=M_1M_2\]</div><p class="formula-caption">Perbesaran total</p></div>
+      <div class="formula-item"><div class="formula-math">\[\frac1{f_{eq}}=\frac1{f_1}+\frac1{f_2}\]</div><p class="formula-caption">Lensa bersentuhan</p></div>
+    </div>
+  </div>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh 2: Dua Lensa Cembung <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>\(f_1=10\) cm, \(f_2=15\) cm, \(d_{o1}=30\) cm, jarak antarlensa \(L=40\) cm. Tentukan bayangan akhir, \(M_{total}\), dan sifatnya.</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>Bayangan lensa 1 menjadi benda lensa 2.</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>Lensa 1: \(d_{i1}=15\) cm → \(d_{o2}=40-15=25\) cm (di depan lensa 2, benda nyata).</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>\(\tfrac1{d_{i2}}=\tfrac1{15}-\tfrac1{25}=\tfrac2{75}\) → \(d_{i2}=37{,}5\) cm. \(M_1=-0{,}5\), \(M_2=-37{,}5/25=-1{,}5\), \(M_{total}=+0{,}75\).</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>Bayangan akhir nyata (37,5 cm di belakang L₂), <strong>tegak</strong> terhadap benda (dua kali terbalik), diperkecil 0,75×. ✓</p></div>
+    </div>
+  </div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">\(f\) negatif tapi lupa tanda?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Lensa cekung: masukkan \(f=-20\), bukan 20. Salah tanda → bayangan nyata palsu.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-logika">LOGIKA</span><p class="cue-question">Kenapa \(M_{total}=M_1M_2\)?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Bayangan lensa 1 (tinggi \(h_1\)) menjadi benda lensa 2; tinggi akhir \(h_2=M_2h_1=M_1M_2h_o\).</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-checkpoint">✓ CHECKPOINT</span><p class="cue-question">Benda tepat di F lensa cembung?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">\(d_i\to\infty\): berkas sejajar, bayangan tak terbentuk di layar.</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> konvergen · divergen · \(1/f\) · dioptri · \(M_1M_2\)</div>
+</aside>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="subbab-row" id="subbab-7" data-subbab="7. Instrumen Optik: Mata, Lup, Mikroskop, Teleskop, Kamera">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num">7</span><h2>Instrumen Optik</h2></div>
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena</div>
+    <p>Mata adalah "lensa cembung" hidup: kornea &amp; lensa memfokuskan bayangan nyata, terbalik, diperkecil di retina; otak membalikkannya kembali. Lensa mata mengubah kelengkungan (<strong>akomodasi</strong>) agar bayangan selalu jatuh di retina. Titik dekat \(S_n\approx25\) cm; titik jauh ≈ tak hingga (mata normal).</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> <strong>Miopi</strong> (rabun jauh) → lensa cekung; <strong>hipermetropi</strong> (rabun dekat) → lensa cembung; <strong>presbiopi</strong> (rabun tua) → cembung/bifokal.</div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Rumus Instrumen</div>
+    <div class="caution-pre">⚠️ Perbesaran lup/mikroskop adalah perbesaran <em>sudut</em> dibanding mata telanjang pada \(S_n\). Tanda minus = bayangan terbalik.</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[M=\frac{S_n}{f}\ \text{(tak berakomodasi)}\]</div><p class="formula-caption">Lup</p></div>
+      <div class="formula-item"><div class="formula-math">\[M=1+\frac{S_n}{f}\ \text{(akomodasi maks.)}\]</div><p class="formula-caption">Lup</p></div>
+      <div class="formula-item"><div class="formula-math">\[|M|=\Big|\frac{d_{i,ob}}{d_{o,ob}}\Big|\frac{S_n}{f_{ok}}\]</div><p class="formula-caption">Mikroskop (mata tak berakomodasi)</p></div>
+      <div class="formula-item"><div class="formula-math">\[M=-\frac{f_{ob}}{f_{ok}},\ L=f_{ob}+f_{ok}\]</div><p class="formula-caption">Teleskop astronomis</p></div>
+      <div class="formula-item"><div class="formula-math">\[N=\frac{f}{D}\]</div><p class="formula-caption">Bilangan-f kamera</p></div>
+    </div>
+    <div class="symbol-legend"><div class="symbol-legend-title">Lambang baru</div><span class="symbol-chip">\(S_n\): titik dekat (0,25 m)</span><span class="symbol-chip">\(f_{ob},f_{ok}\): fokus objektif/okuler</span><span class="symbol-chip">\(N\): f-number</span><span class="symbol-chip">\(D\): diameter bukaan</span></div>
+    <div class="aside-box"><strong>Kamera:</strong> N kecil (bukaan besar) → cahaya banyak, kedalaman medan (DoF) sempit; N besar → cahaya sedikit, DoF luas. Sensor: CCD (noise rendah, boros daya) vs CMOS (hemat, cepat, murah). Aberasi: sferis, kromatik, astigmatisme, distorsi — dikoreksi dengan kombinasi lensa (akromatik, asferis).</div>
+  </div>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh 1: Lup <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>Lup \(f=5\) cm. Perbesaran sudut untuk (a) mata tak berakomodasi, (b) akomodasi maksimum.</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>Bandingkan \(S_n\) dengan \(f\).</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>(a) benda di F, bayangan di ∞; (b) bayangan maya di \(S_n\).</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>(a) \(M=25/5=5\times\). (b) \(M=1+25/5=6\times\).</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>Akomodasi maksimum selalu 1 lebih besar, tetapi lebih melelahkan mata. ✓</p></div>
+    </div>
+  </div>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh 2: Mikroskop &amp; Teleskop <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>(a) Mikroskop \(f_{ob}=0{,}5\) cm, \(f_{ok}=5\) cm, benda 0,55 cm dari objektif, \(S_n=25\) cm. Hitung \(M\). (b) Teleskop \(f_{ob}=100\) cm, \(f_{ok}=4\) cm: \(M\) dan panjang.</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>Mikroskop: objektif membentuk \(d_{i,ob}\), okuler bertindak sebagai lup.</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>Objektif: \(d_{o}\) sedikit &gt; \(f_{ob}\) → bayangan nyata besar, jauh.</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>(a) \(\tfrac1{d_i}=\tfrac1{0{,}5}-\tfrac1{0{,}55}=0{,}1818\) → \(d_i=5{,}5\) cm; \(|M|=\tfrac{5{,}5}{0{,}55}\times\tfrac{25}{5}=10\times5=50\times\). (b) \(M=-100/4=-25\); \(L=100+4=104\) cm.</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>Mikroskop: objektif ×10 dan okuler ×5 → 50×. Teleskop: tanda minus = bayangan terbalik. ✓</p></div>
+    </div>
+  </div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Mengapa mikroskop butuh dua lensa?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Objektif membuat bayangan nyata besar; okuler memperbesar lagi sebagai lup. Perbesaran dikalikan.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Miopi pakai lensa apa?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Cekung (\(f&lt;0\)): menyebarkan sinar sebelum masuk mata agar fokus mundur ke retina.</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> akomodasi · \(S_n\) · lup · objektif/okuler · f-number · DoF</div>
+</aside>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="subbab-row" id="subbab-8" data-subbab="8. Interferensi Cahaya">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num">8</span><h2>Huygens, Koherensi &amp; Interferensi</h2></div>
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena</div>
+    <p>Warna pelangi pada gelembung sabun dan genangan minyak bukan pigmen, melainkan gelombang yang saling menguatkan/melemahkan. Huygens: tiap titik muka gelombang adalah sumber gelombang sekunder; muka baru = selimut gelombang sekunder. Dua gelombang <strong>koheren</strong> (frekuensi sama, beda fase tetap) yang bertemu menjumlah medan: \(E=E_1+E_2\).</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> sefase → terang (konstruktif); berlawanan fase → gelap (destruktif). Yang menentukan hanyalah <em>beda lintasan dibanding \(\lambda\)</em>.</div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Rumus Dasar</div>
+    <div class="caution-pre">⚠️ \(\Delta L=m\lambda\) (terang) dan \((m+\tfrac12)\lambda\) (gelap) hanya untuk sumber sefase tanpa tambahan perubahan fase. Pantulan dari medium lebih rapat menambah fase \(\pi\) → syarat <strong>tertukar</strong>.</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[\Delta\varphi=\frac{2\pi}{\lambda}\Delta L\]</div><p class="formula-caption">Beda fase</p></div>
+      <div class="formula-item"><div class="formula-math">\[\Delta L=m\lambda\ ;\ \Delta L=(m+\tfrac12)\lambda\]</div><p class="formula-caption">Konstruktif ; destruktif (\(m=0,1,2,\dots\))</p></div>
+      <div class="formula-item"><div class="formula-math">\[d\sin\theta=m\lambda\]</div><p class="formula-caption">Celah ganda Young (terang)</p></div>
+      <div class="formula-item"><div class="formula-math">\[\Delta y\approx\frac{\lambda L}{d}\]</div><p class="formula-caption">Jarak antarpita</p></div>
+      <div class="formula-item"><div class="formula-math">\[I=I_{max}\cos^2\!\Big(\frac{\Delta\varphi}{2}\Big)\]</div><p class="formula-caption">Distribusi intensitas</p></div>
+      <div class="formula-item"><div class="formula-math">\[\Delta=2nt\cos\theta_t\]</div><p class="formula-caption">Beda lintasan film tipis</p></div>
+    </div>
+    <div class="symbol-legend"><div class="symbol-legend-title">Lambang baru</div><span class="symbol-chip">\(\Delta L\): beda lintasan (m)</span><span class="symbol-chip">\(m\): orde</span><span class="symbol-chip">\(d\): jarak celah (m)</span><span class="symbol-chip">\(L\): jarak ke layar (m)</span><span class="symbol-chip">\(t\): tebal film</span></div>
+    <div class="aside-box"><strong>Film tipis &amp; Michelson:</strong> film (\(n_0&lt;n&gt;n_s\), satu pembalikan fase): maksimum \(2nt\cos\theta_t=(m+\tfrac12)\lambda\), minimum \(=m\lambda\). Interferometer Michelson: maksimum \(2\Delta L=N\lambda\); dasar spektrometer <strong>FTIR</strong> (interferogram → spektrum via transformasi Fourier).</div>
+  </div>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh: Celah Ganda Young <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>Dua celah berjarak \(d=0{,}20\) mm, \(\lambda=633\) nm, layar \(L=2{,}0\) m. Tentukan \(\Delta y\).</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>Jarak antarpita \(\Delta y=\lambda L/d\).</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>Semua ke meter: \(\lambda=6{,}33\times10^{-7}\), \(d=2\times10^{-4}\) m.</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>\(\Delta y=\dfrac{6{,}33\times10^{-7}\times2{,}0}{2\times10^{-4}}=6{,}33\times10^{-3}\) m ≈ 6,3 mm.</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>Milimeter: terlihat jelas dengan mata, itu sebabnya Young bisa membuktikan gelombang. Celah lebih rapat → pita lebih lebar. ✓</p></div>
+    </div>
+  </div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-logika">LOGIKA</span><p class="cue-question">Mengapa harus koheren?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Beda fase acak membuat pola bergeser cepat, rata-rata jadi terang merata.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Film tipis: terang saat apa?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Cek dulu jumlah pembalikan fase. Satu pembalikan → terang saat \((m+\tfrac12)\lambda\).</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> Huygens · koheren · \(\Delta L\) · Young · film tipis · Michelson · FTIR</div>
+</aside>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="subbab-row" id="subbab-9" data-subbab="9. Difraksi, Kisi &amp; Resolusi">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num">9</span><h2>Difraksi, Kisi &amp; Resolusi Optik</h2></div>
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena</div>
+    <p>Suara melewati pintu terdengar sampai ke sudut ruangan, tetapi cahaya tampak berjalan lurus. Bedanya hanya rasio ukuran celah terhadap \(\lambda\): difraksi nyata bila celah sebanding dengan \(\lambda\). Menurut Huygens, setiap titik di celah adalah sumber gelombang sekunder yang kemudian berinterferensi.</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> celah makin sempit → pita pusat makin lebar; \(\lambda\) makin besar → difraksi makin kuat.</div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Rumus Dasar</div>
+    <div class="caution-pre">⚠️ Celah tunggal: \(a\sin\theta=m\lambda\) memberi posisi <strong>gelap</strong> (bukan terang!). Kisi: \(d\sin\theta=m\lambda\) memberi posisi <strong>terang</strong>.</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[a\sin\theta=m\lambda,\ m=\pm1,\pm2,\dots\]</div><p class="formula-caption">Minimum celah tunggal</p></div>
+      <div class="formula-item"><div class="formula-math">\[W\approx\frac{2\lambda L}{a}\]</div><p class="formula-caption">Lebar pita terang pusat</p></div>
+      <div class="formula-item"><div class="formula-math">\[d\sin\theta=m\lambda\]</div><p class="formula-caption">Kisi difraksi</p></div>
+      <div class="formula-item"><div class="formula-math">\[\theta_{min}\approx1{,}22\frac{\lambda}{D}\]</div><p class="formula-caption">Kriteria Rayleigh (pola Airy)</p></div>
+    </div>
+    <div class="symbol-legend"><div class="symbol-legend-title">Lambang baru</div><span class="symbol-chip">\(a\): lebar celah (m)</span><span class="symbol-chip">\(W\): lebar pita pusat (m)</span><span class="symbol-chip">\(D\): diameter apertur (m)</span></div>
+    <div class="aside-box"><strong>Rayleigh:</strong> dua sumber titik terpisah bila maksimum pusat satu pola jatuh di minimum pertama pola lain. Apertur lebih besar atau \(\lambda\) lebih pendek → resolusi lebih baik.</div>
+  </div>
+  <div class="card-example">
+    <div class="card-eyebrow">Contoh: Celah Tunggal <span class="ref-badge">📚 Ref: PPT Materi Kuliah</span></div>
+    <div class="example-problem"><p>Celah \(a=0{,}20\) mm, \(\lambda=633\) nm, layar \(L=2{,}0\) m. Tentukan (a) \(\theta_1\) minimum pertama, (b) \(W\).</p></div>
+    <div class="sp-stages">
+      <div class="sp-stage is-key-idea"><span class="sp-label">🔑 KEY IDEA</span><p>Minimum pertama: \(a\sin\theta_1=\lambda\).</p></div>
+      <div class="sp-stage is-reasoning"><span class="sp-label">🧭 Reasoning &amp; Sketsa Arah</span><p>Sudut sangat kecil → \(\sin\theta\approx\theta\); pita pusat membentang dari \(-\theta_1\) hingga \(+\theta_1\).</p></div>
+      <div class="sp-stage is-calc"><span class="sp-label">🧮 Perhitungan &amp; Cek Jebakan</span><p>\(\sin\theta_1=\dfrac{6{,}33\times10^{-7}}{2\times10^{-4}}=3{,}17\times10^{-3}\) → \(\theta_1\approx0{,}18^\circ\). \(W=\dfrac{2(6{,}33\times10^{-7})(2)}{2\times10^{-4}}=1{,}27\times10^{-2}\) m ≈ 12,7 mm.</p></div>
+      <div class="sp-stage is-meaning"><span class="sp-label">🌍 Makna Fisis &amp; Sanity Check</span><p>Sudut kecil (0,18°) tapi di layar 2 m melebar jadi ≈ 1,3 cm. ✓</p></div>
+    </div>
+  </div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Celah tunggal: \(a\sin\theta=m\lambda\) terang atau gelap?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Gelap. Jangan tertukar dengan Young/kisi yang memberi terang.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Kisi dalam spektrometer?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Memisahkan \(\lambda\) lewat sudut \(\theta\) berbeda; daya pisah \(R=mN\).</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> difraksi · celah tunggal · kisi · pola Airy · Rayleigh</div>
+</aside>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="subbab-row" id="subbab-10" data-subbab="10. Dispersi, Spektroskopi, Polarisasi &amp; Hamburan">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num">10</span><h2>Dispersi, Spektroskopi, Polarisasi &amp; Hamburan</h2></div>
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena</div>
+    <p>Prisma menguraikan cahaya putih menjadi pelangi karena indeks bias bergantung \(\lambda\): \(n(\lambda_{biru})&gt;n(\lambda_{merah})\) (dispersi normal), sehingga biru dibelokkan paling kuat. Langit biru dan matahari terbenam merah adalah <strong>hamburan Rayleigh</strong>: \(I\propto1/\lambda^4\) sehingga biru dihamburkan jauh lebih kuat; saat matahari rendah, lintasan panjang membuang biru dan menyisakan merah. Kacamata anti-silau memakai <strong>polarisasi</strong>: pantulan permukaan terpolarisasi sebagian dan bisa disaring.</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> polarisasi hanya terjadi pada gelombang <em>transversal</em>; polarizer meloloskan komponen \(\vec E\) searah sumbunya. Partikel kecil (\(r\ll\lambda\)) → Rayleigh, partikel sebanding/lebih besar → Mie (lebih maju ke depan, kurang bergantung \(\lambda\)).</div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Rumus Utama</div>
+    <div class="caution-pre">⚠️ \(\theta\) pada Malus adalah sudut antara sumbu polarizer dan analyzer; cahaya tak terpolarisasi lewat polarizer pertama selalu menjadi \(I_0/2\).</div>
+    <div class="formula-grid">
+      <div class="formula-item"><div class="formula-math">\[\delta=i_1+i_2-A\]</div><p class="formula-caption">Deviasi prisma</p></div>
+      <div class="formula-item"><div class="formula-math">\[T=\frac{I_t}{I_0},\ A_{abs}=-\log_{10}T,\ R=\frac{I_r}{I_0}\]</div><p class="formula-caption">Transmitansi, absorbansi, reflektansi</p></div>
+      <div class="formula-item"><div class="formula-math">\[R_{spektral}=\frac{\lambda}{\Delta\lambda}=mN\]</div><p class="formula-caption">Daya pisah spektral</p></div>
+      <div class="formula-item"><div class="formula-math">\[I_1=\tfrac12I_0,\quad I=I_0\cos^2\theta\]</div><p class="formula-caption">Polarizer &amp; Hukum Malus</p></div>
+      <div class="formula-item"><div class="formula-math">\[\tan\theta_B=\frac{n_2}{n_1}\]</div><p class="formula-caption">Sudut Brewster (\(\theta_B+\theta_t=90^\circ\))</p></div>
+      <div class="formula-item"><div class="formula-math">\[x=\frac{2\pi r}{\lambda},\ I_{Rayleigh}\propto\frac1{\lambda^4},\ \delta_p\approx\frac1{\mu_{eff}}\]</div><p class="formula-caption">Parameter ukuran; kedalaman penetrasi</p></div>
+    </div>
+    <div class="symbol-legend"><div class="symbol-legend-title">Lambang baru</div><span class="symbol-chip">\(i_1,i_2\): sudut datang/keluar prisma</span><span class="symbol-chip">\(A\): sudut puncak prisma</span><span class="symbol-chip">\(x\): parameter ukuran</span><span class="symbol-chip">\(\mu_{eff}\): koefisien atenuasi efektif</span></div>
+    <div class="aside-box"><strong>Spektrum:</strong> kontinu (matahari), emisi (garis terang gas), absorpsi (garis gelap). Hamburan: \(x\ll1\) Rayleigh, \(x\approx1\) transisi, \(x\gg1\) Mie. Jaringan biologis: absorpsi (klorofil, karotenoid), hamburan, reflektansi difus \(R_d\), kedalaman penetrasi \(\delta\).</div>
+  </div>
+  <div class="card-checkpoint">
+    <div class="checkpoint-head"><span class="checkpoint-badge">✓ Checkpoint 2</span></div>
+    <div class="checkpoint-body"><p>Dua polarizer bersilangan 90° tak meloloskan cahaya. Apa yang terjadi bila polarizer ketiga (45°) disisipkan di antaranya?</p></div>
+    <button type="button" class="checkpoint-toggle" aria-expanded="false">👁️ Cek Jawaban Checkpoint</button>
+    <div class="checkpoint-answer"><p><strong>Jawaban:</strong> Cahaya lolos: \(I_0/2\to\cos^2 45^\circ\to\cos^2 45^\circ\), jadi \(I=I_0/8\). Polarizer ke-3 "memutar" arah getar bertahap.</p></div>
+  </div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-intuisi">INTUISI</span><p class="cue-question">Kenapa sunset merah?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Lintasan panjang → \(\lambda\) pendek habis dihamburkan; merah (600–700 nm) tersisa.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Polarisasi dalam citra produk?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Filter polarisasi mengurangi kilap pantulan spekular kulit buah sehingga tekstur &amp; cacat lebih jelas.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-jebakan">JEBAKAN</span><p class="cue-question">Absorbansi vs transmitansi?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">\(A=-\log_{10}T\): \(T=10\%\) → \(A=1\); \(T=1\%\) → \(A=2\).</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> dispersi · prisma · Beer-Lambert · Malus · Brewster · Rayleigh/Mie</div>
+</aside>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="subbab-row" id="subbab-11" data-subbab="11. Aplikasi Optik di Teknik Pertanian">
+<div class="col-content">
+  <div class="subbab-heading"><span class="subbab-num is-emerald">11</span><h2>Aplikasi Optik di Teknik Pertanian</h2></div>
+  <div class="card-feynman">
+    <div class="card-eyebrow">Hook Fenomena</div>
+    <p>Memar pada tomat sering belum terlihat mata, tetapi hamburan balik laser berubah karena struktur sel jaringan rusak. Optik memberi cara <strong>nondestruktif</strong>, cepat, dan akurat untuk menilai kematangan, kerusakan, mutu internal, dan umur simpan.</p>
+    <div class="rule-star"><span class="rule-star-icon">★</span><div class="rule-star-body"><strong>Aturan Kualitatif:</strong> setiap teknologi = satu prinsip fisika: pembiasan (refraktometer), PIT (serat optik), absorpsi (Vis–NIR/FTIR), hamburan (LLBI, hiperspektral), interferensi speckle (LBI).</div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Peta Teknologi → Prinsip</div>
+    <div class="formula-grid is-single"><div class="formula-item"><div class="qa-answer" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9em" border="1" cellpadding="4">
+      <tr><th>Teknologi</th><th>Prinsip fisika</th><th>Kegunaan</th></tr>
+      <tr><td>Refraktometer</td><td>Snellius, \(n=c/v\)</td><td>Indeks bias larutan ↔ padatan terlarut (°Brix)</td></tr>
+      <tr><td>Sensor serat optik</td><td>PIT, \(\sin\theta_c=n_2/n_1\)</td><td>Sensor kimia, kelembapan, gas</td></tr>
+      <tr><td>Machine vision</td><td>Lensa, pantulan, citra digital</td><td>Klasifikasi warna/tekstur/bentuk (AI)</td></tr>
+      <tr><td>Vis–NIR &amp; FTIR</td><td>Absorpsi gugus fungsi molekul</td><td>Air, gula, asam, minyak, FFA</td></tr>
+      <tr><td>Multi/hiperspektral</td><td>Citra pada banyak \(\lambda\)</td><td>Kematangan, kerusakan, mutu internal</td></tr>
+      <tr><td>LBI / LLBI</td><td>Speckle (interferensi) / hamburan balik laser</td><td>Metabolisme, memar, umur simpan</td></tr>
+    </table></div></div></div>
+  </div>
+  <div class="card-formula">
+    <div class="card-eyebrow">Studi Kasus Slide (Nanda dkk.)</div>
+    <div class="aside-box">
+      <strong>LLBI deteksi memar tomat (2024):</strong> laser 648 nm + SVM-RBF → akurasi 93,06% (latih) &amp; 96,11% (uji); 450 nm hanya ≈ 76%, 532 nm ≈ 75%.<br/>
+      <strong>LLBI rasa jeruk (2025):</strong> ResNet50, 648 nm → akurasi uji 96,76%; 532 nm 90,11%; 450 nm 67,01%.<br/>
+      <strong>LLBI asal geografis jeruk:</strong> SVM; 450 nm kernel polinomial 96,67%, 648 nm 79,17%, 532 nm ≈ 56–61%.<br/>
+      <strong>Ultrasonik biji sawit (Pratopo, Nanda dkk. 2025):</strong> 20 kHz akurasi 91%, 40 kHz 83%, frekuensi ≥100 kHz ≤39%.<br/>
+      <strong>NIR buah sawit + EWT-GPR (2025):</strong> prediksi kadar air (R²=0,941), minyak (R²=0,912), FFA (R²=0,994).
+    </div>
+    <div class="formula-sign-check"><strong>Pelajaran:</strong> pilihan panjang gelombang menentukan seberapa dalam cahaya menembus &amp; berhamburan (merah/NIR menembus lebih dalam), sehingga berpengaruh besar pada akurasi tiap kasus.</div>
+  </div>
+</div>
+<aside class="col-cornell"><div class="cornell-header">Pemantik Cornell</div>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-logika">LOGIKA</span><p class="cue-question">Mengapa memar mengubah pola hamburan?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Dinding sel pecah &amp; ruang antarsel berubah → \(\mu_{eff}\), \(\delta\), dan \(R_d\) berubah.</div></article>
+  <article class="cornell-cue"><button type="button" class="cue-trigger" aria-expanded="false"><div class="cue-meta"><span class="cue-badge is-aplikasi">APLIKASI</span><p class="cue-question">Manfaat bagi FEFO?</p></div><span class="cue-chevron">▾</span></button><div class="cue-answer">Prediksi umur simpan nondestruktif → sortir "First Expired, First Out" lebih tepat.</div></article>
+  <div class="cornell-keywords"><strong>Kata kunci:</strong> nondestruktif · Vis–NIR · LLBI · hiperspektral · °Brix</div>
+</aside>
+</section>
+
+</div>
+
+<footer class="note-summary">
+  <div class="summary-title-row"><span class="summary-pill">Ringkasan Bab</span></div>
+  <div class="summary-grid">
+    <div class="summary-card is-teal"><strong>Sifat cahaya</strong><p>Gelombang EM sekaligus foton: \(c=\lambda f\), \(E=hf\). Frekuensi tetap lintas medium.</p></div>
+    <div class="summary-card is-violet"><strong>Optik geometris</strong><p>\(\theta_i=\theta_r\); Snellius \(n_1\sin\theta_1=n_2\sin\theta_2\); \(\tfrac1f=\tfrac1{d_o}+\tfrac1{d_i}\), \(M=-d_i/d_o\); instrumen: lup, mikroskop, teleskop, kamera.</p></div>
+    <div class="summary-card is-rose"><strong>Optik fisis &amp; aplikasi</strong><p>Interferensi \(\Delta y=\lambda L/d\); difraksi \(a\sin\theta=m\lambda\); Malus \(I_0\cos^2\theta\); Rayleigh \(\propto\lambda^{-4}\); aplikasi nondestruktif pertanian.</p></div>
+  </div>
+</footer>
+
+</article>
+</main>
+</body>
+</html>
+

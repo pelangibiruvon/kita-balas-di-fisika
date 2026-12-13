@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    KITA BALAS DI FISIKA — Workspace Catalog & Physics Book References
    Loaded via <script src="data/catalog.js"> so index.html works directly
    from file:/// in Windows Explorer without CORS issues.
@@ -66,6 +66,24 @@ window.STUDY_CATALOG = [
     isTemplate: false
   },
   {
+    id: "fisika-04-cahaya-dan-optik",
+    subject: "fisika",
+    subjectLabel: "Fisika Dasar",
+    chapter: "Bab 04",
+    title: "Cahaya dan Optik: Pemantulan, Pembiasan, Lensa, Interferensi & Aplikasi Pertanian",
+    subtitle:
+      "Dari dualisme gelombang-partikel, Snellius & PIT, cermin-lensa, mata-mikroskop-teleskop, hingga interferensi, difraksi, polarisasi, hamburan, dan optik nondestruktif untuk mutu produk pertanian.",
+    path: "fisika/04-cahaya-dan-optik.html",
+    references: [
+      "PPT Kuliah Unpad (Cahaya & Optik)",
+      "Halliday Ed.10",
+      "Giancoli Ed.7"
+    ],
+    tags: ["Optik Geometris", "Lensa & Cermin", "Interferensi & Difraksi", "Aplikasi Pertanian"],
+    qaCount: 0,
+    updatedAt: "2026-12-13",
+    isTemplate: false
+  },  {
     id: "template-catatan-feynman-cornell",
     subject: "template",
     subjectLabel: "Template & Demo",
@@ -108,3 +126,4 @@ window.STUDY_REFERENCES = [
     role: "Fisika Dasar 2 (ID): Rujukan istilah & soal lanjutan berbahasa Indonesia."
   }
 ];
+
